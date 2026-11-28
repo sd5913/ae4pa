@@ -14,7 +14,21 @@ static func complete_remaining(game: Node, cards: Node, main: Node = null, resto
 		for i: int in range(definition["required_cards"].size()): cards.equip_card(definition["required_cards"][i], i)
 		for work: Dictionary in definition["work_steps"]:
 			if cards.active_card != work["required_card"]: cards.switch_active()
-			if not game.record_work_result(work["target_id"]): return false
+			var host: Node = game.get("_floor_host")
+			var floor_node: Node = host.get_child(0) if is_instance_valid(host) and host.get_child_count() == 1 else null
+			if is_instance_valid(floor_node) and floor_node.has_method("change_service_area"):
+				# Legacy API prerequisite fixture still honors the real room/tool gates.
+				var shared: bool = floor_node.is_shared_work_target(work["target_id"])
+				if shared or work["target_id"] == "STAIN_204":
+					floor_node.player.position.x = floor_node.get_stair_interaction_center(false)
+					if not await floor_node.change_service_area(true): return false
+					if work["target_id"] == "STAIN_204":
+						floor_node.player.global_position = floor_node._hub.get_station_position("HUB_CLEANING_TOOLS")
+						if not game.collect_cleaning_tools(): return false
+						if not await floor_node.change_service_area(false): return false
+				if not game.record_work_result(work["target_id"]): return false
+				if floor_node.is_in_service_hub() and not await floor_node.change_service_area(false): return false
+			elif not game.record_work_result(work["target_id"]): return false
 		if not game.submit_task(id): return false
 		_drain(screen)
 	for kind in ["NOSE", "EYE", "HAT", "EAR", "CHECKER"]: game.get("_seen_monsters")[kind] = true

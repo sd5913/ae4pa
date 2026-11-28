@@ -63,6 +63,16 @@ func _travel(destination: int) -> void:
 	_expect(game.request_floor_travel(destination), "Legal stair travel to %dF" % destination)
 	await _settle()
 	_quiet_doors()
+func _enter_staff() -> void:
+	_player().position.x = _floor().get_stair_interaction_center(false)
+	await _settle()
+	_expect(await _floor().change_service_area(true), "501 approval uses the shared STAFF room")
+	await _settle()
+
+func _leave_staff() -> void:
+	_expect(await _floor().change_service_area(false), "Approval returns to the original 501 corridor")
+	await _settle()
+
 func _capture(name: String) -> void:
 	if "--capture" not in OS.get_cmdline_user_args(): return
 	await process_frame
@@ -208,6 +218,7 @@ func _run() -> void:
 		var locked_hint: Label = _floor().exit_hint
 		var hint_text := locked_hint.atr(locked_hint.text)
 		_expect("501" in hint_text and "deliver" in hint_text.to_lower(), "English EXIT sign explains the outstanding Room 501 delivery")
+	await _enter_staff()
 	_player().global_position = register.global_position
 	await _settle()
 	await _tap()
@@ -236,6 +247,7 @@ func _run() -> void:
 	_expect("501" in hud_objective.text and ("deliver" in hud_objective.text.to_lower() if english else "交付" in hud_objective.text), "501 HUD directs Carol back to Room 501 before the exit")
 	_expect(not game.request_escape(), "Approval alone cannot escape")
 	await _capture("exit_approved")
+	await _leave_staff()
 	game._process(180)
 	await _settle()
 	await _retry()
@@ -244,10 +256,12 @@ func _run() -> void:
 	_expect(not game.get_available_floors().has(1) and not game.get_available_floors().has(2), "Retry keeps rescued lower floors sealed")
 	await _accept()
 	register = _floor().get_node("Interactions/ExitRegister5F")
+	await _enter_staff()
 	_player().global_position = register.global_position
 	await _settle()
 	cards.equip_card("MANAGER", 0) # UI path above covered; this isolates remaining EXIT guards.
 	await _tap()
+	await _leave_staff()
 	_player().position.x = _floor().get_node("DoorRoot/Room501").position.x - 50
 	await _settle()
 	await _tap()

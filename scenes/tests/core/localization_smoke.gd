@@ -118,7 +118,7 @@ func _run() -> void:
 	cards.collect_card("CLEANER")
 	cards.equip_card("CLEANER", 1)
 	var task: Dictionary = game.get_task_view()
-	_check(task["step"] == "CLEAN_STAIN", "Collected cleaner advances the real task step before locale switching")
+	_check(task["step"] == "楼梯按E选择员工工作间，在保洁车旁按E领取本次清洁工具。" and task["target_id"] == "HUB_CLEANING_TOOLS", "Collected cleaner advances to tool pickup before locale switching")
 	var card_state: Dictionary = cards.export_snapshot()
 	active_floor.formatted_notice_requested.emit("获得%s ID", ["保洁"])
 	_check(pause.visible and not game.is_world_input_allowed() and not checkpoint.is_empty(),

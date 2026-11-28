@@ -64,6 +64,18 @@ func _move_floor(floor_number: int) -> void:
 	await _settle()
 	await _ready_for_capture()
 
+func _enter_staff() -> void:
+	await _ready_for_capture()
+	_floor().player.position.x = _floor().get_stair_interaction_center(false)
+	await _settle()
+	_check(await _floor().change_service_area(true), "Shared work is performed inside STAFF")
+	await _settle()
+
+func _leave_staff() -> void:
+	await _ready_for_capture()
+	_check(await _floor().change_service_area(false), "Return to original floor before saving or delivery")
+	await _settle()
+
 func _offer_and_accept(task_id: String) -> void:
 	_check(_game.offer_task(task_id), "%s offered" % task_id)
 	_check(_game.accept_task(task_id), "%s checkpoint accepted" % task_id)
@@ -91,6 +103,15 @@ func run() -> void:
 		_main._start_session()
 		await _ready_for_capture()
 		await _run_save_phase()
+	# Release the real main scene/audio before the process exits, as in localization smoke.
+	var music: AudioStreamPlayer = _main.get_node("BackgroundMusic")
+	var playback: WeakRef = weakref(music.get_stream_playback()) if music.playing else null
+	_main.queue_free()
+	for frame in range(4): await process_frame
+	var deadline := Time.get_ticks_msec() + 1000
+	while playback != null and playback.get_ref() != null and Time.get_ticks_msec() < deadline:
+		await create_timer(0.01).timeout
+	_check(playback == null or playback.get_ref() == null, "Memory test releases background playback before exit")
 	print("MEMORY_CROSS_PROCESS_%s: %s" % ["LOAD" if load_mode else "SAVE", "PASS" if _passed else "FAIL"])
 	quit(0 if _passed else 1)
 
@@ -130,6 +151,11 @@ func _run_save_phase() -> void:
 	_ui.close_page()
 	_main.get_node("TaskLayer").play_overlay.close_page()
 	_check(_cards.get_equipped_cards() == ["SECURITY", "CLEANER"] and _cards.active_card == "CLEANER", "two-slot combination is captured")
+	await _enter_staff()
+	_floor().player.global_position = _floor()._hub.get_station_position("HUB_CLEANING_TOOLS")
+	await _settle()
+	_check(_game.collect_cleaning_tools(), "201 tools acquired through current cleaner cart API")
+	await _leave_staff()
 	_check(_game.record_work_result("STAIN_201"), "201 work is completed without hand-in")
 	await _save_slot(1, "201 work completed but not delivered")
 
@@ -147,7 +173,9 @@ func _run_save_phase() -> void:
 	_check(_cards.equip_card("MANAGER", 0), "manager replaces first-slot credential")
 	if _cards.active_card != "MANAGER": _cards.switch_active()
 	await _offer_and_accept(_game.TASK_03_ID)
+	await _enter_staff()
 	_check(_game.record_work_result("REGISTER_309"), "309 registration is approved through A task API")
+	await _leave_staff()
 	await _save_slot(2, "309 rescue before settlement")
 	_check(not _game.has_friend and not _floor().has_node("Persica"), "pre-rescue save has no follower")
 	_cards.switch_active()
@@ -182,7 +210,9 @@ func _run_save_phase() -> void:
 	await _move_floor(5)
 	await _offer_and_accept(_game.TASK_05_ID)
 	if _cards.active_card != "MANAGER": _cards.switch_active()
+	await _enter_staff()
 	_check(_game.record_work_result("EXIT_REGISTER_5F"), "501 exit form approved")
+	await _leave_staff()
 	_check(_game.submit_task(_game.TASK_05_ID), "501 exit form delivered")
 	await _ready_for_capture()
 	_floor().get_node("Player").global_position = _floor().get_node("Interactions/ExitPoint").global_position

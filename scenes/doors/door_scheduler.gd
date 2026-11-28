@@ -13,7 +13,7 @@ func capture_memory_state() -> Dictionary:
 	return {
 		"active_room_id": active.room_id if is_instance_valid(active) else "",
 		"elapsed": elapsed,
-		"cooldown": cooldown,
+		"cooldown": maxf(cooldown, 0.0), # Elapsed cooldowns serialize as ready, including doorless1F.
 		"tutorial_mode": tutorial_mode,
 		"story_dialogue_room": story_dialogue_room,
 	}

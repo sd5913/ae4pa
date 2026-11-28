@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.3 - Compatibility - Using Device: Apple - Apple M1 Pro
+
+2026-11-29 02:37:00.376 Godot[98922:3366886] +[IMKClient subclass]: chose IMKClient_Modern
+2026-11-29 02:37:05.259 Godot[98922:3366886] +[IMKInputSession subclass]: chose IMKInputSession_Modern
+WORK_DIAGNOSTIC RoomService203 { "target_id": "ROOM_SERVICE_203", "interaction_type": "AUTHORIZE", "status": "BLOCKED", "progress": 0.0, "elapsed": 0.0, "required_time": 0.0, "block_reason": "TASK_INACTIVE" } selected=
+WORK_DIAGNOSTIC TransitRegister205 { "target_id": "TRANSIT_REGISTER_205", "interaction_type": "AUTHORIZE", "status": "BLOCKED", "progress": 0.0, "elapsed": 0.0, "required_time": 0.0, "block_reason": "TASK_INACTIVE" } selected=
+PASS: full_mainline_escape from normal new game, all eight real tasks and actual309 CG

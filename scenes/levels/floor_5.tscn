@@ -1,10 +1,13 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/levels/floor_base.tscn" id="1_base"]
 [ext_resource type="PackedScene" path="res://scenes/levels/floor_5_art.tscn" id="art"]
 [ext_resource type="PackedScene" path="res://scenes/work/exit_register_5f.tscn" id="register"]
 
+[ext_resource type="Script" path="res://scenes/levels/floor_service_hub.gd" id="service_hub"]
+
 [node name="Floor5" instance=ExtResource("1_base")]
+script = ExtResource("service_hub")
 floor_number = 5
 
 [node name="FloorBackground" parent="." index="0"]
