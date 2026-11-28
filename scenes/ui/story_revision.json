@@ -976,7 +976,7 @@
   "nose_delivered": [
     {
       "speaker": "",
-      "text": "Carol 回一楼，从保洁身后取得工作证。她在安全处把证装进槽里，切为当前保洁。回到二楼，她清理污渍，再回 201 交付。",
+      "text": "Carol 回一楼，从保洁身后取得工作证。她在安全处把证装进槽里，切为当前保洁。回到二楼，她先到员工工作间领取清洁工具，再清理污渍，最后回 201 交付。",
       "mode": "narration",
       "expression": "none",
       "portrait": false,
@@ -1050,7 +1050,7 @@
   "eye_delivered": [
     {
       "speaker": "",
-      "text": "Carol 回一楼取得保安证，切成当前保安。从二楼的保管柜领出包裹后，她带回 202。独眼客沿封条看了一圈，才伸手接。",
+      "text": "Carol 回一楼取得保安证，切成当前保安。从员工工作间领出包裹后，她带回 202。独眼客沿封条看了一圈，才伸手接。",
       "mode": "narration",
       "expression": "none",
       "portrait": false,
@@ -1206,7 +1206,7 @@
     },
     {
       "speaker": "大耳客",
-      "text": "就是这一块。每个人走到这里都要拖一下脚。你把它擦干，再去资料柜看看，今晚最后一趟巡房是几点。",
+      "text": "就是这一块。每个人走到这里都要拖一下脚。你把它擦干，也替我查查今晚最后一趟巡房是几点。",
       "mode": "dialogue",
       "expression": "neutral",
       "portrait": true,
@@ -1218,7 +1218,7 @@
   "ear_delivered": [
     {
       "speaker": "",
-      "text": "Carol 装上保洁证和保安证。她用保洁身份清理污渍，换成保安身份领取巡房记录，然后回 204 交付。",
+      "text": "Carol 装上保洁证和保安证。她分别领取清洁工具和巡房记录，完成走廊清理后回 204 交付。",
       "mode": "narration",
       "expression": "none",
       "portrait": false,

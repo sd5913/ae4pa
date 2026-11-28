@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "source_sha256": "da6f80b61f452a98f697c03adecc88be647a2d0cd011d700b7ec0d9af9fe9ec6",
+  "source_size": [
+    975,
+    585
+  ],
+  "position_world": [
+    316,
+    190.625
+  ],
+  "uniform_scale": 0.6631508078994613,
+  "ground_y": 560,
+  "actor_height": 190,
+  "anchors": [
+    390,
+    548,
+    670
+  ],
+  "exit_x": 918,
+  "layers": [
+    {
+      "name": "furniture_storage",
+      "file": "furniture_storage.png",
+      "position_px": [
+        28,
+        131
+      ],
+      "size_px": [
+        223,
+        423
+      ],
+      "kind": "fixed_furniture"
+    },
+    {
+      "name": "furniture_service_desk",
+      "file": "furniture_service_desk.png",
+      "position_px": [
+        246,
+        398
+      ],
+      "size_px": [
+        343,
+        156
+      ],
+      "kind": "fixed_furniture"
+    },
+    {
+      "name": "furniture_exit_door",
+      "file": "furniture_exit_door.png",
+      "position_px": [
+        730,
+        40
+      ],
+      "size_px": [
+        235,
+        520
+      ],
+      "kind": "fixed_furniture"
+    },
+    {
+      "name": "furniture_document_pockets",
+      "file": "furniture_document_pockets.png",
+      "position_px": [
+        298,
+        268
+      ],
+      "size_px": [
+        199,
+        21
+      ],
+      "kind": "fixed_furniture"
+    },
+    {
+      "name": "props_top_parcels",
+      "file": "props_top_parcels.png",
+      "position_px": [
+        45,
+        49
+      ],
+      "size_px": [
+        256,
+        85
+      ],
+      "kind": "static_props"
+    },
+    {
+      "name": "props_service_tray",
+      "file": "props_service_tray.png",
+      "position_px": [
+        253,
+        151
+      ],
+      "size_px": [
+        237,
+        68
+      ],
+      "kind": "static_props"
+    },
+    {
+      "name": "props_monitor_and_stationery",
+      "file": "props_monitor_and_stationery.png",
+      "position_px": [
+        245,
+        289
+      ],
+      "size_px": [
+        336,
+        110
+      ],
+      "kind": "static_props"
+    },
+    {
+      "name": "props_housekeeping_cart",
+      "file": "props_housekeeping_cart.png",
+      "position_px": [
+        589,
+        319
+      ],
+      "size_px": [
+        150,
+        237
+      ],
+      "kind": "static_props"
+    },
+    {
+      "name": "props_wall_tools_and_keys",
+      "file": "props_wall_tools_and_keys.png",
+      "position_px": [
+        493,
+        168
+      ],
+      "size_px": [
+        76,
+        84
+      ],
+      "kind": "static_props"
+    },
+    {
+      "name": "props_wall_mop",
+      "file": "props_wall_mop.png",
+      "position_px": [
+        625,
+        145
+      ],
+      "size_px": [
+        106,
+        181
+      ],
+      "kind": "static_props"
+    },
+    {
+      "name": "parcel_202",
+      "file": "parcel_202.png",
+      "position_px": [
+        132,
+        479
+      ],
+      "size_px": [
+        101,
+        73
+      ],
+      "kind": "dynamic_task_item"
+    },
+    {
+      "name": "patrol_record_204",
+      "file": "patrol_record_204.png",
+      "position_px": [
+        300,
+        234
+      ],
+      "size_px": [
+        66,
+        37
+      ],
+      "kind": "dynamic_task_item"
+    },
+    {
+      "name": "transit_form_205",
+      "file": "transit_form_205.png",
+      "position_px": [
+        367,
+        234
+      ],
+      "size_px": [
+        64,
+        37
+      ],
+      "kind": "dynamic_task_item"
+    },
+    {
+      "name": "approval_file",
+      "file": "approval_file.png",
+      "position_px": [
+        432,
+        234
+      ],
+      "size_px": [
+        65,
+        37
+      ],
+      "kind": "dynamic_task_item"
+    }
+  ],
+  "approval_variants": {
+    "ROOM_SERVICE_203": "approval_file",
+    "TRANSIT_REGISTER_205": "approval_file",
+    "REGISTER_309": "approval_file",
+    "EXIT_REGISTER_5F": "approval_file"
+  },
+  "initial_reassembly_pixel_difference": 0,
+  "hole_repair": "Parcel uses original wood clone fill. Three paper silhouettes use a local empty-pocket repair, composited ONLY inside task-item masks. No whole-image redraw. Permanent furniture stays registration-locked; concealed underlay is not a standalone alternate room."
+}

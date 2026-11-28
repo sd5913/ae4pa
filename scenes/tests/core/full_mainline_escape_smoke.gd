@@ -21,7 +21,7 @@ func end() -> void:
 	check(floor_node().get_node("Interactions/Register309/TaskItemVisual/ResultFeedback").visible, "302 approval has explicit success feedback")
 	check("309" in main.get_node("TaskLayer/HUD/%Objective").text and "Terese" in main.get_node("TaskLayer/HUD/%Objective").text, "302 completion names309 and the rescue objective")
 	await move_to(2850)
-	await equip("CLEANER")
+	check(c.active_card=="MANAGER","309 rescue keeps manager identity after approval, no redundant switch")
 	await move_to(floor_node().get_node("Interactions/RescuePoint").position.x)
 	await tap()
 	await create_timer(0.8).timeout

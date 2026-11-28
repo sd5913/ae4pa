@@ -24,7 +24,9 @@ func _ready() -> void:
 	set_character(character_id)
 
 func set_cleaning_visual(active: bool) -> void:
+	if active and not cleaning_active:_phase=0.0
 	cleaning_active = active
+	if not active:rotation=0.0
 	queue_redraw()
 
 func set_character(id: String) -> void:
@@ -81,6 +83,7 @@ func _process(delta: float) -> void:
 	if GameManager.game_state == "PLAYING":
 		var cycle_distance := AN_WALK_CYCLE_DISTANCE if character_id == "an" else STAFF_WALK_CYCLE_DISTANCE
 		_phase += distance/cycle_distance if _walking else delta*0.6
+	if character_id=="an":rotation=0.0
 	queue_redraw()
 
 func get_render_pose() -> Dictionary:
@@ -116,4 +119,27 @@ func _stationary_staff_frame() -> int:
 func _draw() -> void:
 	var pose := get_render_pose()
 	if pose.is_empty(): return
-	draw_texture_rect_region(pose["texture"],pose["destination"],pose["source"])
+	if cleaning_active and character_id=="an":
+		_draw_cleaning_mesh(pose)
+	else:
+		draw_texture_rect_region(pose["texture"],pose["destination"],pose["source"])
+
+func cleaning_vertex(uv: Vector2, destination: Rect2) -> Vector2:
+	# Deform the existing hand/mop portion only. Face, original colors and feet
+	# remain fixed; collision and player movement never use this visual mesh.
+	var point:=destination.position+destination.size*uv
+	var grip:=smoothstep(0.43,0.78,uv.x)*smoothstep(0.46,0.86,uv.y)
+	point.x+=sin(_phase*TAU*2.0)*6.0*grip
+	return point
+
+func _draw_cleaning_mesh(pose: Dictionary) -> void:
+	var destination: Rect2=pose.destination
+	var colors:=PackedColorArray([Color.WHITE,Color.WHITE,Color.WHITE,Color.WHITE])
+	const COLUMNS:=12
+	const ROWS:=16
+	for row in ROWS:
+		for column in COLUMNS:
+			var uv:=PackedVector2Array([Vector2(column/float(COLUMNS),row/float(ROWS)),Vector2((column+1)/float(COLUMNS),row/float(ROWS)),Vector2((column+1)/float(COLUMNS),(row+1)/float(ROWS)),Vector2(column/float(COLUMNS),(row+1)/float(ROWS))])
+			var polygon:=PackedVector2Array()
+			for point in uv:polygon.append(cleaning_vertex(point,destination))
+			draw_polygon(polygon,colors,uv,pose.texture)

@@ -550,3 +550,77 @@ Windows / Godot 4.7.2.stable.official.ed1daf0bf，独立验证目录同步上述
 ## 2026-11-29 PR #90 音频退出残留定位
 
 --verbose 远端日志已确认残留为 the_haunted_ballroom_1.mp3 的 AudioStreamMP3 / AudioStreamPlaybackMP3，并非对白数据或图片。释放主场景后固定四帧在高帧率 headless 环境中可能早于下一次音频混音，因此本地化测试改为使用 WeakRef 观察播放实例，在最多一秒内等待实际释放，并新增失败断言；未改音乐运行逻辑或忽略 CI 错误。本地正常模式检查退出 0，证据见[精确资源名称](qa_evidence/phone_intro_restore_20261129/publish/ci_audio_leak_excerpt.log)与[释放断言结果](qa_evidence/phone_intro_restore_20261129/publish/localization_audio_release.log)；最新 head 的远端检查待完成。
+
+## 2026-11-27 B：2F共享工作间（未合并）
+
+Phase 3/4已完成本地正式入口接入；202–205迁入，201/204污渍保留走廊。定向、基础/检查点/存档及完整主线图形自动测试PASS；人工功能验收待进行，不替代Phase1/2视觉验收。分支、坐标、接口、命令与限制见[b交接](b_service_hub_2f_handoff.md)。
+
+
+### 2026-11-28｜独立副本共享工作间功能阶段（未合并／待人工验收）
+
+- 项目：`/private/tmp/MonsterHotel_Entry_Test_20261128`，继承此前未提交成果；正式main、stash及其他成员本地项目未改动。
+- 2F/3F/5F共用楼梯选择中的STAFF入口；任意A/B槽装备员工证即可进入，单纯收藏不算；清洁工具必须当前保洁身份领取。
+- 2F旧包裹柜、扫把水桶，3F旧登记台，5F旧审批台及对应接触阴影从走廊停用；原逻辑组件仅在室内可见/可交互，区域监测在室外关闭。403巡房员工、污渍及309救援保留。
+- Godot4.7.2 Compatibility / macOS，`cleaning_tools_2f_smoke.gd`、`shared_hub_locations_smoke.gd`、`foundation_smoke.gd`通过；真实主入口图形`full_mainline_escape_smoke.gd`从新游戏跑通全部八任务、实际309 CG及EXIT（含临时位置、朝向和计时测试控制）。
+- 主线回归后仅增加区域监测停用及提示文本更新，由跨楼层定向用例覆盖；未重复全量测试。无脚本解析错误；headless保留系统字体/编辑器设置沙箱告警。
+- 上述均为自动化/代理窗口验证，不代表人工验收。新增美术、PNG拆分、镜头横向延伸及Carol动画均未在本轮制作。
+
+
+### 2026-11-28｜新版工作间素材、分层与操作反馈（独立副本，未人工验收）
+
+- 新版图以固定室内层＋8个任务/状态PNG接入；遮挡区域局部补全，保留原静态陈设及原始Carol。未采用建筑延伸预览，未扩大336..943行走范围或改变Camera Zoom1。
+- LayoutRoot统一管理图片、道具和地面投影锚点；RemoteTransform2D绑定既有工作组件，原Interactions路径、GameManager规则和存档状态继续复用。configure_layout可统一调整父变换并保持地面y560。
+- 当前任务物品单独描边；领取后真实道具隐藏，审批后显示结果/印章动作及下一步。清洁工具仅当前保洁可领取，工具独立于工作证槽。原紫衣清洁素材用局部网格拖洗，面部与脚底不变；松键、移动、换身份会取消并恢复，污渍随进度淡出。
+- 实际流程发现205相邻领取/审批误触：恢复按最近物品选择，交互半径对齐实际道具至28；新增“审批点按E不得领取旁边通行单”的回归，未改变先领取再审批的顺序。
+- 权限提示精简，拒绝后焦点留在STAFF；楼梯菜单按I可打开真实背包装配，不触发失败，正常楼层传送保留。
+- Godot4.7.2 Compatibility/macOS：cleaning_tools_2f_smoke 40项通过，shared_hub_locations_smoke 76项通过，service_hub_v2_feedback_smoke 26项通过，foundation_smoke通过；权限UI定向通过；最终图形full_mainline_escape从普通新游戏跑通8任务、实际309 CG及EXIT通过。初次205误触失败证据保留，修正后最终日志无ERROR/脚本错误。headless系统字体/编辑器设置沙箱告警仍独立记录。
+- 均为自动化/代理窗口证据，不代表人工验收。用户暂停逐项验收，待本轮完整试玩统一反馈。未提交PR、推送或合并main。
+
+
+## 2026-11-28 全楼层STAFF与204并行领取（独立测试副本）
+
+基线 bcf13b15dc0874d9509cf7b97d74f29f05aeddf1，分支 work/member-B-service-hub-2f，未提交、未推送。权限主提示和辅助提示按本轮原文更新，I仍直达背包装备。1F/4F复用共享适配器；所有可用楼梯菜单提供STAFF，方向、楼层门槛不变。204工具与巡房记录可在同一次入室中切身份领取，仍要求双证、清理及原房交付；205领取先于审批。跨楼层只显示本层有效任务高亮。清洁车顶部/侧面毛巾移除，工具层补全透明边界。1F无门调度冷却结束后可能为负，存档序列化归零，避免室内记忆校验失败。建筑延伸图仅待确认预览，未接入。
+
+macOS Apple M1 Pro / Godot4.7.2 Compatibility：foundation_smoke、cleaning_tools_2f_smoke、shared_hub_locations_smoke、service_hub_v2_feedback_smoke、all_stairs_hub_ui_smoke均退出0。全楼梯UI使用已解锁路线、固定位置及暂停NPC的明确fixture，真实E/菜单/背包输入通过；不替代正常路线验证。完整full_mainline_escape_smoke从正常新游戏通过八任务、309CG、403、501至实际EXIT；自动位置、员工朝向及计时控制仍是测试前提，并非人工通关。204额外验证同次领取、双证/身份、清洁取消、存档恢复及失败重试。
+
+本轮实际1280×720中文权限面板已截图检查；其他分辨率、英文及跨机器视觉未验证。headless日志含原有macOS系统字体/证书诊断；未见本轮最终图形流程脚本错误。中间fixture失败日志保留，不覆盖；右梯fixture起初被合法路线边界回夹，改用已解锁前提复核，不放松游戏限制。人工验收待进行。证据及美术预览：工作区outputs/hub_allstairs_20261128；原始记录/tmp/hub_allstairs_20261128。
+
+
+## 2026-11-29 最终共享工作间接入（独立开发版）
+
+最终确认图已接入，运行素材为service_hub_final，三层静态分区＋十层动态PNG，人物与车顶/侧面毛巾已移除并补全背景；原始Carol及动画继续由正式角色系统绘制。构图、紫调材质、外围右侧渐隐保留；源图原生1672×941，按楼层顶线190.625/地面560等比映射，CameraZoom1、Carol190、边界336..943不变。全部锚点从manifest与统一LayoutRoot投影，不再使用旧图坐标。Terese室内图层/进出同步及读取记忆后的新建同伴时序已修复。
+
+权限双提示/I背包、任意A/B员工证入口、204并行领取/双证、205先领取再审批、1–5F所有可用楼梯及原通行限制均保留。完整主线从正常新游戏至EXIT及定向工具/双证/误触/动画/存档/重试/同伴测试均退出0；真实窗口1280×720中文图像检查。不是人工通关或跨平台验收。日志中的macOS字体/证书/编辑器偏好写权限诊断与游戏脚本错误区分记录；中间失败证据保留。
+
+团队调用见[共享接口说明](shared_service_hub.md)：稳定场景scenes/work/service_hub/service_hub.tscn、楼层适配器floor_service_hub.gd、get_station_position/configure_layout/bind_work及GameManager状态接口。远端main9d8a09a源代码兼容核对完成：任务/角色/楼层业务模块无上游改动，main.gd三方模拟无冲突；队友音乐及章节尚未与本地改动合并，组合运行仍待合入时验证。基线bcf13b15，分支work/member-B-service-hub-2f，未提交/推送/合并。最终备份outputs/hub_final_delivery_20261129。
+
+
+## 2026-11-29 全酒店共享任务中心
+
+工作间内任务操作不再绑定入口楼层。每层适配器通过同一WORK_SCENES表补齐原有七种工作组件；已存在节点复用，不产生重复。GameManager.is_work_floor_allowed仅对室内共享目标放行，原走廊污渍、403员工、救援及客房交付保留楼层规则。入口/出口不修改current_floor或楼层解锁，仍返回原入口。工具、包裹、巡房记录、通行单与审批资料按全局任务标记显示，非当前已接受任务无高亮、无交互Area；205未解锁审批无E目标，且不回退误选邻物品。移除“本层暂无当前任务物品”和相关旧楼层引导，202交付叙述改为从员工工作间领取。
+
+验证：foundation、全局工作间新测试、原共享区域/反馈测试退出0；全局测试覆盖1F的202领取、身份、工具/记录并行、205顺序、302审批、跨层存档、计时和原入口返回/禁止楼层绕过。正常新游戏到EXIT再次通过，特意在1F领取202后回2F交付。旧205测试曾期望未解锁审批仍是E目标，按新“无效交互不响应”规则改为断言空目标，保留原失败日志。自动测试有位置/朝向/计时fixture，不替代人工试玩。修改前后备份outputs/hub_global_delivery_20261129；未提交、推送或合并main。
+
+
+## 2026-11-29 身份限制简化与Terese门外等待
+
+204任务定义新增submission_cards，保留保洁＋保安双证及各工作步骤角色，全部完成后任一当前保洁/保安可交付；其他任务不变。309楼层路由和救援host取消保洁门禁，302完成及登记审批仍是必要条件，CG结算流程不变。同步HUD、指引、失败提示及新增文案英文键。
+
+Terese在STAFF外原楼层入口等待，不进入室内，不跨区域snap；暂停physics并在室内隐藏，退出自动恢复。等待由现有area_context与return_position推导，新存档字段/救援事实均未增加。safe-return回调尊重等待，restore时setup先判断区域再决定跟随。
+
+自动验证：foundation、204保洁身份真实E交付、全局跨层任务、最终场景反复进出/等待坐标/室内存档/501失败重试均退出0。完整主线实际保持经理身份进入309CG并完成救援，随后403/501/EXIT通过。截图为原生1280×720 Compatibility；测试仍控制位置、朝向及时间，不是人工通关。旧companion可见性断言按新等待规则更新；原reunion旧fixture身份预期同步，未单独重跑该旧fixture，实际CG由完整主线覆盖。未提交PR、未合并main。备份outputs/hub_permissions_wait_20261129，人工验收待进行。
+
+
+
+## 2026-11-29 main 合并候选（暂停，尚未发布）
+
+用户已初步人工试玩验收并授权PR及合并。独立候选 work/shared-hub-integration-20261129 已合入 origin/main@22aa020，保留音乐、章节动画及手机剧情。仅追加文档/en.po发生冲突，双方内容保留；无运行代码冲突。候选提交055dae7，干净导入退出0，foundation_smoke退出0。task_checkpoint_smoke退出1：旧夹具没有领取201清洁工具即执行清洁，随后七项断言失败。未放宽断言或绕过工具规则；按用户“运行失败暂停”指示，不推送、不开PR、不合并远端main。日志 /private/tmp/hub_merge_checks/checkpoint.log。继续前需使检查点夹具覆盖新的实际工具领取流程，并重跑CI及主线。
+
+已启动的Compatibility完整新游戏主线随后退出0（full_mainline_escape_smoke），含最新音乐切换、原309救援、403/501至EXIT。此成功不覆盖检查点专项失败；候选仍暂停发布。
+
+
+## 2026-11-29 共享工作间发布候选复核（替代上条暂停状态）
+
+用户已初步人工试玩通过并再次授权直接PR/合并。候选基于最新远端main 22aa020；组员音乐、报幕及手机剧情保留。运行逻辑与已验收版一致，仅同步旧测试的工具领取及室内工作位置：检查点两轮均实际领工具；原取消、超时、抓获、重复重试、恢复与交付断言保留；门生命周期/后段主线/跨进程存读夹具改在共享工作间操作，未删除或跳过测试。辅助前置夹具改为等待真实区域切换，其调用点同步await。本地化检查要求领取工具步骤及目标；存档夹具退出时释放主场景音频，避免已知播放资源残留。
+
+macOS Apple M1 Pro，Godot4.7.2.stable.ed1daf0bf Compatibility：干净导入、foundation、task_checkpoint、staff_core、work_items、known_monster_rules、task_door_lifecycle、localization、late_mainline、memory_storage、memory_save/load，以及清洁工具、全局共享、Terese等待/重试、全楼梯菜单均退出0。完整新游戏八任务/309CG/音乐切换/403/501/实际EXIT此前已在同一合并运行代码上退出0，本次仅测试夹具变更不重复跑。原生1280×720中文权限截图已检查；全楼梯检查须图形模式，误用headless会在frame_post_draw等待超时，该诊断保留于本地，不当作功能失败或跳过渲染。非人工连续通关、非跨平台验收；远端CI与PR状态另见发布记录。证据见[候选检查](qa_evidence/shared_hub_merge_20261129/README.md)。

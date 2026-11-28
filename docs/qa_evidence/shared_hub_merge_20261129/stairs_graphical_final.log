@@ -1,0 +1,70 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.3 - Compatibility - Using Device: Apple - Apple M1 Pro
+
+2026-11-29 02:57:52.585 Godot[99472:3383304] +[IMKClient subclass]: chose IMKClient_Modern
+2026-11-29 02:57:58.601 Godot[99472:3383304] +[IMKInputSession subclass]: chose IMKInputSession_Modern
+PASS Real E opens STAFF floor1 uptrue
+PASS Exact permission messages
+PASS Owned-only safe rejection
+PASS I opens equipment directly
+PASS Equipped enters floor1 uptrue
+PASS Hub cannot bypass floor gate
+PASS No phantom task highlights
+PASS Return to original staircase
+PASS Real E opens STAFF floor2 upfalse
+PASS Exact permission messages
+PASS Owned-only safe rejection
+PASS I opens equipment directly
+PASS Equipped enters floor2 upfalse
+PASS Hub cannot bypass floor gate
+PASS No phantom task highlights
+PASS Return to original staircase
+PASS Real E opens STAFF floor2 uptrue
+PASS Exact permission messages
+PASS Owned-only safe rejection
+PASS I opens equipment directly
+PASS Equipped enters floor2 uptrue
+PASS Hub cannot bypass floor gate
+PASS No phantom task highlights
+PASS Return to original staircase
+PASS Real E opens STAFF floor3 upfalse
+PASS Exact permission messages
+PASS Owned-only safe rejection
+PASS I opens equipment directly
+PASS Equipped enters floor3 upfalse
+PASS Hub cannot bypass floor gate
+PASS No phantom task highlights
+PASS Return to original staircase
+PASS Real E opens STAFF floor3 uptrue
+PASS Exact permission messages
+PASS Owned-only safe rejection
+PASS I opens equipment directly
+PASS Equipped enters floor3 uptrue
+PASS Hub cannot bypass floor gate
+PASS No phantom task highlights
+PASS Return to original staircase
+PASS Real E opens STAFF floor4 upfalse
+PASS Exact permission messages
+PASS Owned-only safe rejection
+PASS I opens equipment directly
+PASS Equipped enters floor4 upfalse
+PASS Hub cannot bypass floor gate
+PASS No phantom task highlights
+PASS Return to original staircase
+PASS Real E opens STAFF floor4 uptrue
+PASS Exact permission messages
+PASS Owned-only safe rejection
+PASS I opens equipment directly
+PASS Equipped enters floor4 uptrue
+PASS Hub cannot bypass floor gate
+PASS No phantom task highlights
+PASS Return to original staircase
+PASS Real E opens STAFF floor5 upfalse
+PASS Exact permission messages
+PASS Owned-only safe rejection
+PASS I opens equipment directly
+PASS Equipped enters floor5 upfalse
+PASS Hub cannot bypass floor gate
+PASS No phantom task highlights
+PASS Return to original staircase
+ALL_STAIRS_UI: PASS[]

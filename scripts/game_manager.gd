@@ -208,6 +208,13 @@ func get_task_view() -> Dictionary:
 	}
 
 
+func _parallel_204_target() -> String:
+	if current_task_id!=TUTORIAL_04_ID or task_status!="ACTIVE":return ""
+	if not _world_flags.get("tutorial_patrol_collected",false) and CardManager.active_card=="SECURITY":return "PATROL_CABINET_204"
+	if not has_cleaning_tools():return "HUB_CLEANING_TOOLS"
+	if not _world_flags.get("tutorial_patrol_collected",false):return "PATROL_CABINET_204"
+	return "STAIN_204"
+
 func _get_task_step(definition: Dictionary) -> String:
 	if definition.is_empty(): return ""
 	if LATE_TASKS.has(current_task_id):
@@ -216,10 +223,14 @@ func _get_task_step(definition: Dictionary) -> String:
 			"FAILED": return "重新挑战后回%s接受，救援和前序成果保留。" % definition["room_id"]
 			"COMPLETED": return "403已交付；从右端楼梯上5F，在501接离店任务。" if current_task_id == TASK_04_ID else "离店单已交付；前往五楼消防出口按E逃离。"
 			"READY_TO_SUBMIT": return "返回%s按E交付" % definition["room_id"]
-			"ACTIVE": return "在巡房员工身后站定，长按E偷取巡房记录。" if current_task_id == TASK_04_ID else "切为当前经理身份，在五楼离店登记台按E批准。"
+			"ACTIVE": return "在巡房员工身后站定，长按E偷取巡房记录。" if current_task_id == TASK_04_ID else "在任意可用楼梯进入员工工作间，切为当前经理身份，在审批台按E批准。"
 	if task_status == "COMPLETED" and definition.has("work_steps"):
 		return "二楼五项任务已交付，前往3F继续309登记。" if current_task_id == TUTORIAL_05_ID else "前往%s继续下一项任务。" % ("204" if current_task_id == TUTORIAL_03_ID else "205")
 	if task_status not in ["ACTIVE", "READY_TO_SUBMIT"]: return ""
+	if not _parallel_204_target().is_empty():
+		return {"HUB_CLEANING_TOOLS":"工作间切为保洁领取工具；可同时切保安领取巡房记录。","PATROL_CABINET_204":"工作间切为保安领取巡房记录；工具与记录可一次领齐。","STAIN_204":"工具和记录已领取，返回204污渍处用保洁身份长按E清理。"}[_parallel_204_target()]
+	if task_status=="ACTIVE" and not get_cleaning_tools_flag().is_empty() and CardManager.has_card("CLEANER") and not has_cleaning_tools():
+		return "楼梯按E选择员工工作间，在保洁车旁按E领取本次清洁工具。"
 	var steps: Array = definition["steps"]
 	if task_status == "READY_TO_SUBMIT":
 		return "返回%s按E交付" % definition["room_id"] if definition.has("work_steps") else steps.back()
@@ -235,6 +246,8 @@ func _get_task_step(definition: Dictionary) -> String:
 
 
 func _get_task_target(definition: Dictionary) -> String:
+	if not _parallel_204_target().is_empty():return _parallel_204_target()
+	if task_status=="ACTIVE" and not get_cleaning_tools_flag().is_empty() and CardManager.has_card("CLEANER") and not has_cleaning_tools():return "HUB_CLEANING_TOOLS"
 	if LATE_TASKS.has(current_task_id):
 		if task_status in ["AVAILABLE", "FAILED", "READY_TO_SUBMIT"]: return "ROOM_" + definition["room_id"]
 		if task_status == "COMPLETED": return "STAIRS_UP_4F" if current_task_id == TASK_04_ID else "EXIT_5F"
@@ -252,8 +265,8 @@ func _get_task_target(definition: Dictionary) -> String:
 func _get_task_target_label(definition: Dictionary) -> String:
 	var target := _get_task_target(definition)
 	if LATE_TASKS.has(current_task_id):
-		return {"ROOM_403": "返回403", "ROOM_501": "返回501", "STAFF_PATROL_4F": "4F巡房员工", "EXIT_REGISTER_5F": "五楼离店登记台", "STAIRS_UP_4F": "4F右梯 → 5F", "EXIT_5F": "五楼消防出口"}.get(target, target)
-	var labels := {"STAFF_MANAGER_1F": "一楼经理", "CARD_BAG": "I证件管理", "STAIRS_UP_2F": "二楼右梯 → 3F", "ROOM_204": "前往204", "ROOM_205": "前往205", "ROOM_SERVICE_203": "二楼房务登记台", "STAIN_204": "204独立污渍", "PATROL_CABINET_204": "二楼巡房资料柜", "TRANSIT_PICKUP_205": "二楼通行单领取点", "TRANSIT_REGISTER_205": "二楼通行登记台"}
+		return {"ROOM_403": "返回403", "ROOM_501": "返回501", "STAFF_PATROL_4F": "4F巡房员工", "EXIT_REGISTER_5F": "员工工作间审批台", "STAIRS_UP_4F": "4F右梯 → 5F", "EXIT_5F": "五楼消防出口"}.get(target, target)
+	var labels := {"HUB_CLEANING_TOOLS":"员工工作间保洁车 · 领取工具", "PARCEL_CABINET_2F":"员工工作间包裹柜", "STAFF_MANAGER_1F": "一楼经理", "CARD_BAG": "I证件管理", "STAIRS_UP_2F": "二楼右梯 → 3F", "ROOM_204": "前往204", "ROOM_205": "前往205", "ROOM_SERVICE_203": "员工工作间审批台", "STAIN_204": "204独立污渍", "PATROL_CABINET_204": "员工工作间资料袋", "TRANSIT_PICKUP_205": "员工工作间资料袋", "TRANSIT_REGISTER_205": "员工工作间审批台"}
 	if definition.has("work_steps") and task_status == "READY_TO_SUBMIT": return "返回" + definition["room_id"]
 	return labels.get(target, target)
 
@@ -268,6 +281,28 @@ func get_completed_task_ids() -> Array[String]:
 
 func get_world_flags() -> Dictionary:
 	return _world_flags.duplicate(true)
+
+# Separate task inventory; checkpoint and memory already preserve world flags.
+func get_cleaning_tools_flag() -> String:
+	return {TASK_01_ID: "cleaning_tools_201", TUTORIAL_04_ID: "cleaning_tools_204"}.get(current_task_id, "")
+
+func has_cleaning_tools() -> bool:
+	var flag := get_cleaning_tools_flag()
+	return not flag.is_empty() and _world_flags.get(flag, false)
+
+func collect_cleaning_tools() -> bool:
+	if task_status != "ACTIVE" or not is_world_input_allowed() or get_cleaning_tools_flag().is_empty() or has_cleaning_tools():
+		return false
+	if not _has_floor_host() or _floor_host.get_child_count() != 1:
+		return false
+	var floor_node := _floor_host.get_child(0)
+	if not floor_node.has_method("can_collect_cleaning_tools") or not floor_node.can_collect_cleaning_tools():
+		return false
+	_world_flags[get_cleaning_tools_flag()] = true
+	task_updated.emit()
+	memory_stable_point.emit("CLEANING_TOOLS_COLLECTED")
+	return true
+
 
 func get_open_modals() -> Array[String]:
 	var ids: Array[String] = []
@@ -336,7 +371,7 @@ func validate_memory_state(value: Dictionary) -> bool:
 	if value.player.has("stamina") and not _is_valid_saved_stamina(value.player.stamina): return false
 	for coordinate: Variant in value.player.position:
 		if not is_finite(float(coordinate)): return false
-	if not preload("res://scenes/levels/floor.gd").is_memory_position_on_corridor(value.player.position): return false
+	if not value.get("floor") is Dictionary or not preload("res://scenes/work/service_hub/service_hub_state.gd").valid_player_location(value.player.position,value.floor): return false
 	if not value.get("floor") is Dictionary or value.floor.get("floor_number") != value.current_floor or not preload("res://scenes/levels/floor.gd").validate_memory_state(value.floor): return false
 	if not value.get("retry_checkpoint") is Dictionary or not _validate_encoded_task_checkpoint(value.retry_checkpoint): return false
 	if status in ["ACTIVE", "READY_TO_SUBMIT"] and value.retry_checkpoint.get("task_id") != task_id: return false
@@ -512,15 +547,21 @@ func is_interaction_allowed(target_id: String) -> bool:
 		return false
 	if not ENABLED_TASKS.has(current_task_id):
 		return false
+	if _has_floor_host() and _floor_host.get_child_count()==1:
+		var floor_node: Node=_floor_host.get_child(0)
+		if floor_node.has_method("is_work_location_allowed") and not floor_node.is_work_location_allowed(target_id):return false
 	var definition: Dictionary = get_task_definition(current_task_id)
 	if definition.get("work_type", "") == "STEAL_FILE":
 		return current_floor == definition["work_floor"] and target_id == definition["target_id"] and not _world_flags.get(definition["work_flag"], false)
 	if not target_id.is_empty() and target_id == definition["staff_target_id"]:
 		return not CardManager.has_card(definition["required_card"])
 	if definition.has("work_steps"):
+		if not is_work_floor_allowed(target_id):return false
 		for work: Dictionary in definition["work_steps"]:
 			if not _world_flags.get(work["flag"], false):
-				return target_id == work["target_id"] and has_required_equipment(current_task_id)
+				if definition.get("parallel_work_steps",false):
+					if target_id == work["target_id"]:return has_required_equipment(current_task_id)
+				else:return target_id == work["target_id"] and has_required_equipment(current_task_id)
 		return false
 	if target_id == definition["target_id"]:
 		return not _world_flags.get(definition["work_flag"], false)
@@ -750,12 +791,15 @@ func record_work_started(target_id: String) -> bool:
 
 
 func record_work_result(target_id: String) -> bool:
+	if target_id in ["STAIN_201","STAIN_204"] and _has_floor_host() and _floor_host.get_child_count()==1:
+		var floor_node := _floor_host.get_child(0)
+		if floor_node.has_method("can_collect_cleaning_tools") and not has_cleaning_tools():return false
 	if not is_interaction_allowed(target_id):
 		return false
 	var definition: Dictionary = get_task_definition(current_task_id)
 	if definition.get("work_type", "") == "STEAL_FILE": return false
 	if definition.has("work_steps"):
-		if current_floor != definition["work_floor"] or not has_required_equipment(current_task_id):
+		if not is_work_floor_allowed(target_id) or not has_required_equipment(current_task_id):
 			return false
 		for work: Dictionary in definition["work_steps"]:
 			if work["target_id"] != target_id:
@@ -769,7 +813,7 @@ func record_work_result(target_id: String) -> bool:
 			memory_stable_point.emit("WORK_STEP_COMPLETED")
 			return true
 		return false
-	if not ENABLED_TASKS.has(current_task_id) or target_id != definition["target_id"] or current_floor != definition["work_floor"]:
+	if not ENABLED_TASKS.has(current_task_id) or target_id != definition["target_id"] or not is_work_floor_allowed(target_id):
 		return false
 	if CardManager.active_card != definition["required_card"] or _world_flags.get(definition["work_flag"], false):
 		return false
@@ -802,11 +846,16 @@ func submit_task(task_id: String) -> bool:
 		return false
 	if not ENABLED_TASKS.has(current_task_id) or task_id != current_task_id:
 		return false
+	if _has_floor_host() and _floor_host.get_child_count()==1:
+		var floor_node: Node=_floor_host.get_child(0)
+		if floor_node.has_method("is_in_service_hub") and floor_node.is_in_service_hub():return false
 	var definition: Dictionary = get_task_definition(task_id)
 	if current_floor != definition["offer_floor"] or not _world_flags.get(definition["work_flag"], false):
 		return false
 	if definition.has("work_steps") and not definition["work_steps"].all(func(work: Dictionary): return _world_flags.get(work["flag"], false)):
 		return false
+	var allowed_submission: Array=definition.get("submission_cards",[])
+	if not allowed_submission.is_empty() and not allowed_submission.has(CardManager.active_card):return false
 	var submission_card := get_submission_card(task_id)
 	if (not submission_card.is_empty() and CardManager.active_card != submission_card) or (definition.has("work_steps") and not has_required_equipment(task_id)):
 		return false
@@ -816,6 +865,7 @@ func submit_task(task_id: String) -> bool:
 
 func get_submission_card(task_id: String) -> String:
 	var definition := get_task_definition(task_id)
+	if definition.has("submission_cards"):return ""
 	var work_steps: Array = definition.get("work_steps", [])
 	return work_steps.back()["required_card"] if not work_steps.is_empty() else definition.get("required_card", "")
 
@@ -874,7 +924,7 @@ func can_escape() -> bool:
 
 
 func get_story_objective() -> String:
-	if not has_friend: return "309登记已批准；切为保洁身份进入309。"
+	if not has_friend: return "309登记已批准；前往309进入救援，无需切换身份。"
 	if not _completed_task_ids.has(TASK_04_ID): return "Terese已同行；前往4F403取得并交付巡房记录。"
 	if not _completed_task_ids.has(TASK_05_ID): return "403已交付；前往5F501办理并交付离店单。"
 	return "离店单已交付；前往五楼消防出口按E逃离。"
@@ -1006,3 +1056,17 @@ func _set_state(next_state: String) -> void:
 		return
 	game_state = next_state
 	state_changed.emit(game_state)
+
+
+func get_parallel_work_target() -> String:
+	## Public, read-only guidance hook for shared workroom scenes.
+	return _parallel_204_target()
+
+
+func is_work_floor_allowed(target_id: String) -> bool:
+	# Only indoor shared work is floor-independent. Stains/staff/rescue/delivery stay put.
+	if _has_floor_host() and _floor_host.get_child_count()==1:
+		var floor_node: Node=_floor_host.get_child(0)
+		if floor_node.has_method("is_shared_work_target") and floor_node.is_shared_work_target(target_id):
+			return floor_node.is_in_service_hub()
+	return current_floor==get_task_definition(current_task_id).get("work_floor",0)

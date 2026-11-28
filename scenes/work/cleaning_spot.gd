@@ -11,6 +11,8 @@ signal interaction_state_changed(target_id: String, state: Dictionary)
 @export var required_card: String = "CLEANER"
 @export var hold_duration: float = 1.5
 
+var requires_cleaning_tools := false # Enabled only by the 2F service-room adapter.
+
 var _task_active: bool = false
 var _player_in_range: bool = false
 var _is_interacting: bool = false
@@ -124,6 +126,7 @@ func can_interact() -> bool:
 		and not _player.is_moving
 		and GameManager.is_world_input_allowed()
 		and CardManager.active_card == required_card
+		and (not requires_cleaning_tools or GameManager.has_cleaning_tools())
 	)
 
 
@@ -166,6 +169,8 @@ func get_interaction_block_reason() -> String:
 		return "WORLD_LOCKED"
 	if CardManager.active_card != required_card:
 		return "WRONG_IDENTITY"
+	if requires_cleaning_tools and not GameManager.has_cleaning_tools():
+		return "TOOLS_REQUIRED"
 	return "READY"
 
 

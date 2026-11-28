@@ -334,9 +334,9 @@ func _on_task_offered(task_id: String) -> void:
 	elif task_id == GameManager.TASK_01_ID:
 		_show_notice("201 的客人提出清洁任务；请在面板中确认接受，接受后开始 210 秒计时。")
 	elif task_id == GameManager.TASK_03_ID:
-		_show_notice("302管理授权任务待接受：沿用经理证，装备并切为当前身份，回3F登记台批准。")
+		_show_notice("302管理授权任务待接受：沿用经理证，装备并切为当前身份，到员工工作间批准。")
 	elif task_id == GameManager.TASK_02_ID:
-		_show_notice("202包裹任务待接受：一楼保安取证 → Q切保安 → 二楼保管柜领取 → 回202交付。")
+		_show_notice("202包裹任务待接受：一楼保安取证 → Q切保安 → 员工工作间领取 → 回202交付。")
 	_refresh_objective()
 
 
@@ -351,9 +351,9 @@ func _on_task_accepted(task_id: String) -> void:
 		return
 	if task_id == GameManager.current_task_id and GameManager.task_status == "ACTIVE":
 		if task_id == GameManager.TASK_03_ID:
-			_show_notice("沿用经理证，I装备／Q切当前经理 → 回3F登记台按E批准309。")
+			_show_notice("沿用经理证，I装备／Q切当前经理 → 任意楼梯选择员工工作间，在审批台按E批准309。")
 			return
-		_show_notice("任务已接受：回一楼在保安身后取证，Q切保安身份，返回二楼保管柜领取，再回202交付。" if task_id == GameManager.TASK_02_ID else "任务已接受：回 1F 取得保洁工作证，再到 2F 扫帚旁清理，最后回 201 交付。")
+		_show_notice("任务已接受：回一楼在保安身后取证，Q切保安身份，进入员工工作间领取包裹，再回202交付。" if task_id == GameManager.TASK_02_ID else "任务已接受：回 1F 取得保洁工作证，进入员工工作间领取清洁工具，返回201污渍处清理，最后交付。")
 
 
 func _refresh_objective() -> void:
@@ -404,8 +404,8 @@ func _task_03_objective() -> String:
 		"ACTIVE":
 			if not CardManager.has_card("MANAGER"): return "回1F经理身后长按E取得工作证。"
 			if not CardManager.get_equipped_cards().has("MANAGER"): return "I将经理证放入佩戴槽。"
-			return "3F登记台按E批准309。" if CardManager.active_card == "MANAGER" else "Q切为经理，再回3F登记台批准。"
-		"COMPLETED": return GameManager.get_story_objective() if GameManager.has_friend else "309登记已批准；切为保洁身份进入309，寻找Terese。"
+			return "进入员工工作间，在审批台按E批准309。" if CardManager.active_card == "MANAGER" else "进入员工工作间，Q切为经理后审批。"
+		"COMPLETED": return GameManager.get_story_objective() if GameManager.has_friend else "309登记已批准；直接进入309，寻找Terese。"
 		"FAILED": return "回302重新接受；201／202成果保留。"
 	return "前往3F的302。"
 

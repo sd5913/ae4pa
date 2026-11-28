@@ -163,7 +163,7 @@ func _run() -> void:
 	await _tap()
 	_expect(game.task_status == "COMPLETED" and game.get_world_flags().get("parcel_delivered",false) and not game.get_available_floors().has(3), "Real202 E delivery unlocks next tutorial rather than skipping to3F")
 	await _read_monster_dialogue()
-	_expect(load("res://scenes/tests/core/tutorial_test_setup.gd").complete_remaining(game, cards, main), "Explicit tutorial prerequisite fixture; actual new tasks tested by five_monster_main_flow")
+	_expect(await load("res://scenes/tests/core/tutorial_test_setup.gd").complete_remaining(game, cards, main), "Explicit tutorial prerequisite fixture; actual new tasks tested by five_monster_main_flow")
 	await _travel(3)
 	_expect(game.can_offer_task("TASK_03_AUTHORIZE"), "3F independently exposes302 authorization after five tutorials")
 	# Explicit302 acceptance fixture opens the new compulsory route gate.

@@ -7,8 +7,10 @@ const PAUSE_MODAL := "PAUSE"
 
 var _modal_id := ""
 var _title: Label
+var _auxiliary: Label
 var _message: Label
 var _choices: VBoxContainer
+var _staff_button: Button
 var _close: Button
 var _menu: Button
 var _memory_buttons: Array[Button] = []
@@ -40,6 +42,11 @@ func _ready() -> void:
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(_message)
+	_auxiliary=Label.new()
+	_auxiliary.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	_auxiliary.add_theme_font_size_override("font_size",14)
+	_auxiliary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	content.add_child(_auxiliary)
 	_choices = VBoxContainer.new()
 	content.add_child(_choices)
 	_menu = Button.new()
@@ -76,18 +83,41 @@ func _show_floors(message: String) -> void:
 	for child in _choices.get_children():
 		_choices.remove_child(child)
 		child.queue_free()
+	_staff_button=null
 	for floor_number: int in GameManager.get_stair_destinations():
 		var button := Button.new()
 		button.text = "%dF" % floor_number
 		button.pressed.connect(_request_floor.bind(floor_number))
 		_choices.add_child(button)
+	var floor_node = GameManager._floor_host.get_child(0)
+	if floor_node.has_method("is_at_service_stair") and floor_node.is_at_service_stair():
+		var staff_button := Button.new()
+		_staff_button=staff_button
+		staff_button.text = "员工工作间（STAFF）"
+		staff_button.tooltip_text="A/B任意槽装备员工证即可进入；仅收藏不算。"
+		staff_button.pressed.connect(_request_service_hub)
+		_choices.add_child(staff_button)
 	_choices.show()
 	_menu.hide()
 	if message.is_empty():
 		message = "请选择楼层。" if _choices.get_child_count() else "目前没有可前往的楼层。"
 	_message.text = message
+	_auxiliary.text="尚未装备员工工作证，请打开背包装备" if message=="身份不符，禁止进入" else ""
+	_auxiliary.visible=not _auxiliary.text.is_empty()
 	if _choices.get_child_count():
 		_choices.get_child(0).grab_focus()
+
+
+func _request_service_hub() -> void:
+	if _modal_id != FLOOR_MODAL:return
+	var floor_node = GameManager._floor_host.get_child(0)
+	if not floor_node.has_equipped_staff_card():
+		_show_floors("身份不符，禁止进入")
+		if is_instance_valid(_staff_button):_staff_button.grab_focus()
+		return
+	close_page()
+	if not await floor_node.change_service_area(true):
+		_show_floors("当前无法进入员工工作间，请先结束对话或核验。")
 
 
 func _request_floor(floor_number: int) -> void:
@@ -130,6 +160,18 @@ func close_page() -> void:
 func _input(event: InputEvent) -> void:
 	if preload("res://scenes/ui/memory_ui.gd").is_open(): return
 	if not visible or event.is_echo():
+		return
+	if _modal_id == FLOOR_MODAL and event.is_action_pressed("open_bag"):
+		close_page()
+		var bag=get_parent().get_parent().get_node_or_null("MenuLayer/Bag")
+		if bag!=null:bag.open_bag()
+		get_viewport().set_input_as_handled()
+		return
+	if _modal_id == FLOOR_MODAL and event.is_action_pressed("interact"):
+		var focused := get_viewport().gui_get_focus_owner()
+		get_viewport().set_input_as_handled()
+		if focused is Button and (_choices.is_ancestor_of(focused) or focused==_close):
+			focused.pressed.emit()
 		return
 	if event.is_action_pressed("pause"):
 		close_page()
