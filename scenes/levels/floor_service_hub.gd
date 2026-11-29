@@ -137,10 +137,24 @@ func _process(delta: float) -> void:
 	_refresh_component_eligibility()
 	if is_instance_valid(_held_work) and (not GameManager.is_world_input_allowed() or player.is_moving or not _held_work.can_interact()):_cancel_held_interaction()
 
+func _physics_process(delta: float) -> void:
+	if not _inside_hub and not _transitioning:
+		super._physics_process(delta)
+
+
+func get_escape_gate_at_player() -> String:
+	if _inside_hub or _transitioning:
+		return ""
+	return super.get_escape_gate_at_player()
+
+
 func _choose_interaction_target() -> Dictionary:
 	if _transitioning:return {}
 	if not _inside_hub:
-		return super._choose_interaction_target()
+		var corridor := super._choose_interaction_target()
+		if corridor.is_empty() and floor_number >= 4 and super.is_player_at_stair(false) and can_enter_service_hub():
+			return {"id": "HUB_ENTRY", "kind": "HUB_ENTRY"}
+		return corridor
 	if absf(player.global_position.x-_hub.get_station_position("HUB_CLEANING_TOOLS").x)<=38 and not GameManager.get_cleaning_tools_flag().is_empty() and GameManager.task_status=="ACTIVE" and not GameManager.has_cleaning_tools():
 		return {"id":"HUB_CLEANING_TOOLS","kind":"TOOLS"}
 	if absf(player.global_position.x-_hub.get_station_position("HUB_EXIT").x)<=38:return {"id":"HUB_RETURN_%dF" % floor_number,"kind":"HUB_EXIT"}
@@ -165,6 +179,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("interact") and not event.is_echo() and not _needs_e_release and GameManager.is_world_input_allowed():
 		var target:=_choose_interaction_target()
+		if target.get("kind", "") == "HUB_ENTRY":
+			get_viewport().set_input_as_handled()
+			_needs_e_release = true
+			change_service_area(true)
+			return
 		if target.get("kind","")=="TOOLS":
 			get_viewport().set_input_as_handled()
 			_needs_e_release=true
@@ -232,6 +251,7 @@ func _set_service_area(inside: bool) -> void:
 	for child: CanvasItem in _corridor_visibility:
 		child.visible=false if inside else _corridor_visibility[child]
 	$DoorRoot.visible=not inside
+	if is_instance_valid(_escape_guard): _escape_guard.visible = not inside
 	$ServiceHubEntrance.visible=not inside
 	$DoorRoot.process_mode=Node.PROCESS_MODE_DISABLED if inside else Node.PROCESS_MODE_INHERIT
 	_door_scheduler.process_mode=Node.PROCESS_MODE_DISABLED if inside else Node.PROCESS_MODE_INHERIT

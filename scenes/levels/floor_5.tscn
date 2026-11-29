@@ -1,8 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/levels/floor_base.tscn" id="1_base"]
 [ext_resource type="PackedScene" path="res://scenes/levels/floor_5_art.tscn" id="art"]
-[ext_resource type="PackedScene" path="res://scenes/work/exit_register_5f.tscn" id="register"]
 
 [ext_resource type="Script" path="res://scenes/levels/floor_service_hub.gd" id="service_hub"]
 
@@ -16,17 +15,19 @@ visible = false
 [node name="Player" parent="." index="2"]
 z_index = 1
 
-[node name="ExitRegister5F" parent="Interactions" instance=ExtResource("register")]
-position = Vector2(760, 560)
-z_index = 1
+[node name="EscapeFormPickup" type="Node2D" parent="Interactions"]
+position = Vector2(240, 560)
+z_index = 2
 
-[node name="Task501AcceptSafe" type="Marker2D" parent="Interactions"]
-position = Vector2(900, 560)
+[node name="Form" type="Polygon2D" parent="Interactions/EscapeFormPickup"]
+position = Vector2(0, -32)
+color = Color(0.95, 0.85, 0.68, 1)
+polygon = PackedVector2Array(-13, -9, 13, -9, 13, 9, -13, 9)
 
 [node name="Room501" type="Marker2D" parent="DoorRoot" index="0"]
 position = Vector2(1087.5, 560)
 metadata/room_number = 501
-metadata/monster_type = "CHECKER"
+metadata/monster_type = "SESSION_RANDOM"
 
 [node name="Room502" type="Marker2D" parent="DoorRoot" index="1"]
 position = Vector2(1696.875, 560)

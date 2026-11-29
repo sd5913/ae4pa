@@ -23,6 +23,7 @@
 script = ExtResource("1_main")
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
 volume_db = -12.0
 
 [node name="ButtonMotion" type="Node" parent="."]

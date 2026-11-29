@@ -176,3 +176,7 @@ macOS Apple M1 Pro，Godot4.7.2.stable.ed1daf0bf Compatibility：干净导入、
 ## D 逃脱结局演出增量（2026-11-29）
 
 功能分支 `work/member-D-escape-ending-cg`，基于 main@f32cb81，代码 cd791f5。终章新增拥抱→牵手→奔跑三张 CG、推镜／叠化与 29 条中英对白，沿用真实 EXIT 和原通关页。中英三尺寸图形、剧情回归与完整主线均退出 0；完整路线退出时的未释放对象／资源提示保留且尚未定位。见[证据与接入说明](qa_evidence/d_escape_ending_20261129/README.md)。尚未宣称 main 合并、用户本机同步、Windows／macOS／导出／真人验收。
+
+## 4F／5F 新版逃脱个人分支
+
+`work/member-A-escape-4f-5f-20261128` 已接入跨楼层逃脱计时、走廊核验、追捕、失败重试与单据逻辑。保留已合入 main 的共享员工工作间。逃脱暂沿用 5F 领单即批准，可直接试玩到结尾；正式独立审批点仍未配置。旧 403／501 段落描述较早已发布流程。

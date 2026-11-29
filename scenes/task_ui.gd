@@ -112,6 +112,13 @@ func _show_failure(reason: String) -> void:
 		return
 	board.hide()
 	failure.show_failure(reason)
+	if reason == "ESCAPE_CAUGHT":
+		failure.get_node("Center/Panel/Content/Title").text = tr("被保安追上")
+		failure.get_node("Center/Panel/Content/Eyebrow").text = tr("逃离旅馆")
+		failure.get_node("%Reason").text = tr("从四楼入口重新尝试。")
+		failure.configure_retry(GameManager.can_retry_current_task(), tr("保留Terese、证件及住客分布，重新开始逃脱。"))
+		GameManager.set_modal_open(FAILURE_MODAL, true)
+		return
 	failure.get_node("Center/Panel/Content/Title").text = tr("任务超时" if reason == "TASK_TIMEOUT" else "偷窃被发现" if reason == "STAFF_CAUGHT" else "任务失败")
 	failure.get_node("Center/Panel/Content/Eyebrow").text = "本次任务"
 	if reason == "TASK_TIMEOUT":

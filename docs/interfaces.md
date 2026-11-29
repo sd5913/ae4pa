@@ -816,3 +816,9 @@ D 的适配合同是实际节点 `MenuLayer/MainMenu/MemoryUI.configure_backend(
 ## 2026-11-27 B：2F共享工作间（未合并）
 
 Phase 3/4已完成本地正式入口接入；202–205迁入，201/204污渍保留走廊。定向、基础/检查点/存档及完整主线图形自动测试PASS；人工功能验收待进行，不替代Phase1/2视觉验收。分支、坐标、接口、命令与限制见[b交接](b_service_hub_2f_handoff.md)。
+
+## 新版 4F／5F 逃脱接口
+
+- `GameManager.escape_view()` 返回 `active`、`remaining`、`chase`、`form`、`guard_x`、`grace`。单据阶段 0／1／2 表示未领／已领／已批。HUD 和楼层只读取，楼层通过 GameManager 请求变化。
+- 5F 正式接入时，B 提供 `Interactions/EscapeApprovalPoint`（Node2D 或 Marker2D，玩家脚底同一行走线）。A 的楼层 E 路由负责距离校验、经理身份校验和结算；审批节点无需另监听 E。未配置审批节点的试玩场景会在领取时自动批准，旧的已领未批试玩档也会补批。员工室如延伸至默认左界外，请在 `Interactions/EscapeRoomLeft` 放置玩家脚底可到达的最左点，并与 A 核对相机及追兵路径。
+- 逃脱进度保存在游戏快照的 `escape`；槽和前段任务检查点继续沿用原版本。旧 4F／5F 快照迁到 4F 入口。旧 403／501 ID 保留供识别存档。逃脱存档还记录当前已核验的门，读回同一位置不会重复扣时；离开再进入才重新核验。
