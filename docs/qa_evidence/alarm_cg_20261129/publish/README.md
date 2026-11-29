@@ -28,3 +28,5 @@
 图形设备NVIDIA RTX3070 Laptop GPU / OpenGL3.3 Compatibility。已查看本目录两个66状态总览与原尺寸末两拍、长英文广播：图序、立绘、下方旁白、人物CG原色、文字边界正确。完整PNG保存在本机work/alarm_publish_captures。夹具还验证真实ALARM适配器、读段禁存、切图期输入锁、单次完成、恢复HUD／世界输入、取消和重开。它是跳过序章后的展示夹具，真实309交接由完整路线覆盖。
 
 诊断：导入保留Windows编辑器safe-save提示；完整路线尽管退出0，退出时还报告2个ObjectDB实例和1个资源未释放，原203／205测试操作也保留TASK_INACTIVE诊断。此处不把这些日志写成无错误或真人验收。未另测真人连续试玩、跨设备／macOS或本地导出；GitHub CI和最终合并状态由本次PR记录。
+
+发布目录的文本日志只规范行末空白与结尾空行，原始进程日志继续保留本机work/alarm_publish_*.log；断言与诊断内容未删改。
