@@ -50,7 +50,7 @@ func run() -> void:
 			else:
 				check(portrait.texture == null, "narration/CG clears preceding portrait")
 				check(dialogue.get_node("%StageCue").visible and not dialogue.get_node("%DialogueFrame").visible if beat.mode == "cue" or dialogue.uses_background_narration(beat.text) else dialogue.get_node("%Line").position.x < dialogue.size.x * 0.15, "background narration or full-width blank layout")
-	check(count == 194, "original 170 full-list beats plus 24 restored phone/cue beats included")
+	check(count == 220, "all current main story beats including 29 ending beats and 11 alarm beats included")
 	dialogue.cancel_presentation()
 	root.get_node("Localization").set_language("zh_CN")
 	dialogue.set_skip_transitions_for_test(true)
@@ -86,5 +86,5 @@ func run() -> void:
 	check(finished.size() == 1, "extra input cannot repeat completion")
 	main.queue_free()
 	await process_frame
-	if failures.is_empty(): print("PASS: 194 beats including original phone chat, 23 approved expressions, four prologue scenes, manager ending, monster/CG routing, English and completion isolation")
+	if failures.is_empty(): print("PASS: 220 beats including original phone chat, 23 approved expressions, four prologue scenes, manager ending, monster/CG routing, English and completion isolation")
 	quit(0 if failures.is_empty() else 1)

@@ -1,0 +1,109 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Safe save failed. This may be a permissions problem, but also may happen because you are running a paranoid antivirus. If this is the case, please switch to Windows Defender or disable the 'safe save' option in editor settings. This makes it work, but increases the risk of file corruption in a crash.
+   at: _close (drivers/windows/file_access_windows.cpp:277)
+[   0% ] first_scan_filesystem | Started 项目初始化 (5 steps)
+[   0% ] first_scan_filesystem | 正在扫描文件结构……
+[  16% ] first_scan_filesystem | 正在加载全局类名……
+[  33% ] first_scan_filesystem | 正在校验 GDExtension……
+[  50% ] first_scan_filesystem | 正在创建自动加载脚本……
+[  66% ] first_scan_filesystem | 正在初始化插件……
+[  83% ] first_scan_filesystem | 正在启动文件扫描……
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started 正在注册全局类…… (17 steps)
+[   0% ] update_scripts_classes |
+[   5% ] update_scripts_classes |
+[  11% ] update_scripts_classes |
+[  16% ] update_scripts_classes |
+[  22% ] update_scripts_classes |
+[  27% ] update_scripts_classes |
+[  33% ] update_scripts_classes |
+[  38% ] update_scripts_classes |
+[  44% ] update_scripts_classes |
+[  50% ] update_scripts_classes |
+[  55% ] update_scripts_classes |
+[  61% ] update_scripts_classes |
+[  66% ] update_scripts_classes |
+[  72% ] update_scripts_classes |
+[  77% ] update_scripts_classes |
+[  83% ] update_scripts_classes |
+[  88% ] update_scripts_classes |
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started 正在扫描动作…… (22 steps)
+[   0% ] _update_scan_actions | the_final_word.mp3
+[   4% ] _update_scan_actions | chase_warning.wav
+[   8% ] _update_scan_actions | credential_changed.wav
+[  13% ] _update_scan_actions | credential_stolen.wav
+[  17% ] _update_scan_actions | door_hinge.wav
+[  21% ] _update_scan_actions | escape_approved.wav
+[  26% ] _update_scan_actions | escape_report.wav
+[  30% ] _update_scan_actions | exterior_rain.wav
+[  34% ] _update_scan_actions | gate_passed.wav
+[  39% ] _update_scan_actions | guard_caught.wav
+[  43% ] _update_scan_actions | guard_step.wav
+[  47% ] _update_scan_actions | paper_pickup.wav
+[  52% ] _update_scan_actions | player_step.wav
+[  56% ] _update_scan_actions | task_delivered.wav
+[  60% ] _update_scan_actions | en_alarm_01_960x540.png
+[  65% ] _update_scan_actions | matrix_01.jpg
+[  69% ] _update_scan_actions | matrix_02.jpg
+[  73% ] _update_scan_actions | zh_CN_alarm_09_1280x720.png
+[  78% ] _update_scan_actions | zh_CN_alarm_10_1280x720.png
+[  82% ] _update_scan_actions | 怪兽旅馆小组合作项目-任务清单v1.csv
+[  86% ] _update_scan_actions | 怪兽旅馆小组合作项目-功能状态v1.csv
+[  91% ] _update_scan_actions | 怪兽旅馆小组合作项目-问题与待办v1.csv
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started 正在导入或重新导入资产 (19 steps)
+[   0% ] reimport | 正在准备重新导入文件……
+[   5% ] reimport | 正在准备重新导入文件……
+[  10% ] reimport | 正在准备重新导入文件……
+[  15% ] reimport | 正在准备重新导入文件……
+[  20% ] reimport | 正在准备重新导入文件……
+[  25% ] reimport | 正在准备重新导入文件……
+[  30% ] reimport | 正在准备重新导入文件……
+[  35% ] reimport | 正在准备重新导入文件……
+[  40% ] reimport | 正在准备重新导入文件……
+[  45% ] reimport | 正在准备重新导入文件……
+[  50% ] reimport | 正在准备重新导入文件……
+[  55% ] reimport | 正在准备重新导入文件……
+[  60% ] reimport | 正在准备重新导入文件……
+[  65% ] reimport | 正在准备重新导入文件……
+[  70% ] reimport | 正在准备重新导入文件……
+[  75% ] reimport | 正在准备重新导入文件……
+[  80% ] reimport | 正在准备重新导入文件……
+[  85% ] reimport | 正在准备重新导入文件……
+[  90% ] reimport | 正在准备重新导入文件……
+[   0% ] reimport | 正在执行重新导入的前置操作……
+[   0% ] reimport | the_final_word.mp3
+[   5% ] reimport | the_final_word.mp3
+[  10% ] reimport | zh_CN_alarm_10_1280x720.png
+[  15% ] reimport | zh_CN_alarm_09_1280x720.png
+[  20% ] reimport | matrix_02.jpg
+[  25% ] reimport | matrix_01.jpg
+[  30% ] reimport | the_final_word.mp3
+[  35% ] reimport | zh_CN_alarm_10_1280x720.png
+[  40% ] reimport | zh_CN_alarm_09_1280x720.png
+[  45% ] reimport | matrix_02.jpg
+[  50% ] reimport | matrix_01.jpg
+[  55% ] reimport | en_alarm_01_960x540.png
+[  60% ] reimport | escape_report.wav
+[  65% ] reimport | exterior_rain.wav
+[  70% ] reimport | gate_passed.wav
+[  75% ] reimport | guard_caught.wav
+[  80% ] reimport | guard_step.wav
+[  85% ] reimport | paper_pickup.wav
+[  90% ] reimport | player_step.wav
+[  95% ] reimport | 正在结束资产导入……
+[ DONE ] reimport
+
+[   0% ] reimport | Started 正在导入或重新导入资产 (19 steps)
+[   0% ] reimport | 正在执行重新导入的后置操作……
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started 正在加载编辑器 (5 steps)
+[   0% ] loading_editor_layout | 正在加载编辑器布局……
+[  16% ] loading_editor_layout | 正在加载停靠面板……
+[ DONE ] loading_editor_layout

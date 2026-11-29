@@ -1,0 +1,15 @@
+{
+  "assets/final/ui/visual_novel/alarm_corridor.png": "e7f0302b15ef36c7ff70a9310a8eb5cf98f8758295ecd0d70370d96906f8f6be",
+  "assets/final/ui/visual_novel/alarm_corridor.png.import": "f582107132b057d1e97401b17982b3cc0ba15d00acc5af400610150ede1290f6",
+  "assets/final/ui/visual_novel/alarm_escape_together.png": "8f09fd6c12323e6607458f24b20fd3a17825a82c6d55806147a42f520bed7c3b",
+  "assets/final/ui/visual_novel/alarm_escape_together.png.import": "5d2690582938341a43de360a0065bc528ca322f8f94d22cde1e5e00f4e5f87e1",
+  "localization/en.po": "37fc26bc66e6878848cc2653352c096f3c53da7c177d96d25c9d74512cdd9d82",
+  "scenes/late_mainline.gd": "4cca627a0516c05a8a743e54ae020e31c4b0682dacf2ba9b99c9402aacd5339a",
+  "scenes/tests/ui/alarm_cg_review.gd": "1c36d74c79d3a443192c7c8594f336fc74eb1a978b0e9615d02bf01c2c6e326e",
+  "scenes/tests/ui/alarm_cg_review.gd.uid": "85a752e8ce2345a61f3d25fe6d000c71e964c1fc6bca4e9e95e83810f35ab10b",
+  "scenes/tests/ui/complete_dialogue_smoke.gd": "efdf305698d65080b93e4401bab8d931c9c213d232ea52ae2c1bc878e0380219",
+  "scenes/ui/alarm_revision_source.txt": "dbc6e227fae30acd24ad10d028e1b5186523f4c4f3a9317f67699e11d99c5c31",
+  "scenes/ui/dialogue.gd": "72633bdf1eb6a1f7549f96f6c615e63b143628f92c4fa84d3bc864d09d4117a4",
+  "scenes/ui/story_portrait_matches.json": "61d998c86771281e4e0a66a76f082954f8c931708040acc8a7063de07f4c02ad",
+  "scenes/ui/story_revision.json": "48740508e3e02f874cd1802075a2f045ba30f8d1cf82e46019d01a958ffe7629"
+}
