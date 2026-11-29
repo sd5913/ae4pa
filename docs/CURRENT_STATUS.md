@@ -203,3 +203,7 @@ macOS Apple M1 Pro，Godot4.7.2.stable.ed1daf0bf Compatibility：干净导入、
 ### Carol背包说明最终表情
 
 合并前按用户最新指示，双证背包说明改为“沉思”，任务超时保留“气笑了”。确认已有pensive素材与用户图一致；候选真实main重新触发两段并完成，中英三尺寸12幅画面复查退出0。保洁及避柱运行文件与已通过完整路线的173826f一致。详见[最新表情记录](qa_evidence/cleaner_animation_20261129/publish/README.md#最终carol表情更新)。
+
+## 2026-11-29 保洁动作节奏候选
+
+以main@4fcc527为基线，本次用户授权的保洁展示修正降低走路/拖地/持布/警觉帧率，并保持斜侧身警觉与恢复。cleaner_v4及50幅Compatibility动画检查通过；未改员工业务、取证/停留规则或其他角色。图形检查70秒超时历史、120秒复验、目视范围和未测项见[证据](qa_evidence/cleaner_pacing_20261129/README.md)。远端合并和CI以本次PR为准，结尾CG继续排除。

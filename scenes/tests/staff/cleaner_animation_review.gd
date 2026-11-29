@@ -9,7 +9,8 @@ var staff: Node2D
 var art: Node2D
 
 func _initialize() -> void:
-	create_timer(70).timeout.connect(func(): printerr("FAIL: cleaner review timed out"); quit(1))
+	# Patrol plus 50 GPU readbacks at three sizes can exceed 70 seconds on a busy desktop.
+	create_timer(120).timeout.connect(func(): printerr("FAIL: cleaner review timed out"); quit(1))
 	run.call_deferred()
 
 func check(ok: bool, message: String) -> void:
@@ -112,15 +113,25 @@ func run() -> void:
 					var pose: Dictionary = art.get_render_pose()
 					check(pose.sheet == {"CLEANING":"mop","ORGANIZING":"cloth","ALERT":"alert"}[state], "state maps to intended action")
 					check((pose.frame >= 8) == (direction < 0), "left cels selected explicitly")
+					if state == "ALERT": check(pose.frame % 8 == 3, "alert holds the surprised three-quarter pose")
 					check(is_equal_approx(art.scale.x * float(direction), 1.0), "legacy facing agrees with mirrored-draw compensation")
 					await shot("%s_%dx%d_%s_%d" % [locale,size.x,size.y,state,direction])
+					if state == "ALERT":
+						staff._is_suspicious = false
+						art._process(0.0)
+						check(art.get_render_pose().frame % 8 == 3, "alert recovery starts at the held three-quarter pose")
+						for step in range(12):
+							art._process(0.05)
+							var recovery: Dictionary = art.get_render_pose()
+							check(recovery.sheet != "alert" or recovery.frame % 8 <= 3, "alert recovery never flashes a front-facing cel")
+						check(art.get_render_pose().animation != "alert_return", "slower alert recovery completes")
 	# Caught pose completes even when the gameplay has already stopped.
 	staff._is_suspicious = false
 	staff.show_caught_alert()
 	game.fail("STAFF_CAUGHT")
 	art._process(0.0)
 	art._process(0.8)
-	check(art.get_render_pose().sheet == "alert" and art.get_render_pose().frame % 8 == 7, "caught alert settles once in FAILED")
+	check(art.get_render_pose().sheet == "alert" and art.get_render_pose().frame % 8 == 3, "caught alert holds the three-quarter pose in FAILED")
 	await shot("caught")
 	staff.reset_caught_alert()
 	main._start_session()

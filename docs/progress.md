@@ -1596,3 +1596,15 @@ macOS Apple M1 Pro，Godot4.7.2.stable.ed1daf0bf Compatibility：干净导入、
 ### Carol背包说明最终表情
 
 合并前按用户最新指示，双证背包说明改为“沉思”，任务超时保留“气笑了”。确认已有pensive素材与用户图一致；候选真实main重新触发两段并完成，中英三尺寸12幅画面复查退出0。保洁及避柱运行文件与已通过完整路线的173826f一致。详见[最新表情记录](qa_evidence/cleaner_animation_20261129/publish/README.md#最终carol表情更新)。
+
+## 2026-11-29 保洁警觉停在斜侧身（本地未发布）
+
+基于main@4fcc5279ec8027b230b8e0f608986a83d1fea87e，分支work/cleaner-alert-three-quarter-20261129。按用户截图找回approved_actions/cleaner.png旧12格图集，截图对应最后一行中间的curious帧。新版造型保留，警觉/被发现动画停在每方向第4格，恢复由同一格返回，不经过正面帧。cleaner_animation_review更新旧终帧断言，并检查左右警觉和恢复。
+
+Windows Godot4.7.2 Compatibility导入退出0；cleaner_animation_review退出0、50幅截图，目视1280×720中文左右警觉图均斜侧身；diff --check通过。仅覆盖本地修改，未提交/推送，未复跑完整通关，未逐张目视所有截图。原有user://偏好/着色器缓存写入与编辑器设置空路径诊断保留。找回图集、可切换动作的preview.html、完整命令和日志存于本工作区output/cleaner_old_animation_found_20261129/；旧图未覆盖新版素材。
+
+## 2026-11-29 保洁动画节奏与斜侧身警觉发布
+
+在main@4fcc527基础上，仅将保洁走路步频由约11降到7.33fps（1F速度88），拖地/取布8降5fps，持布6降4fps，警觉12降8fps；延长起停展示，在既有0.4秒转身业务窗口中选择4格。移动速度、工作停留和取证业务不变。警觉和被发现停在斜侧身，恢复也不经过正面。
+
+cleaner_v4退出0；更新后的cleaner_animation_review在独立APPDATA、fixed-fps60下退出0，50幅Compatibility截图，含实际巡逻、左右状态、失败保持、完整警觉恢复和新局。前两次70秒截图超时保留原日志，将图形检查预算改120秒后通过，未放宽动作断言。目视复核1280×720中文左右警觉图；未重复真人完整通关。详见[独立证据](qa_evidence/cleaner_pacing_20261129/README.md)。本次按用户授权推送并走PR合入main，远端结果以对应PR为准；结尾CG与Carol跑步试画未纳入。
