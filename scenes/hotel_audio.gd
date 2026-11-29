@@ -141,12 +141,13 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(_floor): return
 	var can_hear_world := GameManager.is_world_input_allowed()
 	var x: float = _floor.player.global_position.x
-	_sample_doors(x, can_hear_world)
+	var in_hub: bool = _floor.has_method("is_in_service_hub") and _floor.is_in_service_hub()
+	_sample_doors(x, can_hear_world and not in_hub)
 	if not can_hear_world: return
-	_sample_steps(x)
+	_sample_steps(x, not in_hub)
 
 
-func _sample_steps(x: float) -> void:
+func _sample_steps(x: float, hear_guard: bool) -> void:
 	var escape: Dictionary = GameManager.escape_view()
 	var guard_x: float = escape.guard_x
 	if not _position_valid:
@@ -165,7 +166,7 @@ func _sample_steps(x: float) -> void:
 			_player_distance -= STEP_DISTANCE
 			_play(_player_step, PLAYER_STEP, -24.0, _pitch_rng.randf_range(0.94, 1.08))
 	var separation := absf(guard_x - x)
-	if escape.chase and escape.grace <= 0.0 and separation <= GUARD_AUDIBLE_DISTANCE and guard_stride < GUARD_STEP_DISTANCE:
+	if hear_guard and escape.chase and escape.grace <= 0.0 and separation <= GUARD_AUDIBLE_DISTANCE and guard_stride < GUARD_STEP_DISTANCE:
 		_guard_distance += guard_stride
 		if _guard_distance >= GUARD_STEP_DISTANCE:
 			_guard_distance -= GUARD_STEP_DISTANCE

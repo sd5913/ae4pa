@@ -1046,8 +1046,8 @@ msgstr "If she's really trapped in there, I can't keep waiting."
 msgid "雨夜旅馆外景，暖光只从入口透出。"
 msgstr "Rain falls outside the hotel. Only the entrance gives off a warm light."
 
-msgid "三楼，309。"
-msgstr "Third floor. Room 309."
+msgid "维斯佩拉……"
+msgstr "Vespera…"
 
 msgid "先找到她，再弄清楚这里发生了什么。"
 msgstr "Find her first. Then figure out what happened here."
@@ -2804,6 +2804,167 @@ msgstr "FINAL CHAPTER"
 
 msgid "共赴长夜"
 msgstr "Into the Night, Together"
+
+# 2F shared staff service hub: route text only.
+msgid "员工工作间 · E进入"
+msgstr "Staff Hub · E"
+
+msgid "E 返回走廊"
+msgstr "E · Corridor"
+
+msgid "先结束当前对话或核验，再进入员工工作间。"
+msgstr "Finish the current dialogue or inspection before entering the staff hub."
+
+msgid "二楼员工工作间包裹柜"
+msgstr "2F staff hub · parcels"
+
+msgid "二楼员工工作间审批台"
+msgstr "2F staff hub · approvals"
+
+msgid "二楼员工工作间资料袋"
+msgstr "2F staff hub · documents"
+
+msgid "回1F取得保安证，在安全处装备并切为保安 → 2F左端员工工作间领取202包裹 → 返回202交付。"
+msgstr "Get the SECURITY card on 1F and equip it safely. Collect parcel 202 in the staff hub at the left end of 2F, then deliver it to room 202."
+
+msgid "当前经理身份在二楼员工工作间审批台按E批准"
+msgstr "As MANAGER, press E at the approval desk in the 2F staff hub."
+
+msgid "回1F经理身后取证，I替换装备槽、Q切经理 → 二楼员工工作间审批台批准 → 返回203交付。"
+msgstr "Steal the MANAGER card on 1F. Use I to equip it and Q to activate it, approve the request in the 2F staff hub, then deliver it to room 203."
+
+msgid "当前保安身份按E在二楼员工工作间领取204巡房记录"
+msgstr "As SECURITY, press E to collect the 204 patrol record in the 2F staff hub."
+
+msgid "装备保洁＋保安两槽 → 保洁清理204独立污渍 → Q切保安在二楼员工工作间领取204巡房记录 → 返回204交付。"
+msgstr "Equip CLEANER and SECURITY. Clean stain 204 as CLEANER, switch to SECURITY to collect its patrol record in the 2F staff hub, then deliver to room 204."
+
+msgid "装备保安＋经理两槽 → 在二楼员工工作间以保安领取通行单 → Q切经理在审批台批准 → 返回205交付。不要在核验门前换证；本任务不解锁EXIT。"
+msgstr "Equip SECURITY and MANAGER. In the 2F staff hub, collect the transit form as SECURITY and approve it as MANAGER. Deliver it to room 205. Do not change identity near an inspection door; this task does not unlock EXIT."
+
+
+msgid "302授权完成：309入住已获准。直接前往309寻找Terese，无需切换身份。"
+msgstr "302 authorization complete. Go directly to309 to find Terese; no identity switch is needed."
+
+
+msgid "309 · 登记已批准 · E 开门"
+msgstr "309 · Registration approved · E to enter"
+
+
+msgid "309 · 登记审批已确认\n门锁已打开"
+msgstr "309 · Registration confirmed\nDoor unlocked"
+
+
+msgid "204交付需完成清理与记录领取，并保留保洁＋保安双证件；无需切换当前身份。"
+msgstr "To deliver204, finish cleaning and collect the record, keeping both Cleaner and Security cards equipped. No identity switch is needed."
+
+
+msgid "309登记已批准；前往309进入救援，无需切换身份。"
+msgstr "309 registration approved. Go to309 for the rescue; no identity switch is needed."
+
+
+msgid "309登记已批准；直接进入309，寻找Terese。"
+msgstr "309 registration approved. Enter309 directly to find Terese."
+
+
+msgid "302授权已完成。直接进入309，寻找Terese。"
+msgstr "302 authorization complete. Enter309 directly to find Terese."
+
+
+msgid "退出工作间，返回3F，直接前往309房门。"
+msgstr "Leave the staff room, return to3F and go directly to309."
+
+
+msgid "309已批准，返回走廊，直接前往309。"
+msgstr "309 approved. Return to the corridor and go directly to309."
+
+
+msgid "Carol 把消防门带上。雨声一下子近了。Terese 还攥着她的衣袖，迟迟没有松开。"
+msgstr "Carol eased the fire door shut. The rain suddenly sounded closer. Terese still held her sleeve, unwilling to let go."
+
+msgid "……这回，是真的出来了吧？"
+msgstr "...We really made it out this time, right?"
+
+msgid "嗯。出来了。"
+msgstr "Yeah. We did."
+
+msgid "那让我再抱一下。"
+msgstr "Then let me hug you again."
+
+msgid "刚才在里面还没抱够？"
+msgstr "Didn't you get enough of that inside?"
+
+msgid "那次不算。那时候我还不知道，我们能不能走出来。"
+msgstr "That one doesn't count. I still didn't know if we'd make it out."
+
+msgid "……行。就一下。"
+msgstr "...Fine. Just once."
+
+msgid "Terese 抱紧了她。Carol 停了片刻，也收紧了搭在她背上的手。"
+msgstr "Terese held her tight. After a moment, Carol tightened the arm around her back."
+
+msgid "你刚才是不是也害怕了？"
+msgstr "Were you scared back there too?"
+
+msgid "怕。怕你下回还敢接这种兼职。"
+msgstr "Yeah. Scared you'd take another job like this."
+
+msgid "不接了。以后先给你看招聘信息。"
+msgstr "Never again. I'll show you the ad first next time."
+
+msgid "地址也发来。我查。"
+msgstr "The address too. I'll check it."
+
+msgid "Carol。"
+msgstr "Carol."
+
+msgid "又怎么了？"
+msgstr "What now?"
+
+msgid "谢谢你来找我。"
+msgstr "Thanks for coming to find me."
+
+msgid "Carol 偏过脸，抹掉落在眼角的雨水。"
+msgstr "Carol turned aside and wiped the rain from the corner of her eye."
+
+msgid "留着吃饭的时候说。"
+msgstr "Save it for dinner."
+
+msgid "噢——那顿饭！还算数。"
+msgstr "Oh—the dinner I promised! The offer still stands."
+
+msgid "一顿可不够。我今晚可是干了好几份工。"
+msgstr "One meal won't cover it. I worked about five jobs tonight."
+
+msgid "好好好，都补给你。现在想吃什么？"
+msgstr "Fine, fine. I'll make it up to you. What do you want to eat?"
+
+msgid "热的。离这儿远一点的。"
+msgstr "Something hot. Somewhere far from here."
+
+msgid "那快走，我知道一家还没关门！"
+msgstr "Come on, then! I know a place that's still open!"
+
+msgid "地上滑。手给我。"
+msgstr "It's slippery. Give me your hand."
+
+msgid "Terese 把手递过去。Carol 握住，朝街口迈开了步子。"
+msgstr "Terese reached out. Carol took her hand and headed toward the end of the street."
+
+msgid "你不是让我慢点吗？"
+msgstr "Didn't you just tell me to slow down?"
+
+msgid "出了这条街再慢。"
+msgstr "After we get off this street."
+
+msgid "那你别松手啊！"
+msgstr "Then don't let go!"
+
+msgid "没打算松。"
+msgstr "Wasn't planning to."
+
+msgid "两人的脚步溅起细小的水花。旅馆的灯落在身后，牵着的手始终没有松开。"
+msgstr "Their footsteps scattered little splashes. The hotel lights fell behind them. Neither let go."
 
 msgid "带Terese从右侧楼梯前往4F。"
 msgstr "Take Terese to 4F using the stairs on the right."

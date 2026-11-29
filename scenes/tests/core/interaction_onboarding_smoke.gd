@@ -371,7 +371,7 @@ func run() -> void:
 		await settle()
 	if onboarding != null: check(onboarding.get("_monster_kind").is_empty(), "Monster refresher does not follow player away from its actual door")
 	check(g.task_status == "COMPLETED", "Actual manager registration still completes 302 task")
-	check(main.notice_label.text == tr("302授权完成：309入住已获准。切为保洁身份去309寻找Terese。"), "Cleaner entry instruction appears after real approval")
+	check(main.notice_label.text == tr("302授权完成：309入住已获准。直接前往309寻找Terese，无需切换身份。"), "Rescue entry instruction no longer forces cleaner")
 	await capture("309_next_step")
 	# A real ordinary-door violation must still explain both cause and return location.
 	f.player.position.x = door.global_position.x + 60

@@ -63,6 +63,16 @@ func _travel(destination: int) -> void:
 	_expect(game.request_floor_travel(destination), "Legal stair travel to %dF" % destination)
 	await _settle()
 	_quiet_doors()
+func _enter_staff() -> void:
+	_player().position.x = _floor().get_stair_interaction_center(false)
+	await _settle()
+	_expect(await _floor().change_service_area(true), "501 approval uses the shared STAFF room")
+	await _settle()
+
+func _leave_staff() -> void:
+	_expect(await _floor().change_service_area(false), "Approval returns to the original 501 corridor")
+	await _settle()
+
 func _capture(name: String) -> void:
 	if "--capture" not in OS.get_cmdline_user_args(): return
 	await process_frame

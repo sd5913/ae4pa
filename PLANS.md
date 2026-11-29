@@ -198,3 +198,19 @@ PR #74 合并前：独立后段夹具481cd5c已完成中英文Windows定向复�
 
 
 2026-11-27发布接力：用户现已授权本轮提交、push和合入main；同步远端后确认基线仍为67c27fd8，沿用本轮候选散列与已完成验证。最终远端CI和合并状态以本轮PR为准。
+
+2026-11-29 PR #90 退出诊断：398e47a 的构建仍在翻译断言全部通过后报告两个 ObjectDB 实例及一个资源未释放，单纯释放主场景未解决远端退出检查；不得视为已修复。仅对该检查增加 --verbose 输出以定位资源路径，保留 grep 错误失败条件和全部断言。远端修订与最终结论继续记录于 PR #90。
+## 2026-11-29 PR #90 音频退出残留定位
+
+--verbose 远端日志已确认残留为 the_haunted_ballroom_1.mp3 的 AudioStreamMP3 / AudioStreamPlaybackMP3，并非对白数据或图片。释放主场景后固定四帧在高帧率 headless 环境中可能早于下一次音频混音，因此本地化测试改为使用 WeakRef 观察播放实例，在最多一秒内等待实际释放，并新增失败断言；未改音乐运行逻辑或忽略 CI 错误。本地正常模式检查退出 0，证据见[精确资源名称](docs/qa_evidence/phone_intro_restore_20261129/publish/ci_audio_leak_excerpt.log)与[释放断言结果](docs/qa_evidence/phone_intro_restore_20261129/publish/localization_audio_release.log)；最新 head 的远端检查待完成。
+
+
+2026-11-29：独立共享工作间最终素材接入及全主线自动回归完成；人工试玩待验收，未合并main。调用/兼容边界见docs/shared_service_hub.md。
+
+
+
+## 2026-11-29 main 合并候选（暂停，尚未发布）
+
+用户已初步人工试玩验收并授权PR及合并。独立候选 work/shared-hub-integration-20261129 已合入 origin/main@22aa020，保留音乐、章节动画及手机剧情。仅追加文档/en.po发生冲突，双方内容保留；无运行代码冲突。候选提交055dae7，干净导入退出0，foundation_smoke退出0。task_checkpoint_smoke退出1：旧夹具没有领取201清洁工具即执行清洁，随后七项断言失败。未放宽断言或绕过工具规则；按用户“运行失败暂停”指示，不推送、不开PR、不合并远端main。日志 /private/tmp/hub_merge_checks/checkpoint.log。继续前需使检查点夹具覆盖新的实际工具领取流程，并重跑CI及主线。
+
+2026-11-29：共享工作间检查点与旧位置测试按新玩法同步，全部本地必要检查通过，暂停阻塞已解除；用户授权直接PR及合并，见docs/qa_evidence/shared_hub_merge_20261129。

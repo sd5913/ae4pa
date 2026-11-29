@@ -812,6 +812,11 @@ D 的适配合同是实际节点 `MenuLayer/MainMenu/MemoryUI.configure_backend(
 
 存档槽在 `user://memory` 下把通过回读校验的临时文件重命名为未占用的版本文件。以前的主档和备份均保留，读取优先采用最新有效版本，回退时标记 `recovered_from_backup`。临时文件不参与读取。重试检查点同时验证任务、访问楼层、遇怪记录与关卡安全点。双槽已装备且教学未看过时，读档后重新排队播放。
 
+
+## 2026-11-27 B：2F共享工作间（未合并）
+
+Phase 3/4已完成本地正式入口接入；202–205迁入，201/204污渍保留走廊。定向、基础/检查点/存档及完整主线图形自动测试PASS；人工功能验收待进行，不替代Phase1/2视觉验收。分支、坐标、接口、命令与限制见[b交接](b_service_hub_2f_handoff.md)。
+
 ## 新版 4F／5F 逃脱接口
 
 - `GameManager.escape_view()` 返回 `active`、`remaining`、`chase`、`form`、`guard_x`、`grace`。单据阶段 0／1／2 表示未领／已领／已批。HUD 和楼层只读取，楼层通过 GameManager 请求变化。

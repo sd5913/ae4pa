@@ -77,6 +77,7 @@ var _phone_tween: Tween
 var _scene_tween: Tween
 var _chapter_card: Control
 var _chapter_seen: Dictionary = {}
+var _ending_art: Control
 
 @onready var _background: TextureRect = %Background
 @onready var _fade: ColorRect = %Fade
@@ -97,6 +98,10 @@ var _chapter_seen: Dictionary = {}
 
 
 func _ready() -> void:
+	_ending_art = preload("res://scenes/ui/escape_ending_art.gd").new()
+	_ending_art.name = "EscapeEndingArt"
+	add_child(_ending_art)
+	move_child(_ending_art, $Tint.get_index())
 	_chapter_card = preload("res://scenes/ui/chapter_card.gd").new()
 	add_child(_chapter_card)
 	_chapter_card.closed.connect(func():
@@ -186,7 +191,7 @@ func _input(event: InputEvent) -> void:
 			surfaces.append(_portrait.get_global_rect())
 	else:
 		surfaces.append(get_global_rect())
-	var result: int = _pointer.feed(event, surfaces, _transition_in_progress or _phone_tween != null)
+	var result: int = _pointer.feed(event, surfaces, _transition_in_progress or _phone_tween != null or _ending_art.is_transitioning())
 	if result == _pointer.ADVANCE:
 		_advance()
 	if result != _pointer.IGNORE:
@@ -202,6 +207,7 @@ func show_dialogue(dialogue_id: String) -> void:
 	_history_serial += 1
 	_pointer.reset()
 	_finish_phone_animation()
+	_sms_panel.hide()
 	var old_scene := _current_scene
 	_dialogue_id = dialogue_id
 	_line_index = 0
@@ -336,6 +342,13 @@ func present_background_narration(text: String) -> void:
 	_cue.show()
 	show()
 func present_revision_beat(beat: Dictionary) -> void:
+	if beat.get("mode", "") == "sms":
+		_present_phone_message(beat)
+		show()
+		return
+	if beat.get("mode", "") == "cue":
+		present_background_narration(tr(str(beat["text"])))
+		return
 	if uses_background_narration(str(beat["text"])):
 		present_background_narration(tr(str(beat["text"])))
 		return
@@ -404,6 +417,7 @@ func mute_world_prompts() -> void:
 
 func _restore_hidden_surface() -> void:
 	if not is_visible_in_tree():
+		_ending_art.reset()
 		restore_world_prompts()
 		_task_character = ""
 
@@ -520,7 +534,12 @@ func _show_story_beat() -> void:
 	_record_history.call_deferred(_line_index, _history_serial)
 	if _world_story:
 		present_revision_beat(beat)
-		if not _world_background.is_empty():
+		if _dialogue_id == "LATE_ENDING" and beat.has("cg"):
+			_background.hide()
+			$Tint.hide()
+			if is_instance_valid(_memory_rail): _memory_rail.hide()
+			_ending_art.present(str(beat.cg), _skip_transitions)
+		elif not _world_background.is_empty():
 			_background.show()
 			$Tint.show()
 		return
@@ -537,15 +556,7 @@ func _show_story_beat() -> void:
 	_cue.hide()
 	_story_title.hide()
 	if mode == "sms":
-		_sms_panel.show()
-		_frame.hide()
-		_portrait.hide()
-		_add_sms_message(str(beat.speaker), str(beat.text))
-		if _sms_history.get_child_count() == 1 and not _skip_transitions:
-			# This is an old conversation, not an incoming rescue message.
-			_phone_chat.hide()
-			_phone_notification.show()
-			_phone_waiting_for_open = true
+		_present_phone_message(beat)
 	elif mode == "cue":
 		_sms_panel.hide()
 		_frame.hide()
@@ -562,6 +573,20 @@ func _show_story_beat() -> void:
 		_frame.show()
 		_display_portrait(str(beat.speaker), str(beat.expression))
 		_fit_dialogue_text.call_deferred()
+
+
+func _present_phone_message(beat: Dictionary) -> void:
+	_sms_panel.show()
+	_frame.hide()
+	_speaker.hide()
+	_line.hide()
+	_cue.hide()
+	_story_title.hide()
+	_portrait.hide()
+	_portrait.texture = null
+	_add_sms_message(str(beat.speaker), str(beat.text))
+	if _sms_history.get_child_count() == 1 and not _skip_transitions:
+		_animate_phone_notification()
 
 
 func _animate_phone_notification() -> void:
@@ -724,7 +749,7 @@ func _atlas_cell(sheet: Texture2D, face_index: int) -> AtlasTexture:
 
 
 func has_visible_exterior() -> bool:
-	return _current_scene == "exterior" and _background.is_visible_in_tree()
+	return _current_scene == "exterior" and (_background.is_visible_in_tree() or _ending_art.is_visible_in_tree())
 
 
 func _set_scene(scene_id: String, fade: bool) -> void:
@@ -757,7 +782,7 @@ func _advance() -> void:
 	if _chapter_card.active:
 		_chapter_card.dismiss()
 		return
-	if _dialogue_id.is_empty() or _transition_in_progress:
+	if _dialogue_id.is_empty() or _transition_in_progress or _ending_art.is_transitioning():
 		return
 	if _phone_tween != null:
 		return

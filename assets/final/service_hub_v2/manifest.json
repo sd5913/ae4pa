@@ -1,0 +1,129 @@
+{
+	"ground_y": 560,
+	"layers": [
+		{
+			"file": "parcel_202.png",
+			"name": "parcel_202",
+			"position_px": [
+				332,
+				950
+			],
+			"size_px": [
+				243,
+				140
+			]
+		},
+		{
+			"file": "patrol_record_204.png",
+			"name": "patrol_record_204",
+			"position_px": [
+				1257,
+				563
+			],
+			"size_px": [
+				150,
+				198
+			]
+		},
+		{
+			"file": "transit_form_205.png",
+			"name": "transit_form_205",
+			"position_px": [
+				1413,
+				566
+			],
+			"size_px": [
+				124,
+				170
+			]
+		},
+		{
+			"file": "registration_309.png",
+			"name": "registration_309",
+			"position_px": [
+				1540,
+				568
+			],
+			"size_px": [
+				132,
+				188
+			]
+		},
+		{
+			"file": "approval_file.png",
+			"name": "approval_file",
+			"position_px": [
+				1252,
+				780
+			],
+			"size_px": [
+				118,
+				75
+			]
+		},
+		{
+			"file": "stamp.png",
+			"name": "stamp",
+			"position_px": [
+				1389,
+				738
+			],
+			"size_px": [
+				64,
+				92
+			]
+		},
+		{
+			"file": "tool_handles.png",
+			"name": "tool_handles",
+			"position_px": [
+				1652,
+				647
+			],
+			"size_px": [
+				137,
+				208
+			]
+		},
+		{
+			"file": "tool_bottle.png",
+			"name": "tool_bottle",
+			"position_px": [
+				1855,
+				685
+			],
+			"size_px": [
+				95,
+				169
+			]
+		}
+	],
+	"position_world": [
+		181,
+		190.625
+	],
+	"room_region": [
+		688,
+		572,
+		2464,
+		1158
+	],
+	"source": "/Users/zhujingyu/Downloads/hub_interior_2f_calibrated_3840x2160.png",
+	"source_size": [
+		3840,
+		2160
+	],
+	"station_source_centers": {
+		"EXIT_REGISTER_5F": 1995,
+		"HUB_CLEANING_TOOLS": 2560,
+		"HUB_EXIT": 2900,
+		"PARCEL_CABINET_2F": 1140,
+		"PATROL_CABINET_204": 2020,
+		"REGISTER_309": 1995,
+		"ROOM_SERVICE_203": 1995,
+		"TRANSIT_PICKUP_205": 2160,
+		"TRANSIT_REGISTER_205": 1995
+	},
+	"uniform_scale": 0.333333333333333,
+	"version": 2
+}

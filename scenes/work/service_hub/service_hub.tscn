@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://scenes/work/service_hub/service_hub.gd" id="1"]
+[node name="ServiceHub" type="Node2D"]
+visible = false
+z_index = 5
+script = ExtResource("1")

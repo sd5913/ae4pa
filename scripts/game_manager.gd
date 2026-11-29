@@ -226,6 +226,13 @@ func get_task_view() -> Dictionary:
 	}
 
 
+func _parallel_204_target() -> String:
+	if current_task_id!=TUTORIAL_04_ID or task_status!="ACTIVE":return ""
+	if not _world_flags.get("tutorial_patrol_collected",false) and CardManager.active_card=="SECURITY":return "PATROL_CABINET_204"
+	if not has_cleaning_tools():return "HUB_CLEANING_TOOLS"
+	if not _world_flags.get("tutorial_patrol_collected",false):return "PATROL_CABINET_204"
+	return "STAIN_204"
+
 func _get_task_step(definition: Dictionary) -> String:
 	if definition.is_empty(): return ""
 	if LATE_TASKS.has(current_task_id):
@@ -234,10 +241,14 @@ func _get_task_step(definition: Dictionary) -> String:
 			"FAILED": return "重新挑战后回%s接受，救援和前序成果保留。" % definition["room_id"]
 			"COMPLETED": return "403已交付；从右端楼梯上5F，在501接离店任务。" if current_task_id == TASK_04_ID else "离店单已交付；前往五楼消防出口按E逃离。"
 			"READY_TO_SUBMIT": return "返回%s按E交付" % definition["room_id"]
-			"ACTIVE": return "在巡房员工身后站定，长按E偷取巡房记录。" if current_task_id == TASK_04_ID else "切为当前经理身份，在五楼离店登记台按E批准。"
+			"ACTIVE": return "在巡房员工身后站定，长按E偷取巡房记录。" if current_task_id == TASK_04_ID else "在任意可用楼梯进入员工工作间，切为当前经理身份，在审批台按E批准。"
 	if task_status == "COMPLETED" and definition.has("work_steps"):
 		return "二楼五项任务已交付，前往3F继续309登记。" if current_task_id == TUTORIAL_05_ID else "前往%s继续下一项任务。" % ("204" if current_task_id == TUTORIAL_03_ID else "205")
 	if task_status not in ["ACTIVE", "READY_TO_SUBMIT"]: return ""
+	if not _parallel_204_target().is_empty():
+		return {"HUB_CLEANING_TOOLS":"工作间切为保洁领取工具；可同时切保安领取巡房记录。","PATROL_CABINET_204":"工作间切为保安领取巡房记录；工具与记录可一次领齐。","STAIN_204":"工具和记录已领取，返回204污渍处用保洁身份长按E清理。"}[_parallel_204_target()]
+	if task_status=="ACTIVE" and not get_cleaning_tools_flag().is_empty() and CardManager.has_card("CLEANER") and not has_cleaning_tools():
+		return "楼梯按E选择员工工作间，在保洁车旁按E领取本次清洁工具。"
 	var steps: Array = definition["steps"]
 	if task_status == "READY_TO_SUBMIT":
 		return "返回%s按E交付" % definition["room_id"] if definition.has("work_steps") else steps.back()
@@ -253,6 +264,8 @@ func _get_task_step(definition: Dictionary) -> String:
 
 
 func _get_task_target(definition: Dictionary) -> String:
+	if not _parallel_204_target().is_empty():return _parallel_204_target()
+	if task_status=="ACTIVE" and not get_cleaning_tools_flag().is_empty() and CardManager.has_card("CLEANER") and not has_cleaning_tools():return "HUB_CLEANING_TOOLS"
 	if LATE_TASKS.has(current_task_id):
 		if task_status in ["AVAILABLE", "FAILED", "READY_TO_SUBMIT"]: return "ROOM_" + definition["room_id"]
 		if task_status == "COMPLETED": return "STAIRS_UP_4F" if current_task_id == TASK_04_ID else "EXIT_5F"
@@ -270,8 +283,8 @@ func _get_task_target(definition: Dictionary) -> String:
 func _get_task_target_label(definition: Dictionary) -> String:
 	var target := _get_task_target(definition)
 	if LATE_TASKS.has(current_task_id):
-		return {"ROOM_403": "返回403", "ROOM_501": "返回501", "STAFF_PATROL_4F": "4F巡房员工", "EXIT_REGISTER_5F": "五楼离店登记台", "STAIRS_UP_4F": "4F右梯 → 5F", "EXIT_5F": "五楼消防出口"}.get(target, target)
-	var labels := {"STAFF_MANAGER_1F": "一楼经理", "CARD_BAG": "I证件管理", "STAIRS_UP_2F": "二楼右梯 → 3F", "ROOM_204": "前往204", "ROOM_205": "前往205", "ROOM_SERVICE_203": "二楼房务登记台", "STAIN_204": "204独立污渍", "PATROL_CABINET_204": "二楼巡房资料柜", "TRANSIT_PICKUP_205": "二楼通行单领取点", "TRANSIT_REGISTER_205": "二楼通行登记台"}
+		return {"ROOM_403": "返回403", "ROOM_501": "返回501", "STAFF_PATROL_4F": "4F巡房员工", "EXIT_REGISTER_5F": "员工工作间审批台", "STAIRS_UP_4F": "4F右梯 → 5F", "EXIT_5F": "五楼消防出口"}.get(target, target)
+	var labels := {"HUB_CLEANING_TOOLS":"员工工作间保洁车 · 领取工具", "PARCEL_CABINET_2F":"员工工作间包裹柜", "STAFF_MANAGER_1F": "一楼经理", "CARD_BAG": "I证件管理", "STAIRS_UP_2F": "二楼右梯 → 3F", "ROOM_204": "前往204", "ROOM_205": "前往205", "ROOM_SERVICE_203": "员工工作间审批台", "STAIN_204": "204独立污渍", "PATROL_CABINET_204": "员工工作间资料袋", "TRANSIT_PICKUP_205": "员工工作间资料袋", "TRANSIT_REGISTER_205": "员工工作间审批台"}
 	if definition.has("work_steps") and task_status == "READY_TO_SUBMIT": return "返回" + definition["room_id"]
 	return labels.get(target, target)
 
@@ -286,6 +299,28 @@ func get_completed_task_ids() -> Array[String]:
 
 func get_world_flags() -> Dictionary:
 	return _world_flags.duplicate(true)
+
+# Separate task inventory; checkpoint and memory already preserve world flags.
+func get_cleaning_tools_flag() -> String:
+	return {TASK_01_ID: "cleaning_tools_201", TUTORIAL_04_ID: "cleaning_tools_204"}.get(current_task_id, "")
+
+func has_cleaning_tools() -> bool:
+	var flag := get_cleaning_tools_flag()
+	return not flag.is_empty() and _world_flags.get(flag, false)
+
+func collect_cleaning_tools() -> bool:
+	if task_status != "ACTIVE" or not is_world_input_allowed() or get_cleaning_tools_flag().is_empty() or has_cleaning_tools():
+		return false
+	if not _has_floor_host() or _floor_host.get_child_count() != 1:
+		return false
+	var floor_node := _floor_host.get_child(0)
+	if not floor_node.has_method("can_collect_cleaning_tools") or not floor_node.can_collect_cleaning_tools():
+		return false
+	_world_flags[get_cleaning_tools_flag()] = true
+	task_updated.emit()
+	memory_stable_point.emit("CLEANING_TOOLS_COLLECTED")
+	return true
+
 
 func get_open_modals() -> Array[String]:
 	var ids: Array[String] = []
@@ -332,39 +367,44 @@ func capture_memory_state() -> Dictionary:
 	}
 
 func validate_memory_state(value: Dictionary) -> bool:
-	if value.get("version") != 1 or value.get("game_state") != "PLAYING": return false
-	if not (value.get("current_floor") is int or value.get("current_floor") is float) or not is_finite(float(value.current_floor)) or float(value.current_floor) != floorf(float(value.current_floor)) or value.current_floor < 1 or value.current_floor > 5: return false
-	if not value.get("has_friend") is bool or not value.get("manager_intro_finished") is bool: return false
-	if not value.get("current_task_id") is String or not value.get("task_status") is String: return false
+	if value.get("version") != 1 or value.get("game_state") != "PLAYING": return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:313 if value.get(\"version\") != 1 or value.get(\"game_state\") != \"PLAYING\"")
+	if not (value.get("current_floor") is int or value.get("current_floor") is float) or not is_finite(float(value.current_floor)) or float(value.current_floor) != floorf(float(value.current_floor)) or value.current_floor < 1 or value.current_floor > 5: return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:314 if not (value.get(\"current_floor\") is int or value.get(\"current_floor\") is float) or not is_finite(float(value.current_floor)) or float(value.current_floor) != floorf(float(value.current_floor)) or value.current_floor < 1 or value.current_floor > 5")
+	if not value.get("has_friend") is bool or not value.get("manager_intro_finished") is bool: return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:315 if not value.get(\"has_friend\") is bool or not value.get(\"manager_intro_finished\") is bool")
+	if not value.get("current_task_id") is String or not value.get("task_status") is String: return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:316 if not value.get(\"current_task_id\") is String or not value.get(\"task_status\") is String")
 	var task_id: String = value.current_task_id
 	var status: String = value.task_status
-	if task_id != "NONE" and not ENABLED_TASKS.has(task_id): return false
-	if status not in ["NONE", "AVAILABLE", "ACTIVE", "READY_TO_SUBMIT", "COMPLETED"]: return false
-	if (task_id == "NONE") != (status == "NONE"): return false
-	if not value.get("fail_reason") is String: return false
-	if not value.get("remaining_time") is float or not is_finite(value.remaining_time) or value.remaining_time < 0.0: return false
-	if not value.get("play_time_seconds") is float or not is_finite(value.play_time_seconds) or value.play_time_seconds < 0.0: return false
-	if status in ["ACTIVE", "READY_TO_SUBMIT"] and value.remaining_time <= 0.0: return false
-	if status in ["NONE", "AVAILABLE", "COMPLETED"] and not is_zero_approx(value.remaining_time): return false
-	if not _validate_memory_tasks(value.get("completed_task_ids"), value.get("world_flags")): return false
-	if (status == "COMPLETED") != value.completed_task_ids.has(task_id): return false
-	if not _validate_memory_companion(value.has_friend, int(value.current_floor), value.completed_task_ids, value.world_flags): return false
-	if status in ["ACTIVE", "READY_TO_SUBMIT"] and value.remaining_time > float(LEGACY_THEFT_TASK_SAVE_LIMITS.get(task_id, get_task_definition(task_id).time_limit)): return false
-	if not _validate_memory_visits(value.get("visited_floors"), int(value.current_floor)): return false
-	if not _validate_memory_encounters(value.get("room_monsters"), value.get("seen_monsters"), value.get("pending_encounter")): return false
-	if not value.get("player") is Dictionary or not value.player.get("position") is Array or value.player.position.size() != 2: return false
-	if not (value.player.position[0] is float or value.player.position[0] is int) or not (value.player.position[1] is float or value.player.position[1] is int): return false
-	if not (value.player.get("facing_direction") is int or value.player.get("facing_direction") is float) or absf(float(value.player.facing_direction)) != 1.0: return false
-	if value.player.has("stamina") and not _is_valid_saved_stamina(value.player.stamina): return false
+	if task_id != "NONE" and not ENABLED_TASKS.has(task_id): return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:319 if task_id != \"NONE\" and not ENABLED_TASKS.has(task_id)")
+	if status not in ["NONE", "AVAILABLE", "ACTIVE", "READY_TO_SUBMIT", "COMPLETED"]: return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:320 if status not in [\"NONE\", \"AVAILABLE\", \"ACTIVE\", \"READY_TO_SUBMIT\", \"COMPLETED\"]")
+	if (task_id == "NONE") != (status == "NONE"): return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:321 if (task_id == \"NONE\") != (status == \"NONE\")")
+	if not value.get("fail_reason") is String: return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:322 if not value.get(\"fail_reason\") is String")
+	if not value.get("remaining_time") is float or not is_finite(value.remaining_time) or value.remaining_time < 0.0: return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:323 if not value.get(\"remaining_time\") is float or not is_finite(value.remaining_time) or value.remaining_time < 0.0")
+	if not value.get("play_time_seconds") is float or not is_finite(value.play_time_seconds) or value.play_time_seconds < 0.0: return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:324 if not value.get(\"play_time_seconds\") is float or not is_finite(value.play_time_seconds) or value.play_time_seconds < 0.0")
+	if status in ["ACTIVE", "READY_TO_SUBMIT"] and value.remaining_time <= 0.0: return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:325 if status in [\"ACTIVE\", \"READY_TO_SUBMIT\"] and value.remaining_time <= 0.0")
+	if status in ["NONE", "AVAILABLE", "COMPLETED"] and not is_zero_approx(value.remaining_time): return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:326 if status in [\"NONE\", \"AVAILABLE\", \"COMPLETED\"] and not is_zero_approx(value.remaining_time)")
+	if not _validate_memory_tasks(value.get("completed_task_ids"), value.get("world_flags")): return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:327 if not _validate_memory_tasks(value.get(\"completed_task_ids\"), value.get(\"world_flags\"))")
+	if (status == "COMPLETED") != value.completed_task_ids.has(task_id): return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:328 if (status == \"COMPLETED\") != value.completed_task_ids.has(task_id)")
+	if not _validate_memory_companion(value.has_friend, int(value.current_floor), value.completed_task_ids, value.world_flags): return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:329 if not _validate_memory_companion(value.has_friend, int(value.current_floor), value.completed_task_ids, value.world_flags)")
+	if status in ["ACTIVE", "READY_TO_SUBMIT"] and value.remaining_time > float(LEGACY_THEFT_TASK_SAVE_LIMITS.get(task_id, get_task_definition(task_id).time_limit)): return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:330 if status in [\"ACTIVE\", \"READY_TO_SUBMIT\"] and value.remaining_time > float(LEGACY_THEFT_TASK_SAVE_LIMITS.get(task_id, get_task_definition(task_id).time_limit))")
+	if not _validate_memory_visits(value.get("visited_floors"), int(value.current_floor)): return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:331 if not _validate_memory_visits(value.get(\"visited_floors\"), int(value.current_floor))")
+	if not _validate_memory_encounters(value.get("room_monsters"), value.get("seen_monsters"), value.get("pending_encounter")): return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:332 if not _validate_memory_encounters(value.get(\"room_monsters\"), value.get(\"seen_monsters\"), value.get(\"pending_encounter\"))")
+	if not value.get("player") is Dictionary or not value.player.get("position") is Array or value.player.position.size() != 2: return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:333 if not value.get(\"player\") is Dictionary or not value.player.get(\"position\") is Array or value.player.position.size() != 2")
+	if not (value.player.position[0] is float or value.player.position[0] is int) or not (value.player.position[1] is float or value.player.position[1] is int): return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:334 if not (value.player.position[0] is float or value.player.position[0] is int) or not (value.player.position[1] is float or value.player.position[1] is int)")
+	if not (value.player.get("facing_direction") is int or value.player.get("facing_direction") is float) or absf(float(value.player.facing_direction)) != 1.0: return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:335 if not (value.player.get(\"facing_direction\") is int or value.player.get(\"facing_direction\") is float) or absf(float(value.player.facing_direction)) != 1.0")
+	if value.player.has("stamina") and not _is_valid_saved_stamina(value.player.stamina): return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:336 if value.player.has(\"stamina\") and not _is_valid_saved_stamina(value.player.stamina)")
 	for coordinate: Variant in value.player.position:
-		if not is_finite(float(coordinate)): return false
-	if (not value.has("escape") or int(value.current_floor) < 4) and not preload("res://scenes/levels/floor.gd").is_memory_position_on_corridor(value.player.position): return false
-	if not value.get("floor") is Dictionary or value.floor.get("floor_number") != value.current_floor or not preload("res://scenes/levels/floor.gd").validate_memory_state(value.floor): return false
+		if not is_finite(float(coordinate)): return _memory_validation_reject("non-finite player position")
+	if not value.get("floor") is Dictionary or value.floor.get("floor_number") != value.current_floor or not preload("res://scenes/levels/floor.gd").validate_memory_state(value.floor):
+		return _memory_validation_reject("invalid floor snapshot")
+	var hub := preload("res://scenes/work/service_hub/service_hub_state.gd")
+	if not hub.valid_player_location(value.player.position, value.floor):
+		return _memory_validation_reject("invalid corridor or service hub position")
 	if value.has("escape"):
 		if not value.escape is Dictionary or not EscapeRun.valid(value.escape, int(value.current_floor)): return false
 		if int(value.current_floor) >= 4:
 			if not value.has_friend or task_id in LATE_TASKS: return false
-			if not preload("res://scenes/levels/floor.gd").validate_escape_position(int(value.current_floor), float(value.player.position[0]), float(value.player.position[1]), value.escape): return false
+			var area: Dictionary = value.floor.get("area_context", {})
+			var corridor: Array = area.get("return_position", value.player.position)
+			if not preload("res://scenes/levels/floor.gd").validate_escape_position(int(value.current_floor), float(corridor[0]), float(corridor[1]), value.escape): return false
 	if not value.get("retry_checkpoint") is Dictionary or not _validate_encoded_task_checkpoint(value.retry_checkpoint): return false
 	if status in ["ACTIVE", "READY_TO_SUBMIT"] and value.retry_checkpoint.get("task_id") != task_id: return false
 	return true
@@ -435,68 +475,68 @@ func restore_memory_state(value: Dictionary) -> bool:
 	return true
 
 func _validate_memory_tasks(completed: Variant, flags: Variant) -> bool:
-	if not completed is Array or not flags is Dictionary: return false
+	if not completed is Array or not flags is Dictionary: return _memory_validation_reject("scripts/game_manager.gd:_validate_memory_tasks:402 if not completed is Array or not flags is Dictionary")
 	var seen := {}
 	for id: Variant in completed:
-		if not id is String or not ENABLED_TASKS.has(id) or seen.has(id): return false
+		if not id is String or not ENABLED_TASKS.has(id) or seen.has(id): return _memory_validation_reject("scripts/game_manager.gd:_validate_memory_tasks:405 if not id is String or not ENABLED_TASKS.has(id) or seen.has(id)")
 		seen[id] = true
 	for flag: Variant in flags:
-		if not flag is String or not flags[flag] is bool: return false
+		if not flag is String or not flags[flag] is bool: return _memory_validation_reject("scripts/game_manager.gd:_validate_memory_tasks:408 if not flag is String or not flags[flag] is bool")
 	return true
 
 func _validate_memory_companion(companion: bool, floor_number: int, completed: Array, flags: Dictionary) -> bool:
-	if companion != flags.get("rescue_309_completed", false): return false
-	return not companion or (floor_number >= 3 and completed.has(TASK_03_ID) and flags.get("registration_309_approved", false))
+	if companion != flags.get("rescue_309_completed", false): return _memory_validation_reject("scripts/game_manager.gd:_validate_memory_companion:412 if companion != flags.get(\"rescue_309_completed\", false)")
+	return _memory_validation_check((not companion or (floor_number >= 3 and completed.has(TASK_03_ID) and flags.get("registration_309_approved", false))), "scripts/game_manager.gd:_validate_memory_companion:413 not companion or (floor_number >= 3 and completed.has(TASK_03_ID) and flags.get(\"registration_309_approved\", false))")
 
 func _validate_memory_visits(visited: Variant, floor_number: int) -> bool:
-	if not visited is Array: return false
+	if not visited is Array: return _memory_validation_reject("scripts/game_manager.gd:_validate_memory_visits:416 if not visited is Array")
 	var seen := {}
 	for item: Variant in visited:
 		if not (item is int or item is float) or not is_finite(float(item)) or float(item) != floorf(float(item)) or item < 1 or item > 5:
-			return false
+			return _memory_validation_reject("scripts/game_manager.gd: if not (item is int or item is float) or not is_finite(float(item)) or float(item) != floorf(float(item)) or item < 1 or item > 5:")
 		var visited_floor := int(item)
-		if seen.has(visited_floor): return false
+		if seen.has(visited_floor): return _memory_validation_reject("scripts/game_manager.gd:_validate_memory_visits:422 if seen.has(visited_floor)")
 		seen[visited_floor] = true
-	return seen.has(floor_number)
+	return _memory_validation_check((seen.has(floor_number)), "scripts/game_manager.gd:_validate_memory_visits:424 seen.has(floor_number)")
 
 func _validate_memory_encounters(rooms: Variant, seen: Variant, pending: Variant) -> bool:
-	if not rooms is Dictionary or not seen is Dictionary or not pending is Dictionary: return false
+	if not rooms is Dictionary or not seen is Dictionary or not pending is Dictionary: return _memory_validation_reject("scripts/game_manager.gd:_validate_memory_encounters:427 if not rooms is Dictionary or not seen is Dictionary or not pending is Dictionary")
 	for room: Variant in rooms:
-		if not room is String or not _room_monster_pool(room).has(rooms[room]): return false
+		if not room is String or not _room_monster_pool(room).has(rooms[room]): return _memory_validation_reject("scripts/game_manager.gd:_validate_memory_encounters:429 if not room is String or not _room_monster_pool(room).has(rooms[room])")
 	for kind: Variant in seen:
-		if kind not in ["NOSE", "EYE", "HAT", "EAR", "CHECKER"] or seen[kind] != true: return false
+		if kind not in ["NOSE", "EYE", "HAT", "EAR", "CHECKER"] or seen[kind] != true: return _memory_validation_reject("scripts/game_manager.gd:_validate_memory_encounters:431 if kind not in [\"NOSE\", \"EYE\", \"HAT\", \"EAR\", \"CHECKER\"] or seen[kind] != true")
 	if pending.is_empty():
 		return true
 	if not pending.get("room_id") is String or not pending.get("monster_type") is String \
 		or not pending.get("first_encounter") is bool or not pending.get("reason") is String:
-		return false
+		return _memory_validation_reject("scripts/game_manager.gd: if not pending.get(\"room_id\") is String or not pending.get(\"monster_type\") is String \\")
 	if not _room_monster_pool(pending.room_id).has(pending.monster_type) or not seen.has(pending.monster_type):
-		return false
+		return _memory_validation_reject("scripts/game_manager.gd: if not _room_monster_pool(pending.room_id).has(pending.monster_type) or not seen.has(pending.monster_type):")
 	var fixed_tasks := {"302": TASK_03_ID, "403": TASK_04_ID, "501": TASK_05_ID}
 	var task_by_kind: Dictionary = preload("res://scenes/doors/v4_door_catalog.gd").TASKS
-	return pending.get("task_id") == fixed_tasks.get(pending.room_id, task_by_kind.get(pending.monster_type))
+	return _memory_validation_check((pending.get("task_id") == fixed_tasks.get(pending.room_id, task_by_kind.get(pending.monster_type))), "scripts/game_manager.gd:_validate_memory_encounters:441 pending.get(\"task_id\") == fixed_tasks.get(pending.room_id, task_by_kind.get(pending.monster_type))")
 
 func _is_valid_saved_stamina(value: Variant) -> bool:
-	return value is Dictionary and HotelPlayer.validate_stamina_state(value)
+	return _memory_validation_check((value is Dictionary and HotelPlayer.validate_stamina_state(value)), "scripts/game_manager.gd:_is_valid_saved_stamina:444 value is Dictionary and HotelPlayer.validate_stamina_state(value)")
 
 func _validate_encoded_task_checkpoint(value: Dictionary) -> bool:
 	if value.is_empty(): return true
-	if value.has("stamina") and not _is_valid_saved_stamina(value.stamina): return false
-	if not value.get("task_id") is String or not ENABLED_TASKS.has(value.task_id): return false
+	if value.has("stamina") and not _is_valid_saved_stamina(value.stamina): return _memory_validation_reject("scripts/game_manager.gd:_validate_encoded_task_checkpoint:448 if value.has(\"stamina\") and not _is_valid_saved_stamina(value.stamina)")
+	if not value.get("task_id") is String or not ENABLED_TASKS.has(value.task_id): return _memory_validation_reject("scripts/game_manager.gd:_validate_encoded_task_checkpoint:449 if not value.get(\"task_id\") is String or not ENABLED_TASKS.has(value.task_id)")
 	var floor_number: int = get_task_definition(value.task_id)["offer_floor"]
-	if value.get("floor") != floor_number: return false
-	if not value.get("cards") is Dictionary or not CardManager.validate_snapshot(value.cards): return false
-	if not _validate_memory_tasks(value.get("completed"), value.get("world_flags")) or value.completed.has(value.task_id): return false
-	if not value.get("manager_intro") is bool or not value.get("has_friend") is bool: return false
-	if not _validate_memory_companion(value.has_friend, floor_number, value.completed, value.world_flags): return false
-	if not _validate_memory_visits(value.get("visited"), floor_number): return false
-	if not _validate_memory_encounters(value.get("room_monsters"), value.get("seen_monsters"), value.get("pending_encounter")): return false
-	if not value.get("position") is Array or value.position.size() != 2: return false
+	if value.get("floor") != floor_number: return _memory_validation_reject("scripts/game_manager.gd:_validate_encoded_task_checkpoint:451 if value.get(\"floor\") != floor_number")
+	if not value.get("cards") is Dictionary or not CardManager.validate_snapshot(value.cards): return _memory_validation_reject("scripts/game_manager.gd:_validate_encoded_task_checkpoint:452 if not value.get(\"cards\") is Dictionary or not CardManager.validate_snapshot(value.cards)")
+	if not _validate_memory_tasks(value.get("completed"), value.get("world_flags")) or value.completed.has(value.task_id): return _memory_validation_reject("scripts/game_manager.gd:_validate_encoded_task_checkpoint:453 if not _validate_memory_tasks(value.get(\"completed\"), value.get(\"world_flags\")) or value.completed.has(value.task_id)")
+	if not value.get("manager_intro") is bool or not value.get("has_friend") is bool: return _memory_validation_reject("scripts/game_manager.gd:_validate_encoded_task_checkpoint:454 if not value.get(\"manager_intro\") is bool or not value.get(\"has_friend\") is bool")
+	if not _validate_memory_companion(value.has_friend, floor_number, value.completed, value.world_flags): return _memory_validation_reject("scripts/game_manager.gd:_validate_encoded_task_checkpoint:455 if not _validate_memory_companion(value.has_friend, floor_number, value.completed, value.world_flags)")
+	if not _validate_memory_visits(value.get("visited"), floor_number): return _memory_validation_reject("scripts/game_manager.gd:_validate_encoded_task_checkpoint:456 if not _validate_memory_visits(value.get(\"visited\"), floor_number)")
+	if not _validate_memory_encounters(value.get("room_monsters"), value.get("seen_monsters"), value.get("pending_encounter")): return _memory_validation_reject("scripts/game_manager.gd:_validate_encoded_task_checkpoint:457 if not _validate_memory_encounters(value.get(\"room_monsters\"), value.get(\"seen_monsters\"), value.get(\"pending_encounter\"))")
+	if not value.get("position") is Array or value.position.size() != 2: return _memory_validation_reject("scripts/game_manager.gd:_validate_encoded_task_checkpoint:458 if not value.get(\"position\") is Array or value.position.size() != 2")
 	for coordinate: Variant in value.position:
-		if not (coordinate is float or coordinate is int) or not is_finite(float(coordinate)): return false
+		if not (coordinate is float or coordinate is int) or not is_finite(float(coordinate)): return _memory_validation_reject("scripts/game_manager.gd:_validate_encoded_task_checkpoint:460 if not (coordinate is float or coordinate is int) or not is_finite(float(coordinate))")
 	var position := Vector2(float(value.position[0]), float(value.position[1]))
-	if not preload("res://scenes/levels/floor.gd").is_memory_position_on_corridor(value.position): return false
-	return _matches_checkpoint_marker(value.task_id, floor_number, position)
+	if not preload("res://scenes/levels/floor.gd").is_memory_position_on_corridor(value.position): return _memory_validation_reject("scripts/game_manager.gd:_validate_encoded_task_checkpoint:462 if not preload(\"res://scenes/levels/floor.gd\").is_memory_position_on_corridor(value.position)")
+	return _memory_validation_check((_matches_checkpoint_marker(value.task_id, floor_number, position)), "scripts/game_manager.gd:_validate_encoded_task_checkpoint:463 _matches_checkpoint_marker(value.task_id, floor_number, position)")
 
 func get_task_checkpoint_marker_path(task_id: String) -> String:
 	var definition := get_task_definition(task_id)
@@ -548,15 +588,21 @@ func is_interaction_allowed(target_id: String) -> bool:
 		return false
 	if not ENABLED_TASKS.has(current_task_id):
 		return false
+	if _has_floor_host() and _floor_host.get_child_count()==1:
+		var floor_node: Node=_floor_host.get_child(0)
+		if floor_node.has_method("is_work_location_allowed") and not floor_node.is_work_location_allowed(target_id):return false
 	var definition: Dictionary = get_task_definition(current_task_id)
 	if definition.get("work_type", "") == "STEAL_FILE":
 		return current_floor == definition["work_floor"] and target_id == definition["target_id"] and not _world_flags.get(definition["work_flag"], false)
 	if not target_id.is_empty() and target_id == definition["staff_target_id"]:
 		return not CardManager.has_card(definition["required_card"])
 	if definition.has("work_steps"):
+		if not is_work_floor_allowed(target_id):return false
 		for work: Dictionary in definition["work_steps"]:
 			if not _world_flags.get(work["flag"], false):
-				return target_id == work["target_id"] and has_required_equipment(current_task_id)
+				if definition.get("parallel_work_steps",false):
+					if target_id == work["target_id"]:return has_required_equipment(current_task_id)
+				else:return target_id == work["target_id"] and has_required_equipment(current_task_id)
 		return false
 	if target_id == definition["target_id"]:
 		return not _world_flags.get(definition["work_flag"], false)
@@ -810,12 +856,15 @@ func record_work_started(target_id: String) -> bool:
 
 
 func record_work_result(target_id: String) -> bool:
+	if target_id in ["STAIN_201","STAIN_204"] and _has_floor_host() and _floor_host.get_child_count()==1:
+		var floor_node := _floor_host.get_child(0)
+		if floor_node.has_method("can_collect_cleaning_tools") and not has_cleaning_tools():return false
 	if not is_interaction_allowed(target_id):
 		return false
 	var definition: Dictionary = get_task_definition(current_task_id)
 	if definition.get("work_type", "") == "STEAL_FILE": return false
 	if definition.has("work_steps"):
-		if current_floor != definition["work_floor"] or not has_required_equipment(current_task_id):
+		if not is_work_floor_allowed(target_id) or not has_required_equipment(current_task_id):
 			return false
 		for work: Dictionary in definition["work_steps"]:
 			if work["target_id"] != target_id:
@@ -829,7 +878,7 @@ func record_work_result(target_id: String) -> bool:
 			memory_stable_point.emit("WORK_STEP_COMPLETED")
 			return true
 		return false
-	if not ENABLED_TASKS.has(current_task_id) or target_id != definition["target_id"] or current_floor != definition["work_floor"]:
+	if not ENABLED_TASKS.has(current_task_id) or target_id != definition["target_id"] or not is_work_floor_allowed(target_id):
 		return false
 	if CardManager.active_card != definition["required_card"] or _world_flags.get(definition["work_flag"], false):
 		return false
@@ -862,11 +911,16 @@ func submit_task(task_id: String) -> bool:
 		return false
 	if not ENABLED_TASKS.has(current_task_id) or task_id != current_task_id:
 		return false
+	if _has_floor_host() and _floor_host.get_child_count()==1:
+		var floor_node: Node=_floor_host.get_child(0)
+		if floor_node.has_method("is_in_service_hub") and floor_node.is_in_service_hub():return false
 	var definition: Dictionary = get_task_definition(task_id)
 	if current_floor != definition["offer_floor"] or not _world_flags.get(definition["work_flag"], false):
 		return false
 	if definition.has("work_steps") and not definition["work_steps"].all(func(work: Dictionary): return _world_flags.get(work["flag"], false)):
 		return false
+	var allowed_submission: Array=definition.get("submission_cards",[])
+	if not allowed_submission.is_empty() and not allowed_submission.has(CardManager.active_card):return false
 	var submission_card := get_submission_card(task_id)
 	if (not submission_card.is_empty() and CardManager.active_card != submission_card) or (definition.has("work_steps") and not has_required_equipment(task_id)):
 		return false
@@ -876,6 +930,7 @@ func submit_task(task_id: String) -> bool:
 
 func get_submission_card(task_id: String) -> String:
 	var definition := get_task_definition(task_id)
+	if definition.has("submission_cards"):return ""
 	var work_steps: Array = definition.get("work_steps", [])
 	return work_steps.back()["required_card"] if not work_steps.is_empty() else definition.get("required_card", "")
 
@@ -939,7 +994,7 @@ func get_escape_exit_notice() -> String:
 
 
 func get_story_objective() -> String:
-	if not has_friend: return "309登记已批准；切为保洁身份进入309。"
+	if not has_friend: return "309登记已批准；前往309进入救援，无需切换身份。"
 	if current_floor == 3: return "带Terese从右侧楼梯前往4F。"
 	if current_floor == 4: return "通过沿途核验，从右侧楼梯上5F。"
 	if _escape.form == 0: return "在五楼楼梯口按E领取空白离店单。"
@@ -958,7 +1013,9 @@ func escape_room_passed(room: String) -> bool:
 
 func _escape_floor() -> Node:
 	if not _escape.active or not is_world_input_allowed() or current_floor < 4 or not _has_floor_host() or _floor_host.get_child_count() != 1: return null
-	return _floor_host.get_child(0)
+	var floor_node := _floor_host.get_child(0)
+	if floor_node.has_method("is_in_service_hub") and floor_node.is_in_service_hub(): return null
+	return floor_node
 
 
 func check_escape_gate(room: String) -> void:
@@ -1157,3 +1214,26 @@ func _set_state(next_state: String) -> void:
 		return
 	game_state = next_state
 	state_changed.emit(game_state)
+
+
+func get_parallel_work_target() -> String:
+	## Public, read-only guidance hook for shared workroom scenes.
+	return _parallel_204_target()
+
+
+func is_work_floor_allowed(target_id: String) -> bool:
+	# Only indoor shared work is floor-independent. Stains/staff/rescue/delivery stay put.
+	if _has_floor_host() and _floor_host.get_child_count()==1:
+		var floor_node: Node=_floor_host.get_child(0)
+		if floor_node.has_method("is_shared_work_target") and floor_node.is_shared_work_target(target_id):
+			return floor_node.is_in_service_hub()
+	return current_floor==get_task_definition(current_task_id).get("work_floor",0)
+
+static var memory_validation_error := ""
+static func _memory_validation_reject(reason: String) -> bool:
+	memory_validation_error = reason
+	push_warning("MEMORY_VALIDATION: " + reason)
+	return false
+
+static func _memory_validation_check(valid: bool, reason: String) -> bool:
+	return true if valid else _memory_validation_reject(reason)

@@ -51,6 +51,12 @@ func close_dialogue() -> void:
 		dialogue.advance()
 	floor_node.set_monster_dialogue_room("")
 
+func enter_hub() -> void:
+	floor_node.player.position.x = floor_node.get_stair_interaction_center(false)
+	await settle()
+	check(await floor_node.change_service_area(true), "Real shared STAFF room enters from stairs")
+	await settle()
+
 func run() -> void:
 	game = root.get_node("GameManager")
 	cards = root.get_node("CardManager")
@@ -89,6 +95,12 @@ func run() -> void:
 	for i in range(10): scheduler._process(10)
 	check(nose.door_state == "OPEN", "Returning keeps201 resident without replaying warning")
 	check(not game.record_work_started("PARCEL_CABINET_2F"), "Unrelated work cannot start supervision")
+	await enter_hub()
+	floor_node.player.global_position = floor_node._hub.get_station_position("HUB_CLEANING_TOOLS")
+	await settle()
+	press_e()
+	check(game.has_cleaning_tools(), "Real STAFF cart pickup precedes 201 cleaning")
+	check(await floor_node.change_service_area(false), "Tools return to original corridor")
 	floor_node.player.global_position.x = 852
 	await settle()
 	press_e()
@@ -131,10 +143,12 @@ func run() -> void:
 	check(eye.door_state == "OPEN", "202 resident supervises throughout task")
 	cards.collect_card("SECURITY")
 	cards.equip_card("SECURITY", cards.active_slot)
-	floor_node.player.global_position.x = 990
+	await enter_hub()
+	floor_node.player.global_position = floor_node.get_node("Interactions/ParcelCabinet2F").global_position
 	await settle()
 	press_e()
 	check(game.task_status == "READY_TO_SUBMIT", "Actual parcel cabinet reports pickup")
+	check(await floor_node.change_service_area(false), "Parcel pickup returns to original corridor")
 	scheduler._process(100)
 	check(eye.door_state == "OPEN", "202 resident stays visible away from doorway")
 	floor_node.player.global_position.x = eye.global_position.x - 110
@@ -151,7 +165,7 @@ func run() -> void:
 	close_dialogue()
 	scheduler._process(0)
 	check(eye.door_state == "CLOSED", "202 closes after dialogue")
-	check(load("res://scenes/tests/core/tutorial_test_setup.gd").complete_remaining(game, cards), "Explicit203–205 prerequisite fixture before independent302 regression")
+	check(await load("res://scenes/tests/core/tutorial_test_setup.gd").complete_remaining(game, cards), "Explicit203–205 prerequisite fixture before independent302 regression")
 	await travel(3)
 	if game.current_floor != 3:
 		printerr("STATE: ", game.current_task_id, " / ", game.task_status, " / ", game.get_pending_monster_encounter())
@@ -169,10 +183,12 @@ func run() -> void:
 	check(hat.door_state == "CLOSED", "302 never reopens during management task")
 	cards.collect_card("MANAGER")
 	cards.equip_card("MANAGER", cards.active_slot)
+	await enter_hub()
 	floor_node.player.global_position.x = floor_node.get_node("Interactions/Register309").global_position.x
 	await settle()
 	press_e()
 	check(game.get_completed_task_ids().has("TASK_03_AUTHORIZE"), "Actual registration completes task03")
+	check(await floor_node.change_service_area(false), "Registration returns to original corridor")
 	floor_node.player.global_position.x = hat.global_position.x
 	for i in range(10): scheduler._process(10)
 	check(hat.door_state == "CLOSED", "Completed302 remains closed on return")

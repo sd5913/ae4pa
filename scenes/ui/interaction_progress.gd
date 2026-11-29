@@ -11,7 +11,7 @@ const BLOCK_TEXT := {
 	"ALERTED": "员工已警觉", "CURIOUS": "员工正在观察", "OUT_OF_RANGE": "超出交互范围",
 	"DISABLED": "交互暂不可用", "INELIGIBLE": "任务条件未满足", "STAFF_MOVING": "等员工停下",
 	"PLAYER_MOVING": "先停下", "FRONT": "请到员工背后", "TASK_INACTIVE": "当前步骤未开放",
-	"NO_PLAYER": "玩家尚未就绪", "WORLD_LOCKED": "当前无法操作", "WRONG_IDENTITY": "当前工作证不符合要求",
+	"NO_PLAYER": "玩家尚未就绪", "WORLD_LOCKED": "当前无法操作", "WRONG_IDENTITY": "当前工作证不符合要求", "TOOLS_REQUIRED":"先到工作间保洁车领取工具",
 }
 
 var _floor: Node

@@ -1,10 +1,13 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/levels/floor_base.tscn" id="1_base"]
 [ext_resource type="PackedScene" path="res://scenes/staff/staff.tscn" id="2_staff"]
 [ext_resource type="PackedScene" path="res://scenes/levels/floor_1_art.tscn" id="3_modular_art"]
 
+[ext_resource type="Script" path="res://scenes/levels/floor_service_hub.gd" id="hub_adapter"]
+
 [node name="Floor1" instance=ExtResource("1_base")]
+script = ExtResource("hub_adapter")
 floor_number = 1
 upstairs_stair_range = Vector2(3195, 3436)
 

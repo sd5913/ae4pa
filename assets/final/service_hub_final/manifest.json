@@ -1,0 +1,159 @@
+{
+	"building_top_source": 218,
+	"fixed_layers": [
+		"architecture",
+		"fixed_furniture",
+		"exterior_fade"
+	],
+	"ground_source": 775,
+	"ground_y": 560,
+	"layers": [
+		{
+			"file": "parcel_202.png",
+			"name": "parcel_202",
+			"position_px": [
+				213,
+				700
+			],
+			"size_px": [
+				107,
+				67
+			]
+		},
+		{
+			"file": "patrol_record_204.png",
+			"name": "patrol_record_204",
+			"position_px": [
+				636,
+				510
+			],
+			"size_px": [
+				64,
+				87
+			]
+		},
+		{
+			"file": "transit_form_205.png",
+			"name": "transit_form_205",
+			"position_px": [
+				706,
+				514
+			],
+			"size_px": [
+				50,
+				73
+			]
+		},
+		{
+			"file": "registration_309.png",
+			"name": "registration_309",
+			"position_px": [
+				761,
+				513
+			],
+			"size_px": [
+				54,
+				84
+			]
+		},
+		{
+			"file": "approval_file.png",
+			"name": "approval_file",
+			"position_px": [
+				624,
+				618
+			],
+			"size_px": [
+				52,
+				29
+			]
+		},
+		{
+			"file": "stamp.png",
+			"name": "stamp",
+			"position_px": [
+				690,
+				597
+			],
+			"size_px": [
+				30,
+				42
+			]
+		},
+		{
+			"file": "tool_handles.png",
+			"name": "tool_handles",
+			"position_px": [
+				823,
+				571
+			],
+			"size_px": [
+				36,
+				84
+			]
+		},
+		{
+			"file": "tool_bottle.png",
+			"name": "tool_bottle",
+			"position_px": [
+				890,
+				416
+			],
+			"size_px": [
+				35,
+				79
+			]
+		},
+		{
+			"file": "tool_mop_handle.png",
+			"name": "tool_mop_handle",
+			"position_px": [
+				839,
+				552
+			],
+			"size_px": [
+				35,
+				103
+			]
+		},
+		{
+			"file": "exit_indicator.png",
+			"name": "exit_indicator",
+			"position_px": [
+				1060,
+				463
+			],
+			"size_px": [
+				20,
+				24
+			]
+		}
+	],
+	"position_world": [
+		155.800262451172,
+		46.0581245422363
+	],
+	"receipt_position_px": [
+		623,
+		601
+	],
+	"source": "approved_source.png",
+	"source_origin_x": 0.0,
+	"source_size": [
+		1672,
+		941
+	],
+	"station_source_centers": {
+		"EXIT_REGISTER_5F": 650,
+		"HUB_CLEANING_TOOLS": 882,
+		"HUB_EXIT": 1068,
+		"PARCEL_CABINET_2F": 272,
+		"PATROL_CABINET_204": 667,
+		"REGISTER_309": 650,
+		"ROOM_SERVICE_203": 650,
+		"TRANSIT_PICKUP_205": 731,
+		"TRANSIT_REGISTER_205": 650
+	},
+	"uniform_scale": 0.663150807899461,
+	"version": 3
+}

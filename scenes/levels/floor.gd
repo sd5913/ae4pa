@@ -168,8 +168,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			_emit_notice(GameManager.get_story_objective())
 		elif not GameManager.get_completed_task_ids().has(GameManager.TASK_03_ID) or not GameManager.get_world_flags().get("registration_309_approved", false):
 			_emit_notice("309尚未获准；先完成302的管理授权任务。")
-		elif CardManager.active_card != "CLEANER":
-			_emit_notice("309：需要当前生效的保洁身份；持有或备用槽不算开门权限。")
 		else:
 			rescue_open_requested.emit()
 	elif target["kind"] == "WORK":
@@ -349,7 +347,7 @@ func _on_work_requested(target_id: String, source: CleaningSpot) -> void:
 	elif source.interaction_type == "AUTHORIZE":
 		source.show_result_feedback()
 		if GameManager.current_task_id == GameManager.TASK_03_ID:
-			_emit_notice("302授权完成：309入住已获准。切为保洁身份去309寻找Terese。")
+			_emit_notice("302授权完成：309入住已获准。直接前往309寻找Terese，无需切换身份。")
 		else:
 			_emit_notice("%s已批准。请返回任务房间按E交付。", [source.DISPLAY_NAMES.get(target_id, "审批单")])
 	elif GameManager.get_task_definition(GameManager.current_task_id).has("work_steps") or GameManager.LATE_TASKS.has(GameManager.current_task_id):
@@ -404,21 +402,23 @@ static func is_memory_position_on_corridor(position: Array) -> bool:
 	return float(position[0]) >= 64.0 and float(position[0]) <= DEFAULT_CORRIDOR_WIDTH - 64.0 and is_equal_approx(float(position[1]), CORRIDOR_PLAYER_Y)
 
 static func validate_memory_state(value: Dictionary) -> bool:
-	if value.get("version") != 1 or not (value.get("floor_number") is int or value.get("floor_number") is float) or not is_equal_approx(float(value.floor_number), roundf(float(value.floor_number))) or value.floor_number < 1 or value.floor_number > 5: return false
-	if not value.get("doors") is Array or not value.get("scheduler") is Dictionary: return false
-	if not preload("res://scenes/doors/door_scheduler.gd").validate_memory_state(value.scheduler): return false
+	if (value.get("version") != 1 and value.get("version") != 2) or not (value.get("floor_number") is int or value.get("floor_number") is float) or not is_equal_approx(float(value.floor_number), roundf(float(value.floor_number))) or value.floor_number < 1 or value.floor_number > 5: return _memory_validation_reject("scenes/levels/floor.gd: if (value.get(\"version\") != 1 and value.get(\"version\") != 2) or not (value.get(\"floor_number\") is int or value.get(\"floor_number\") is float) or not is_equal_approx(float(value.floor_number), roundf(float(value.floor_number))) or value.floor_number < 1 or value.floor_number > 5")
+	if not preload("res://scenes/work/service_hub/service_hub_state.gd").valid_area_context(value.get("area_context"),int(value.get("floor_number",0))): return _memory_validation_reject("scenes/levels/floor.gd: if not preload(\"res://scenes/work/service_hub/service_hub_state.gd\").valid_area_context(value.get(\"area_context\"),int(value.get(\"floor_number\",0)))")
+	if not value.get("doors") is Array or not value.get("scheduler") is Dictionary: return _memory_validation_reject("scenes/levels/floor.gd: if not value.get(\"doors\") is Array or not value.get(\"scheduler\") is Dictionary")
+	if not preload("res://scenes/doors/door_scheduler.gd").validate_memory_state(value.scheduler): return _memory_validation_reject("scenes/levels/floor.gd: if not preload(\"res://scenes/doors/door_scheduler.gd\").validate_memory_state(value.scheduler)")
+	if value.get("version")==2 and (not preload("res://scenes/work/service_hub/service_hub_state.gd").FLOORS.has(int(value.floor_number)) or not value.has("area_context")):return _memory_validation_reject("scenes/levels/floor.gd: if value.get(\"version\")==2 and (not preload(\"res://scenes/work/service_hub/service_hub_state.gd\").FLOORS.has(int(value.floor_number)) or not value.has(\"area_context\"))")
 	var room_ids: Dictionary = {}
 	var expected: Array[String] = []
 	var catalog := preload("res://scenes/doors/v4_door_catalog.gd")
 	for row: Dictionary in catalog.get_rows(int(value.floor_number)):
 		expected.append(row.room)
-	if value.doors.size() != expected.size(): return false
+	if value.doors.size() != expected.size(): return _memory_validation_reject("scenes/levels/floor.gd:validate_memory_state:399 if value.doors.size() != expected.size()")
 	for door_state: Variant in value.doors:
-		if not door_state is Dictionary or not preload("res://scenes/doors/monster_door.gd").validate_memory_state(door_state): return false
-		if not expected.has(door_state.room_id) or room_ids.has(door_state.room_id): return false
+		if not door_state is Dictionary or not preload("res://scenes/doors/monster_door.gd").validate_memory_state(door_state): return _memory_validation_reject("scenes/levels/floor.gd:validate_memory_state:401 if not door_state is Dictionary or not preload(\"res://scenes/doors/monster_door.gd\").validate_memory_state(door_state)")
+		if not expected.has(door_state.room_id) or room_ids.has(door_state.room_id): return _memory_validation_reject("scenes/levels/floor.gd:validate_memory_state:402 if not expected.has(door_state.room_id) or room_ids.has(door_state.room_id)")
 		room_ids[door_state.room_id] = true
 	var active_room: String = value.scheduler.active_room_id
-	return (active_room.is_empty() or room_ids.has(active_room)) and value.scheduler.story_dialogue_room.is_empty() and value.scheduler.tutorial_mode == (value.floor_number == 2)
+	return _memory_validation_check(((active_room.is_empty() or room_ids.has(active_room)) and value.scheduler.story_dialogue_room.is_empty() and value.scheduler.tutorial_mode == (value.floor_number == 2)), "scenes/levels/floor.gd:validate_memory_state:405 (active_room.is_empty() or room_ids.has(active_room)) and value.scheduler.story_dialogue_room.is_empty() and value.scheduler.tutorial_mode == (value.floor_number == 2)")
 
 func restore_memory_state(value: Dictionary) -> bool:
 	if not validate_memory_state(value) or int(value.floor_number) != floor_number or value.doors.size() != _doors.size(): return false
@@ -460,7 +460,7 @@ func _apply_task_route() -> void:
 		if door.door_mode == "STORY":
 			door.set_story_state("COMPLETED" if GameManager.get_completed_task_ids().has(door.task_id) else GameManager.task_status if GameManager.current_task_id == door.task_id else "NONE")
 	if floor_number == 3 and has_node("Interactions/RescuePoint/TaskHint"):
-		$Interactions/RescuePoint/TaskHint.text = "Terese已同行" if GameManager.has_friend else "309 · 当前保洁身份 · E 开门" if GameManager.get_world_flags().get("registration_309_approved", false) else "309 · 先取得管理批准"
+		$Interactions/RescuePoint/TaskHint.text = "Terese已同行" if GameManager.has_friend else "309 · 登记已批准 · E 开门" if GameManager.get_world_flags().get("registration_309_approved", false) else "309 · 先取得管理批准"
 	if floor_number == 2 and is_instance_valid(_door_scheduler): _door_scheduler.sync_tutorial_visuals()
 	queue_redraw()
 
@@ -670,6 +670,8 @@ func _on_task_submit(task_id: String, door: Node2D) -> void:
 		if not GameManager.submit_task(task_id):
 			if GameManager.get_pending_monster_encounter().get("reason", "") == "SWITCHED_NEAR_CHECKER":
 				_emit_notice("先退到门外安全区准备证件，再回来交付核验。")
+			elif task_id==GameManager.TUTORIAL_04_ID:
+				_emit_notice("204交付需完成清理与记录领取，并保留保洁＋保安双证件；无需切换当前身份。")
 			else:
 				_emit_notice("交付时请切为当前%s身份，并保留本任务所需装备。", [CARD_NAMES.get(GameManager.get_submission_card(task_id), "工作")])
 	door.set_story_state(GameManager.task_status if GameManager.current_task_id == task_id else "NONE")
@@ -683,7 +685,7 @@ func _on_story_progress(task_id: String) -> void:
 		_emit_notice("工作完成后返回%s按E交付；未完成时按E询问进度。", [GameManager.get_task_definition(task_id)["room_id"]])
 		return
 	if task_id == GameManager.TASK_03_ID:
-		_emit_notice("沿用已有经理证，装备并切为当前身份，再到3F登记台按E批准309。")
+		_emit_notice("沿用已有经理证，装备并切为当前身份，再到员工工作间按E批准309。")
 		return
 	if task_id == GameManager.TASK_02_ID:
 		_emit_notice("包裹已领取，在202按E交付。" if GameManager.task_status == "READY_TO_SUBMIT" else "202任务进行中：取得保安证，切为当前身份，再去保管柜领取包裹。")
@@ -912,3 +914,12 @@ func _draw() -> void:
 		draw_rect(Rect2(slot.position + Vector2(-65, -150), Vector2(130, 150)), Color("17232b"))
 		draw_rect(Rect2(slot.position + Vector2(-65, -150), Vector2(130, 150)), Color("9a927f"), false, 3.0)
 	draw_rect(Rect2(exit_point.position + Vector2(-30, -110), Vector2(60, 110)), Color("507e70"))
+
+static var memory_validation_error := ""
+static func _memory_validation_reject(reason: String) -> bool:
+	memory_validation_error = reason
+	push_warning("MEMORY_VALIDATION: " + reason)
+	return false
+
+static func _memory_validation_check(valid: bool, reason: String) -> bool:
+	return true if valid else _memory_validation_reject(reason)

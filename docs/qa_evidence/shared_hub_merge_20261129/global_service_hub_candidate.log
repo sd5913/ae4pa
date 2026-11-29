@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Accept existing task TASK_02_PARCEL
+PASS Enter from floor1
+PASS Every entry has the full shared logical inventory
+PASS Inactive future props remain normally visible
+PASS Future props have no task interaction
+PASS Wrong active identity cannot pick parcel
+PASS 1F hub202 parcel pickup changes original task flag
+PASS No duplicate pickup
+PASS Timer continues in globally shared hub
+PASS Cross-floor parcel memory restores
+PASS Restore retains entry floor and collected visibility
+PASS No room delivery or floor bypass via shared hub
+PASS Exit restores original1F entry without unlocking floors
+PASS Accept existing task TASK_T04_DUAL_WORK
+PASS Enter from floor1
+PASS 204 record can be picked first from1F hub
+PASS 204 tools collected in same visit, corridor cleaning still pending
+PASS 204 corridor stain cannot be completed inside another floor hub
+PASS Accept existing task TASK_T05_TRANSIT
+PASS Enter from floor1
+PASS 205 cannot approve or misfire neighboring pickup before pickup
+PASS 205 pickup from1F
+PASS 205 approval from1F retains dual cards and order
+PASS 205 exit still returns1F
+PASS Accept existing task TASK_03_AUTHORIZE
+PASS Enter from floor1
+PASS 302 approval works in1F shared hub,309 rescue remains on3F
+PASS 302 approval does not teleport or change entry floor
+GLOBAL_SERVICE_HUB: PASS[]

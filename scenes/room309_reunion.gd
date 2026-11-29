@@ -22,7 +22,7 @@ func _bind_floor() -> void:
 
 func open_reunion() -> void:
 	if is_instance_valid(cg) or not GameManager.is_world_input_allowed() or GameManager.current_floor != 3 or GameManager.has_friend: return
-	if CardManager.active_card != "CLEANER" or not GameManager.get_completed_task_ids().has(GameManager.TASK_03_ID) or not GameManager.get_world_flags().get("registration_309_approved", false): return
+	if not GameManager.get_completed_task_ids().has(GameManager.TASK_03_ID) or not GameManager.get_world_flags().get("registration_309_approved", false): return
 	GameManager.set_modal_open(MODAL, true)
 	for name in ["DeveloperOverlay", "TaskLayer", "MenuLayer", "StoryLayer"]:
 		var node: CanvasLayer = get_parent().get_node(name)
@@ -37,7 +37,7 @@ func open_reunion() -> void:
 	cg.beat_displayed.connect(_record_displayed_beat)
 	cg.rescue_cg_finished.connect(_finished, CONNECT_ONE_SHOT)
 	var confirmation := Label.new()
-	confirmation.text = "309 · 保洁身份确认\n门锁已打开"
+	confirmation.text = "309 · 登记审批已确认\n门锁已打开"
 	confirmation.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	confirmation.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	confirmation.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

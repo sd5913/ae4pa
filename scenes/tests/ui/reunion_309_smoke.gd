@@ -77,7 +77,7 @@ func run() -> void:
 	game.record_work_result("PARCEL_CABINET_2F")
 	game.submit_task("TASK_02_PARCEL")
 	drain_monster()
-	check(load("res://scenes/tests/core/tutorial_test_setup.gd").complete_remaining(game, cards, main),"explicit203–205 fixture for independent309 regression")
+	check(await load("res://scenes/tests/core/tutorial_test_setup.gd").complete_remaining(game, cards, main),"explicit203–205 fixture for independent309 regression")
 	main.get_node("TaskLayer/MissionBoard").hide()
 	player().position.x = floor_node().get_stair_interaction_center(true)
 	check(game.request_floor_travel(3),"real3F permission after five tutorial deliveries")
@@ -94,10 +94,7 @@ func run() -> void:
 	check(game.record_work_result("REGISTER_309"),"manager approval still requires manager")
 	while main.dialogue.visible: await tap()
 	await tap()
-	check(not is_instance_valid(host.cg) and not game.has_friend,"manager cannot open309 despite owning cleaner")
-	cards.switch_active()
-	check(cards.active_card == "CLEANER","actual current cleaner")
-	await tap()
+	check(is_instance_valid(host.cg) and not game.has_friend and cards.active_card=="MANAGER","approved309 opens with manager without identity switch")
 	await create_timer(1.0).timeout
 	check(is_instance_valid(host.cg) and host.cg.visible,"real floor E opens CG")
 	if not is_instance_valid(host.cg): quit(1); return

@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Actual rescued companion exists before entering
+PASS 3F real shared adapter enters
+PASS Final source and ten dynamic partitions loaded
+PASS Architecture furniture and exterior remain independent
+PASS Original2F architectural top retained
+PASS Original floor baseline retained
+PASS Original camera and Carol scale retained
+PASS Companion waits hidden from interior with follow paused
+PASS Waiting location belongs to original corridor entry
+PASS Active anchor within original bounds EXIT_REGISTER_5F
+PASS Active anchor within original bounds HUB_CLEANING_TOOLS
+PASS Active anchor within original bounds HUB_EXIT
+PASS Active anchor within original bounds PARCEL_CABINET_2F
+PASS Active anchor within original bounds PATROL_CABINET_204
+PASS Active anchor within original bounds REGISTER_309
+PASS Active anchor within original bounds ROOM_SERVICE_203
+PASS Active anchor within original bounds TRANSIT_PICKUP_205
+PASS Active anchor within original bounds TRANSIT_REGISTER_205
+PASS Indoor player movement cannot transport waiting companion
+PASS Indoor memory with companion restores
+PASS Restored indoor save rebuilds one waiting companion at original entry
+PASS Return with companion
+PASS Original corridor return and companion restored together
+PASS Exit automatically resumes original companion following
+PASS Repeat entry0
+PASS Repeat entry waits without duplicates
+PASS Repeat exit0
+PASS Exactly one follower resumes
+PASS Repeat entry1
+PASS Repeat entry waits without duplicates
+PASS Repeat exit1
+PASS Exactly one follower resumes
+PASS Repeat entry2
+PASS Repeat entry waits without duplicates
+PASS Repeat exit2
+PASS Exactly one follower resumes
+PASS 501 retry fixture accepted
+PASS 501 indoor wait starts
+PASS Indoor failure retries with original rescue state
+PASS Retry restores corridor follower without disappearance
+PASS Retry does not duplicate Terese
+FINAL_HUB: PASS[]

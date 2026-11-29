@@ -120,11 +120,41 @@ func offer(room: String, task: String) -> bool:
 		Input.action_press("move_right"); await create_timer(1.4).timeout; Input.action_release("move_right"); await settle()
 		check(player().position.x < floor_node().get_node("DoorRoot/Room" + room).position.x, room + " cannot physically pass before work and delivery")
 	return true
+func enter_workroom() -> void:
+	await read_carol()
+	await move_to(floor_node().get_stair_interaction_center(g.current_floor==1))
+	await tap()
+	var overlay=main.get_node("TaskLayer").play_overlay
+	check(overlay.is_visible_in_tree(),"Real E opens visible stair selection")
+	var staff_button: Button
+	for child in overlay.get("_choices").get_children():
+		if "STAFF" in child.text:staff_button=child
+	check(staff_button!=null,"Stair selection offers STAFF")
+	if staff_button==null:return
+	staff_button.pressed.emit()
+	await create_timer(0.4).timeout
+	await settle()
+	check(floor_node().is_in_service_hub(),"Stair UI enters shared workroom")
+func leave_workroom() -> void:
+	await drain_story()
+	await read_carol()
+	await move_to(floor_node()._hub.get_station_position("HUB_EXIT").x)
+	await tap()
+	await create_timer(0.4).timeout
+	await settle()
+	check(not floor_node().is_in_service_hub(),"E returns to original corridor")
 func work(node_name: String, hold: bool = false) -> void:
 	var spot: Node2D = floor_node().get_node("Interactions/" + node_name)
+	var uses_hub: bool=floor_node().has_method("is_in_service_hub") and preload("res://scenes/work/service_hub/service_hub_state.gd").TARGET_ANCHORS.has(spot.target_id)
+	if hold and spot.requires_cleaning_tools and not g.has_cleaning_tools():
+		await enter_workroom()
+		await move_to(floor_node()._hub.get_station_position("HUB_CLEANING_TOOLS").x);await tap()
+		check(g.has_cleaning_tools(),"Current cleaner collects tools via E")
+		await leave_workroom()
+	if uses_hub:await enter_workroom()
 	if node_name.begins_with("Transit"):
 		await walk_to(spot.global_position.x)
-		check(floor_node().get_interaction_target_id()==spot.target_id,"205 targets its visible workstation")
+		check(floor_node().get_interaction_target_id()==spot.target_id if g.is_interaction_allowed(spot.target_id) else floor_node().get_interaction_target_id().is_empty(),"205 targets eligible workstation; blocked approval has no invalid E target")
 	else: await move_to(spot.global_position.x)
 	await key("interact", true)
 	if hold:
@@ -138,6 +168,18 @@ func work(node_name: String, hold: bool = false) -> void:
 	if spot.is_completed() and spot.interaction_type == "AUTHORIZE":
 		check(spot.get_node("TaskItemVisual/ResultFeedback").visible, node_name + " real approval shows a success result")
 		await capture(node_name + "_approved")
+	if uses_hub and node_name=="ParcelCabinet2F":
+		var memory_service: Node=main.get_node("MemoryService")
+		memory_service.storage_root="user://hub2f_memory_test"
+		var before_cards: Dictionary=c.export_snapshot()
+		var save_result: Dictionary=memory_service.save_memory(0)
+		check(save_result.ok,"Actual full-game memory saves inside2F hub")
+		var restore_result: Dictionary=memory_service.load_memory(0)
+		check(restore_result.ok,"Actual durable memory reloads inside2F hub")
+		await settle()
+		check(floor_node().is_in_service_hub() and c.export_snapshot()==before_cards,"Durable reload preserves indoor region and card slots")
+		check(floor_node().get_node("Interactions/ParcelCabinet2F").is_completed(),"Claimed parcel stays hidden after durable reload")
+	if uses_hub:await leave_workroom()
 func remind(room: String, phase: String) -> void:
 	await move_to(floor_node().get_node("DoorRoot/Room" + room).position.x - 35)
 	await tap()
@@ -169,7 +211,7 @@ func capture(name: String) -> void:
 	if "--capture" not in OS.get_cmdline_user_args(): return
 	await process_frame; await RenderingServer.frame_post_draw
 	DirAccess.make_dir_recursive_absolute(capture_dir)
-	var path := capture_dir.path_join(name + ".png")
+	var path := capture_dir.path_join(name.replace("/", "_") + ".png")
 	check(root.get_texture().get_image().save_png(path) == OK, "saved native evidence " + name)
 	print("CAPTURE: ", path)
 func run() -> void:
@@ -202,7 +244,10 @@ func run() -> void:
 	await remind("202", "MISSING_CARD")
 	await steal("SecuritySlot", "SECURITY")
 	await equip("SECURITY")
+	await travel(1)
 	await work("ParcelCabinet2F")
+	check(g.current_floor==1 and g.task_status=="READY_TO_SUBMIT","202 is collected in1F shared hub without returning2F first")
+	await travel(2)
 	await deliver("202", "TASK_02_PARCEL")
 	if not await offer("203", "TASK_T03_ROOM_SERVICE"): end(); return
 	await remind("203", "MISSING_CARD")

@@ -118,7 +118,7 @@ func _run() -> void:
 	cards.collect_card("CLEANER")
 	cards.equip_card("CLEANER", 1)
 	var task: Dictionary = game.get_task_view()
-	_check(task["step"] == "CLEAN_STAIN", "Collected cleaner advances the real task step before locale switching")
+	_check(task["step"] == "楼梯按E选择员工工作间，在保洁车旁按E领取本次清洁工具。" and task["target_id"] == "HUB_CLEANING_TOOLS", "Collected cleaner advances to tool pickup before locale switching")
 	var card_state: Dictionary = cards.export_snapshot()
 	active_floor.formatted_notice_requested.emit("获得%s ID", ["保洁"])
 	_check(pause.visible and not game.is_world_input_allowed() and not checkpoint.is_empty(),
@@ -143,9 +143,22 @@ func _run() -> void:
 	_check(FileAccess.get_file_as_bytes(story_progress_path) == story_progress,
 		"Locale changes leave the story progress file intact")
 	DirAccess.remove_absolute(story_progress_path)
-	main._show_menu()
-	# Let the audio mixer retire stopped playback before quitting the test process.
-	await create_timer(0.15).timeout
+	# Release the real scene while the engine is still running so pending SMS
+	# layout callbacks and the looping audio player finish before process exit.
+	var music: AudioStreamPlayer = main.get_node("BackgroundMusic")
+	var music_playback: WeakRef
+	if music.playing:
+		music_playback = weakref(music.get_stream_playback())
+	main.queue_free()
+	for frame in range(4):
+		await process_frame
+	# Headless Linux can run four frames before the audio thread's next mix.
+	# Observe the actual playback release rather than assuming frame count is time.
+	var release_deadline := Time.get_ticks_msec() + 1000
+	while music_playback != null and music_playback.get_ref() != null and Time.get_ticks_msec() < release_deadline:
+		await create_timer(0.01).timeout
+	_check(music_playback == null or music_playback.get_ref() == null,
+		"Background music playback releases after unloading the real main scene")
 	_finish()
 
 

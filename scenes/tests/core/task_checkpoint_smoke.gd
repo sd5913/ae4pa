@@ -80,6 +80,7 @@ func _run() -> void:
 	await _action("switch_id", true)
 	await _action("switch_id", false)
 	_expect(cards.get("active_card") == "CLEANER", "Real Q selects the required identity")
+	await _collect_cleaning_tools()
 	_player().global_position.x = _floor().get_node("Interactions/Stain201Slot").global_position.x
 	await _settle()
 	await _action("interact", true)
@@ -158,6 +159,7 @@ func _run() -> void:
 	_expect(cards.call("export_snapshot") == before_cards, "Retry revokes the task card and restores prior slots/active identity")
 	_expect(restored_events == [1, 0], "Restore refreshes cards once without an active identity event")
 	_expect(game.call("get_world_flags") == before_world and game.call("is_tutorial_room_revealed", "201"), "Retry revokes cleaning while keeping prior world facts")
+	_expect(not game.call("has_cleaning_tools"), "Retry also revokes tools collected after acceptance")
 	_expect(game.call("get_notebook_view") == before_notes, "Retry restores the same manager clues without leaking the unearned rule")
 	_expect(game.call("is_world_input_allowed"), "Recovery releases its modal/input locks")
 	_expect(_floor().get_node("DoorRoot/Room202/Door").is_physics_processing(), "Recovery resumes actual ordinary-door detection after clearing modals")
@@ -200,6 +202,7 @@ func _run() -> void:
 	_expect(cards.call("equip_card", "CLEANER", 1), "Recovered task manually equips the collected cleaner ID")
 	await _action("switch_id", true)
 	await _action("switch_id", false)
+	await _collect_cleaning_tools()
 	_player().global_position.x = _floor().get_node("Interactions/Stain201Slot").global_position.x
 	await _settle()
 	await _clean()
@@ -266,6 +269,24 @@ func _stop_turns(cleaner: Node) -> void:
 	cleaner.get_node("TurnTimer").stop()
 	cleaner.get_node("TurnWarningTimer").stop()
 	cleaner.get_node("BehaviorTimer").stop()
+
+
+func _collect_cleaning_tools() -> void:
+	# Follow the real hub/cart flow; never set inventory flags or bypass tool gates.
+	_expect(not game.call("has_cleaning_tools"), "This acceptance requires its own cleaning tools")
+	_player().global_position.x = _floor().get_stair_interaction_center(false)
+	await _settle()
+	var entry: Vector2 = _player().global_position
+	_expect(await _floor().change_service_area(true), "Equipped cleaner enters STAFF through the shared stair entry")
+	await _settle()
+	_player().global_position = _floor()._hub.get_station_position("HUB_CLEANING_TOOLS")
+	await _settle()
+	await _action("interact", true)
+	await _action("interact", false)
+	_expect(game.call("has_cleaning_tools"), "Real cart E pickup grants cleaning tools before corridor work")
+	_expect(await _floor().change_service_area(false), "Tool collection returns to the original corridor")
+	await _settle()
+	_expect(_player().global_position.is_equal_approx(entry), "Tool pickup preserves the original stair return point")
 
 
 func _clean() -> void:

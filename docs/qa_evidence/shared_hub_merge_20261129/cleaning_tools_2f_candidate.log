@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Enter shared room
+PASS Cannot collect before acceptance
+PASS Return corridor
+PASS 201 accepted
+PASS 201 tool gate enabled
+PASS 201 cannot clean or bypass owner without tools
+PASS Corridor cleaning props removed
+PASS Enter shared room
+PASS Active security cannot collect tools even with cleaner in other slot
+PASS 201 collects at cart with real E
+PASS Pickup leaves A/B cards unchanged
+PASS Room timer continues
+PASS Repeated pickup cannot consume/duplicate inventory
+PASS Return corridor
+PASS Hold starts Carol cleaning action
+PASS Approved Carol mop artwork used
+PASS Movement cancels pose and progress
+PASS Identity switch cancels cleaning
+PASS 201 full hold completes only work
+PASS Completion clears action
+PASS Return to 201 delivery
+PASS 204 accepted with original prerequisites
+PASS 201 tools do not silently fulfill204 pickup
+PASS Enter shared room
+PASS 204 own tools collected
+PASS 204 tools and record collected in one visit before cleaning
+PASS Return corridor
+PASS 204 single card rejected
+PASS 204 wrong active card rejected despite two slots
+PASS Early release does not complete204
+PASS Tool world flags saved in valid memory
+PASS Restore memory
+PASS Tools restored independently of A/B slots
+PASS 204 all independent conditions ready for delivery
+PASS Enter shared room
+PASS 204 record after cleaning succeeds
+PASS Return corridor
+PASS Return to 204 delivery
+PASS 204 delivers as cleaner without switching to security
+PASS Original failure retry works
+PASS Retry rolls back204 tools, retains201 history
+CLEANING_PHASE2: PASS[]

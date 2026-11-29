@@ -100,6 +100,9 @@ func _sync() -> void:
 			_result_timer.stop()
 	if is_instance_valid(_item):
 		_item.visible = not completed
+		if _work.get("interaction_type")=="CLEAN":
+			_item.self_modulate.a=1.0-0.65*_work.get_interaction_progress()
+			queue_redraw()
 		if _work.get("interaction_type") == "CLEAN":
 			_item.modulate.a = 1.0 - 0.65 * _work.get_interaction_progress()
 		if _work.has_method("is_reward_available"):
@@ -108,3 +111,12 @@ func _sync() -> void:
 		_cabinet.texture = load("res://assets/final/work/parcel_cabinet_empty.png") if completed else load("res://assets/final/floor_2_layers/05_interactive/mail_package_cabinet.png")
 		# Keep the shared cabinet; only its envelope-containing cubby changes.
 		_hide("ItemVisual")
+
+func _draw() -> void:
+	if not is_instance_valid(_work) or _work.get("interaction_type")!="CLEAN" or not _work.is_interacting():return
+	var player: Node2D=_work.get("_player")
+	var direction: float=player.facing_direction if is_instance_valid(player) else 1.0
+	var x:=direction*(35.0+sin(_work.get_interaction_elapsed()*TAU*1.2)*7.0)
+	for i in 3:
+		var start:=Vector2(x+i*5.0-7.0,2.0+i*2.0)
+		draw_line(start,start+Vector2(8,0),Color(0.76,0.86,0.86,0.55),1.0,true)

@@ -1,0 +1,844 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: 29 approved ending beats
+PASS: chapter title precedes CG and success
+PASS: title entrance cannot skip a beat
+PASS: real WON opens embrace before success
+PASS: zh_CN/960 beat 0 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 1 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 2 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 3 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 4 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 5 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 6 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 7 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 8 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 9 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 10 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 11 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: dissolve blocks duplicate input
+PASS: zh_CN/960 beat 12 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 13 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 14 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 15 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 16 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 17 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 18 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 19 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 20 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 21 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 22 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 23 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: dissolve blocks duplicate input
+PASS: zh_CN/960 beat 24 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 25 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 26 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 27 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/960 beat 28 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: last caption opens original success screen
+PASS: all 29 displayed beats recorded exactly once
+PASS: completion releases CG animation
+PASS: extra input does not replay ending
+PASS: replay resets the first CG
+PASS: interruption clears CG
+PASS: real WON opens embrace before success
+PASS: zh_CN/1280 beat 0 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 1 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 2 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 3 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 4 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 5 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 6 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 7 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 8 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 9 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 10 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 11 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: dissolve blocks duplicate input
+PASS: zh_CN/1280 beat 12 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 13 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 14 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 15 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 16 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 17 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 18 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 19 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 20 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 21 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 22 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 23 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: dissolve blocks duplicate input
+PASS: zh_CN/1280 beat 24 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 25 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 26 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 27 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1280 beat 28 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: last caption opens original success screen
+PASS: all 29 displayed beats recorded exactly once
+PASS: completion releases CG animation
+PASS: extra input does not replay ending
+PASS: replay resets the first CG
+PASS: interruption clears CG
+PASS: real WON opens embrace before success
+PASS: zh_CN/1920 beat 0 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 1 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 2 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 3 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 4 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 5 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 6 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 7 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 8 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 9 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 10 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 11 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: dissolve blocks duplicate input
+PASS: zh_CN/1920 beat 12 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 13 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 14 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 15 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 16 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 17 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 18 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 19 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 20 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 21 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 22 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 23 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: dissolve blocks duplicate input
+PASS: zh_CN/1920 beat 24 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 25 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 26 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 27 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: zh_CN/1920 beat 28 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: last caption opens original success screen
+PASS: all 29 displayed beats recorded exactly once
+PASS: completion releases CG animation
+PASS: extra input does not replay ending
+PASS: replay resets the first CG
+PASS: interruption clears CG
+PASS: real WON opens embrace before success
+PASS: en/960 beat 0 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 1 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 2 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 3 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 4 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 5 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 6 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 7 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 8 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 9 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 10 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 11 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: dissolve blocks duplicate input
+PASS: en/960 beat 12 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 13 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 14 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 15 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 16 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 17 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 18 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 19 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 20 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 21 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 22 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 23 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: dissolve blocks duplicate input
+PASS: en/960 beat 24 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 25 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 26 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 27 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/960 beat 28 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: last caption opens original success screen
+PASS: all 29 displayed beats recorded exactly once
+PASS: completion releases CG animation
+PASS: extra input does not replay ending
+PASS: replay resets the first CG
+PASS: interruption clears CG
+PASS: real WON opens embrace before success
+PASS: en/1280 beat 0 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 1 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 2 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 3 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 4 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 5 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 6 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 7 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 8 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 9 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 10 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 11 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: dissolve blocks duplicate input
+PASS: en/1280 beat 12 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 13 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 14 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 15 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 16 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 17 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 18 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 19 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 20 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 21 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 22 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 23 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: dissolve blocks duplicate input
+PASS: en/1280 beat 24 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 25 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 26 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 27 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1280 beat 28 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: last caption opens original success screen
+PASS: all 29 displayed beats recorded exactly once
+PASS: completion releases CG animation
+PASS: extra input does not replay ending
+PASS: replay resets the first CG
+PASS: interruption clears CG
+PASS: real WON opens embrace before success
+PASS: en/1920 beat 0 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 1 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 2 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 3 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 4 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 5 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 6 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 7 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 8 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 9 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 10 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 11 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: dissolve blocks duplicate input
+PASS: en/1920 beat 12 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 13 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 14 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 15 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 16 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 17 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 18 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 19 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 20 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 21 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 22 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 23 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: dissolve blocks duplicate input
+PASS: en/1920 beat 24 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 25 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 26 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 27 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: en/1920 beat 28 uses its CG
+PASS: CG has no duplicate half-body portrait
+PASS: caption remains inside dialogue frame
+PASS: complete caption fits without clipping
+PASS: ending English is translated
+PASS: last caption opens original success screen
+PASS: all 29 displayed beats recorded exactly once
+PASS: completion releases CG animation
+PASS: extra input does not replay ending
+PASS: replay resets the first CG
+PASS: interruption clears CG
+PASS: each of six endings completes exactly once
+PASS: ending CG, inputs, captions, history and cleanup
