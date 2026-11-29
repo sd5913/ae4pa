@@ -1592,3 +1592,7 @@ macOS Apple M1 Pro，Godot4.7.2.stable.ed1daf0bf Compatibility：干净导入、
 ### 保洁与Carol发布候选复验
 
 用户追加授权后同时包含Carol两段气笑表情。独立main@9dc1e37候选已完成干净导入、foundation、staff_core、cleaner_v4、完整新局至EXIT、保洁50幅与Carol12幅Compatibility画面检查，均退出0。源图、运行范围和排除结尾CG已逐项核对；仅保留导入safe-save、非法快照拒绝和既有TASK_INACTIVE诊断。详见[发布候选日志与指纹](qa_evidence/cleaner_animation_20261129/publish/README.md)。GitHub状态另见本次PR。
+
+### Carol背包说明最终表情
+
+合并前按用户最新指示，双证背包说明改为“沉思”，任务超时保留“气笑了”。确认已有pensive素材与用户图一致；候选真实main重新触发两段并完成，中英三尺寸12幅画面复查退出0。保洁及避柱运行文件与已通过完整路线的173826f一致。详见[最新表情记录](qa_evidence/cleaner_animation_20261129/publish/README.md#最终carol表情更新)。
