@@ -38,6 +38,16 @@ func _save_slot(slot_id: int, label: String) -> void:
 func _load_slot(slot_id: int, label: String) -> void:
 	var result: Dictionary = _service.load_memory(slot_id)
 	_check(result.get("ok", false), "%s loaded: %s" % [label, str(result)])
+	_check_loaded_position(slot_id)
+
+func _check_loaded_position(slot_id: int) -> void:
+	var stored: Dictionary = _service._read_slot(slot_id, _service._storage_files())
+	_check(stored.status == "VALID", "saved position source is readable")
+	if stored.status != "VALID": return
+	var expected: Dictionary = stored.document.state.game.player
+	var player: Node = _floor().get_node("Player")
+	_check(player.global_position.is_equal_approx(Vector2(expected.position[0], expected.position[1])), "player position restores from disk")
+	_check(player.facing_direction == expected.facing_direction, "player facing restores from disk")
 
 func _slot_zero_files() -> Dictionary:
 	var snapshot := {}
@@ -234,6 +244,7 @@ func _run_load_phase() -> void:
 	_ui._confirm.confirmed.emit()
 	_ui._confirm.hide()
 	_check(not _ui.is_open() and not _main.menu.visible, "load confirmation returns to the world")
+	_check_loaded_position(0)
 	var checkpoint: Dictionary = _main.capture_memory_document_state()
 	var bad_completed := checkpoint.duplicate(true)
 	bad_completed.game.retry_checkpoint.completed = [123]
@@ -252,14 +263,14 @@ func _run_load_phase() -> void:
 	var floor_before := _floor()
 	_check(not _main.restore_memory_document({"state": malformed}), "invalid door schema is rejected before restore")
 	_check(_floor() == floor_before and _game.task_status == "ACTIVE", "invalid payload leaves live world intact")
+	var player: Node = _floor().get_node("Player")
+	var stamina: Dictionary = player.capture_stamina_state()
+	_check(is_equal_approx(stamina.value, 18.0) and stamina.exhausted and stamina.rest >= 0.7, "current stamina and exhaustion restore across process")
 	await _shot("loaded")
 	await _hold_evidence()
 	_check(_game.current_floor == 2 and _game.current_task_id == _game.TASK_01_ID and _game.task_status == "ACTIVE", "active task restores")
 	_check(is_equal_approx(_game.remaining_time, 123.25) and is_equal_approx(_game.play_time_seconds, 42.5), "timer and effective playtime restore without offline deduction")
 	_check(_cards.get_equipped_cards() == ["SECURITY", "CLEANER"] and _cards.active_card == "CLEANER", "both equipment slots and effective identity restore")
-	var player: Node = _floor().get_node("Player")
-	var stamina: Dictionary = player.capture_stamina_state()
-	_check(is_equal_approx(stamina.value, 18.0) and stamina.exhausted and stamina.rest >= 0.7, "current stamina and exhaustion restore across process")
 	_game.request_task_failure("WRONG_CARD")
 	_check(_game.game_state == "FAILED", "loaded task can fail normally")
 	_check(_game.retry_current_task(), "loaded task retries from its own checkpoint")
@@ -273,6 +284,7 @@ func _run_load_phase() -> void:
 	await _load_slot(3, "309 rescue after settlement")
 	_check(_game.has_friend and _floor().get_children().filter(func(node): return node.name == "Persica").size() == 1, "post-rescue load creates exactly one follower")
 	_check(_history.entries.filter(func(entry): return entry.chapter == "309_REUNION").size() == 12, "all twelve revised CG reading records restored from disk")
+	await _shot("loaded_309_follow")
 	_ui.open("history")
 	await _shot("history")
 	_ui.close_page()

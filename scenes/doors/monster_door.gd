@@ -313,10 +313,21 @@ func capture_memory_state() -> Dictionary:
 	return {"room_id": room_id, "door_state": door_state, "cycle_time": _cycle_time}
 
 static func validate_memory_state(value: Dictionary) -> bool:
-	return value.get("room_id") is String and not str(value.room_id).is_empty() \
-		and value.get("door_state") in ["CLOSED", "WARNING", "OPEN"] \
-		and (value.get("cycle_time") is float or value.get("cycle_time") is int) \
-		and is_finite(float(value.get("cycle_time", -1.0))) and float(value.cycle_time) >= 0.0
+	if not value.get("room_id") is String or str(value.room_id).is_empty():
+		return _memory_validation_reject("floor.doors[].room_id: expected nonempty string")
+	if value.get("door_state") not in ["CLOSED", "WARNING", "OPEN"]:
+		return _memory_validation_reject("floor.doors[%s].door_state: invalid state %s" % [value.room_id, str(value.get("door_state"))])
+	if not (value.get("cycle_time") is float or value.get("cycle_time") is int):
+		return _memory_validation_reject("floor.doors[%s].cycle_time: expected number" % value.room_id)
+	if not is_finite(float(value.cycle_time)) or float(value.cycle_time) < 0.0:
+		return _memory_validation_reject("floor.doors[%s].cycle_time: expected finite nonnegative number; actual=%s" % [value.room_id, str(value.cycle_time)])
+	return true
+
+static var memory_validation_error := ""
+static func _memory_validation_reject(reason: String) -> bool:
+	memory_validation_error = reason
+	push_warning("MEMORY_VALIDATION: " + reason)
+	return false
 
 func restore_memory_state(value: Dictionary) -> bool:
 	if not validate_memory_state(value) or value.room_id != room_id:

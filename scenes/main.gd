@@ -112,13 +112,22 @@ func capture_memory_document_state() -> Dictionary:
 
 
 func validate_memory_document_state(value: Dictionary) -> bool:
-	if value.get("version") != 1 or not value.get("game") is Dictionary or not value.get("cards") is Dictionary: return false
-	if not GameManager.validate_memory_state(value.game) or not CardManager.validate_snapshot(value.cards): return false
+	memory_validation_error = ""
+	GameManager.memory_validation_error = ""
+	CardManager.memory_validation_error = ""
+	preload("res://scenes/ui/memory_history.gd").memory_validation_error = ""
+	preload("res://scenes/ui/carol_ui_flow.gd").memory_validation_error = ""
+	preload("res://scenes/levels/floor.gd").memory_validation_error = ""
+	preload("res://scenes/doors/door_scheduler.gd").memory_validation_error = ""
+	preload("res://scenes/doors/monster_door.gd").memory_validation_error = ""
+	preload("res://scenes/player/run_stamina.gd").memory_validation_error = ""
+	if value.get("version") != 1 or not value.get("game") is Dictionary or not value.get("cards") is Dictionary: return _memory_validation_reject("scenes/main.gd:validate_memory_document_state:111 if value.get(\"version\") != 1 or not value.get(\"game\") is Dictionary or not value.get(\"cards\") is Dictionary")
+	if not GameManager.validate_memory_state(value.game) or not CardManager.validate_snapshot(value.cards): return _memory_validation_reject("scenes/main.gd:validate_memory_document_state:112 if not GameManager.validate_memory_state(value.game) or not CardManager.validate_snapshot(value.cards)")
 	var history_script: Script = preload("res://scenes/ui/memory_history.gd")
-	if not value.get("history") is Dictionary or not history_script.validate_ui_history(value.history): return false
+	if not value.get("history") is Dictionary or not history_script.validate_ui_history(value.history): return _memory_validation_reject("scenes/main.gd:validate_memory_document_state:114 if not value.get(\"history\") is Dictionary or not history_script.validate_ui_history(value.history)")
 	var flow_script: Script = preload("res://scenes/ui/carol_ui_flow.gd")
-	if not value.get("carol_ui") is Dictionary or not flow_script.validate_memory_ui_state(value.carol_ui): return false
-	if value.game.has_friend and not value.game.world_flags.get("rescue_309_completed", false): return false
+	if not value.get("carol_ui") is Dictionary or not flow_script.validate_memory_ui_state(value.carol_ui): return _memory_validation_reject("scenes/main.gd:validate_memory_document_state:116 if not value.get(\"carol_ui\") is Dictionary or not flow_script.validate_memory_ui_state(value.carol_ui)")
+	if value.game.has_friend and not value.game.world_flags.get("rescue_309_completed", false): return _memory_validation_reject("scenes/main.gd:validate_memory_document_state:117 if value.game.has_friend and not value.game.world_flags.get(\"rescue_309_completed\", false)")
 	return true
 
 
@@ -475,3 +484,15 @@ func _open_bag_from_toolbar() -> void:
 func _open_notebook_from_toolbar() -> void:
 	if GameManager.is_world_input_allowed():
 		notebook.open_help()
+
+static var memory_validation_error := ""
+static func _memory_validation_reject(reason: String) -> bool:
+	memory_validation_error = reason
+	push_warning("MEMORY_VALIDATION: " + reason)
+	return false
+
+func get_memory_validation_diagnostic() -> String:
+	var reasons: Array[String] = [memory_validation_error, GameManager.memory_validation_error, CardManager.memory_validation_error]
+	for owner: Script in [preload("res://scenes/ui/memory_history.gd"), preload("res://scenes/ui/carol_ui_flow.gd"), preload("res://scenes/levels/floor.gd"), preload("res://scenes/doors/door_scheduler.gd"), preload("res://scenes/doors/monster_door.gd"), preload("res://scenes/player/run_stamina.gd")]:
+		if not owner.memory_validation_error.is_empty(): reasons.append(owner.memory_validation_error)
+	return " | ".join(reasons.filter(func(reason: String): return not reason.is_empty()))

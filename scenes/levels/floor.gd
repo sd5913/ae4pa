@@ -386,23 +386,23 @@ static func is_memory_position_on_corridor(position: Array) -> bool:
 	return float(position[0]) >= 64.0 and float(position[0]) <= DEFAULT_CORRIDOR_WIDTH - 64.0 and is_equal_approx(float(position[1]), CORRIDOR_PLAYER_Y)
 
 static func validate_memory_state(value: Dictionary) -> bool:
-	if (value.get("version") != 1 and value.get("version") != 2) or not (value.get("floor_number") is int or value.get("floor_number") is float) or not is_equal_approx(float(value.floor_number), roundf(float(value.floor_number))) or value.floor_number < 1 or value.floor_number > 5: return false
-	if not preload("res://scenes/work/service_hub/service_hub_state.gd").valid_area_context(value.get("area_context"),int(value.get("floor_number",0))): return false
-	if not value.get("doors") is Array or not value.get("scheduler") is Dictionary: return false
-	if not preload("res://scenes/doors/door_scheduler.gd").validate_memory_state(value.scheduler): return false
-	if value.get("version")==2 and (not preload("res://scenes/work/service_hub/service_hub_state.gd").FLOORS.has(int(value.floor_number)) or not value.has("area_context")):return false
+	if (value.get("version") != 1 and value.get("version") != 2) or not (value.get("floor_number") is int or value.get("floor_number") is float) or not is_equal_approx(float(value.floor_number), roundf(float(value.floor_number))) or value.floor_number < 1 or value.floor_number > 5: return _memory_validation_reject("scenes/levels/floor.gd: if (value.get(\"version\") != 1 and value.get(\"version\") != 2) or not (value.get(\"floor_number\") is int or value.get(\"floor_number\") is float) or not is_equal_approx(float(value.floor_number), roundf(float(value.floor_number))) or value.floor_number < 1 or value.floor_number > 5")
+	if not preload("res://scenes/work/service_hub/service_hub_state.gd").valid_area_context(value.get("area_context"),int(value.get("floor_number",0))): return _memory_validation_reject("scenes/levels/floor.gd: if not preload(\"res://scenes/work/service_hub/service_hub_state.gd\").valid_area_context(value.get(\"area_context\"),int(value.get(\"floor_number\",0)))")
+	if not value.get("doors") is Array or not value.get("scheduler") is Dictionary: return _memory_validation_reject("scenes/levels/floor.gd: if not value.get(\"doors\") is Array or not value.get(\"scheduler\") is Dictionary")
+	if not preload("res://scenes/doors/door_scheduler.gd").validate_memory_state(value.scheduler): return _memory_validation_reject("scenes/levels/floor.gd: if not preload(\"res://scenes/doors/door_scheduler.gd\").validate_memory_state(value.scheduler)")
+	if value.get("version")==2 and (not preload("res://scenes/work/service_hub/service_hub_state.gd").FLOORS.has(int(value.floor_number)) or not value.has("area_context")):return _memory_validation_reject("scenes/levels/floor.gd: if value.get(\"version\")==2 and (not preload(\"res://scenes/work/service_hub/service_hub_state.gd\").FLOORS.has(int(value.floor_number)) or not value.has(\"area_context\"))")
 	var room_ids: Dictionary = {}
 	var expected: Array[String] = []
 	var catalog := preload("res://scenes/doors/v4_door_catalog.gd")
 	for row: Dictionary in catalog.get_rows(int(value.floor_number)):
 		expected.append(row.room)
-	if value.doors.size() != expected.size(): return false
+	if value.doors.size() != expected.size(): return _memory_validation_reject("scenes/levels/floor.gd:validate_memory_state:399 if value.doors.size() != expected.size()")
 	for door_state: Variant in value.doors:
-		if not door_state is Dictionary or not preload("res://scenes/doors/monster_door.gd").validate_memory_state(door_state): return false
-		if not expected.has(door_state.room_id) or room_ids.has(door_state.room_id): return false
+		if not door_state is Dictionary or not preload("res://scenes/doors/monster_door.gd").validate_memory_state(door_state): return _memory_validation_reject("scenes/levels/floor.gd:validate_memory_state:401 if not door_state is Dictionary or not preload(\"res://scenes/doors/monster_door.gd\").validate_memory_state(door_state)")
+		if not expected.has(door_state.room_id) or room_ids.has(door_state.room_id): return _memory_validation_reject("scenes/levels/floor.gd:validate_memory_state:402 if not expected.has(door_state.room_id) or room_ids.has(door_state.room_id)")
 		room_ids[door_state.room_id] = true
 	var active_room: String = value.scheduler.active_room_id
-	return (active_room.is_empty() or room_ids.has(active_room)) and value.scheduler.story_dialogue_room.is_empty() and value.scheduler.tutorial_mode == (value.floor_number == 2)
+	return _memory_validation_check(((active_room.is_empty() or room_ids.has(active_room)) and value.scheduler.story_dialogue_room.is_empty() and value.scheduler.tutorial_mode == (value.floor_number == 2)), "scenes/levels/floor.gd:validate_memory_state:405 (active_room.is_empty() or room_ids.has(active_room)) and value.scheduler.story_dialogue_room.is_empty() and value.scheduler.tutorial_mode == (value.floor_number == 2)")
 
 func restore_memory_state(value: Dictionary) -> bool:
 	if not validate_memory_state(value) or int(value.floor_number) != floor_number or value.doors.size() != _doors.size(): return false
@@ -832,3 +832,12 @@ func _draw() -> void:
 		draw_rect(Rect2(slot.position + Vector2(-65, -150), Vector2(130, 150)), Color("17232b"))
 		draw_rect(Rect2(slot.position + Vector2(-65, -150), Vector2(130, 150)), Color("9a927f"), false, 3.0)
 	draw_rect(Rect2(exit_point.position + Vector2(-30, -110), Vector2(60, 110)), Color("507e70"))
+
+static var memory_validation_error := ""
+static func _memory_validation_reject(reason: String) -> bool:
+	memory_validation_error = reason
+	push_warning("MEMORY_VALIDATION: " + reason)
+	return false
+
+static func _memory_validation_check(valid: bool, reason: String) -> bool:
+	return true if valid else _memory_validation_reject(reason)

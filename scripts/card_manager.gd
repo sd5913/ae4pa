@@ -81,25 +81,25 @@ func create_snapshot() -> Dictionary:
 
 func validate_snapshot(snapshot: Dictionary) -> bool:
 	if not snapshot.has_all(["owned_cards", "equipped_cards", "active_slot"]):
-		return false
+		return _memory_validation_reject("scripts/card_manager.gd: if not snapshot.has_all([\"owned_cards\", \"equipped_cards\", \"active_slot\"]):")
 	if not snapshot.owned_cards is Array or not snapshot.equipped_cards is Array:
-		return false
+		return _memory_validation_reject("scripts/card_manager.gd: if not snapshot.owned_cards is Array or not snapshot.equipped_cards is Array:")
 	var owned: Array = snapshot.owned_cards
 	var equipped: Array = snapshot.equipped_cards
 	var slot: Variant = snapshot.active_slot
 	if not (slot is int or slot is float) or not is_finite(float(slot)) or not is_equal_approx(float(slot), roundf(float(slot))) or slot < 0 or slot > 1 or equipped.size() != 2:
-		return false
+		return _memory_validation_reject("scripts/card_manager.gd: if not (slot is int or slot is float) or not is_finite(float(slot)) or not is_equal_approx(float(slot), roundf(float(slot))) or slot < 0 or slot > 1 or equipped.size() != 2:")
 	var unique_owned: Array[String] = []
 	for card: Variant in owned:
 		if not card is String or not VALID_CARDS.has(card) or unique_owned.has(card):
-			return false
+			return _memory_validation_reject("scripts/card_manager.gd: if not card is String or not VALID_CARDS.has(card) or unique_owned.has(card):")
 		unique_owned.append(card)
 	var equipped_cards: Array[String] = []
 	for card: Variant in equipped:
 		if not card is String or (card != "NONE" and not unique_owned.has(card)):
-			return false
+			return _memory_validation_reject("scripts/card_manager.gd: if not card is String or (card != \"NONE\" and not unique_owned.has(card)):")
 		if card != "NONE" and equipped_cards.has(card):
-			return false
+			return _memory_validation_reject("scripts/card_manager.gd: if card != \"NONE\" and equipped_cards.has(card):")
 		equipped_cards.append(card)
 	return true
 
@@ -156,3 +156,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("switch_id") and not event.is_echo():
 		switch_active()
 		get_viewport().set_input_as_handled()
+
+static var memory_validation_error := ""
+static func _memory_validation_reject(reason: String) -> bool:
+	memory_validation_error = reason
+	push_warning("MEMORY_VALIDATION: " + reason)
+	return false
