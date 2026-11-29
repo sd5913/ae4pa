@@ -176,3 +176,8 @@ macOS Apple M1 Pro，Godot4.7.2.stable.ed1daf0bf Compatibility：干净导入、
 ## D 逃脱结局演出增量（2026-11-29）
 
 功能分支 `work/member-D-escape-ending-cg`，基于 main@f32cb81，代码 cd791f5。终章新增拥抱→牵手→奔跑三张 CG、推镜／叠化与 29 条中英对白，沿用真实 EXIT 和原通关页。中英三尺寸图形、剧情回归与完整主线均退出 0；完整路线退出时的未释放对象／资源提示保留且尚未定位。见[证据与接入说明](qa_evidence/d_escape_ending_20261129/README.md)。尚未宣称 main 合并、用户本机同步、Windows／macOS／导出／真人验收。
+
+
+## 2026-11-29 309警报双CG发布候选
+
+以最新main@8f95d7d建立独立分支，运行提交f942961仅接入309重逢后的11拍双CG及去罩层／底部旁白，按用户最新指示不发布本地结尾CG；main原29拍结尾与其他主线功能保留。干净导入、底座、最终220拍、完整八任务至EXIT、原29拍结尾和中英三尺寸66幅Compatibility检查退出0；四句main既有英文缺失已补齐。导入safe-save及完整通关退出资源诊断保留，未替代真人、跨平台或导出验收。详见[本次候选、日志、范围和指纹](qa_evidence/alarm_cg_20261129/publish/README.md)。用户已授权推送与合并，最终GitHub CI与合并状态以本次PR为准。
