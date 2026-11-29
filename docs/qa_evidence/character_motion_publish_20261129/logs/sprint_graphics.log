@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+CAROL_HEAD_REFERENCE: frame=0 walk_width=195 run_width=196 head_top_delta=-0.80
+CAROL_HEAD_REFERENCE: frame=1 walk_width=195 run_width=196 head_top_delta=-0.80
+CAROL_HEAD_REFERENCE: frame=2 walk_width=195 run_width=195 head_top_delta=-0.80
+CAROL_HEAD_REFERENCE: frame=3 walk_width=195 run_width=195 head_top_delta=-0.80
+CAROL_HEAD_REFERENCE: frame=4 walk_width=195 run_width=195 head_top_delta=-0.80
+CAROL_HEAD_REFERENCE: frame=5 walk_width=195 run_width=195 head_top_delta=-0.40
+CAROL_HEAD_REFERENCE: frame=6 walk_width=195 run_width=196 head_top_delta=-0.40
+CAROL_HEAD_REFERENCE: frame=7 walk_width=195 run_width=196 head_top_delta=-0.40
+SPRINT_ANIMATION: PASS; 43 captures

@@ -34,6 +34,9 @@ func _check_1f_theft_reach(floor_node: Node) -> void:
 		_expect(not staff.is_player_in_range(), role + " cannot be approached from 180 pixels behind")
 
 func _check_staff_route(staff: Node, first: float, last: float, label: String) -> void:
+	if not is_instance_valid(staff):
+		_expect(false,label + " fixture must exist")
+		return
 	_expect(is_equal_approx(staff.global_position.x, first), label + " starts at the left endpoint")
 	staff.get_node("BehaviorTimer").stop()
 	staff._on_behavior_timer_timeout()
@@ -78,9 +81,18 @@ func _run() -> void:
 	_check_staff_route(first_floor.get_node("StaffRoot/CleanerSlot/Staff"), 2765.0, 3015.0, "1F cleaner")
 	game._load_floor(4)
 	await process_frame
-	_check_staff_route(host.get_child(0).get_node("StaffRoot/PatrolSlot/Staff"), 1420.0, 1670.0, "4F patrol")
+	# The current escape floor uses EscapeGuard, not the retired PatrolSlot.
+	# Keep endpoint/pause assertions as an explicit reusable-staff fixture.
+	_expect(host.get_child(0).get_node("StaffRoot").get_child_count() == 0,"4F escape does not respawn card staff")
 	var patrol: Node = load("res://scenes/staff/patrol_staff_4f.tscn").instantiate()
 	_expect(patrol.target_id == "STAFF_PATROL_4F" and patrol.reward_type == "TASK_ITEM","4F patrol record remains independent")
+	patrol.cleaner_behavior_enabled = true
+	patrol.patrol_enabled = true
+	patrol.cleaner_walk_distance = 250.0
+	patrol.position = Vector2(1420,560)
+	root.add_child(patrol)
+	patrol.set_process(false)
+	_check_staff_route(patrol,1420.0,1670.0,"patrol component fixture")
 	patrol.free()
 	game.set_floor_host(null)
 	host.queue_free()

@@ -1,0 +1,82 @@
+[
+  {
+    "path": "assets/final/characters/security_motion/run_left.png",
+    "size": [
+      2048,
+      1024
+    ],
+    "sha256": "1873f55ff481cf0de1bc8e84e627eca1c834edaca3718190a0aba5ad03f1d0c2"
+  },
+  {
+    "path": "assets/final/characters/security_motion/run_right.png",
+    "size": [
+      2048,
+      1024
+    ],
+    "sha256": "a303fee7cf1f2478a4eaf49d38378f0eda040a022beef00dd3e90385b2e9f4b5"
+  },
+  {
+    "path": "assets/final/characters/security_motion/run_turn_ltr.png",
+    "size": [
+      2048,
+      1024
+    ],
+    "sha256": "299c3f2f4f6e63c80504ae14c49e2a0fd79669aa555b51eed44501ee72b09e09"
+  },
+  {
+    "path": "assets/final/characters/security_motion/run_turn_rtl.png",
+    "size": [
+      2048,
+      1024
+    ],
+    "sha256": "354445a859c571c14020b1d700d39331864f590a821e016932a57638f2462ebe"
+  },
+  {
+    "path": "assets/final/characters/security_motion/walk_right_v2.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "0871e1cd5cc4149562d8d87b319e28f3ccf088ba22be0efde890355093f56cc4"
+  },
+  {
+    "path": "assets/final/characters/security_motion/walk_turn_ltr.png",
+    "size": [
+      2048,
+      1024
+    ],
+    "sha256": "aa3f69a474a45ef7109de5f74add18a284b8d818f8e4fc76e3e08f00f7816fd5"
+  },
+  {
+    "path": "assets/final/characters/security_motion/walk_turn_rtl.png",
+    "size": [
+      2048,
+      1024
+    ],
+    "sha256": "0a481daa6db919f88a6756b22687a5ab69823e922102e0131dc850eb0a9f7511"
+  },
+  {
+    "path": "assets/final/characters/sprint/carol_run_right_8frames_v6.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "6135183b5cc788764bd52fd007b3688d12d12d2de1fee459026ed7a584624f02"
+  },
+  {
+    "path": "assets/final/characters/sprint/terese_jog_right_8frames_v2.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "8dc50624465d33e85a2178074390db659a7983c97baa5cee02f7a09a53bd25cd"
+  },
+  {
+    "path": "assets/final/characters/sprint/terese_jog_stop_turn_r2l_8frames_v1.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "77d41a50e3e7743cec4098fb199f7e4ae0b28a9673b37223dab3636d9f090556"
+  }
+]

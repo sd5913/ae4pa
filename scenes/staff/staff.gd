@@ -428,7 +428,7 @@ func _update_facing_visual() -> void:
 	eye.position.x = 10.0 * facing_direction
 	eye.scale.x = float(facing_direction)
 	eye.color = Color(1.0, 0.89, 0.56)
-	_artwork.scale.x = float(facing_direction)
+	_artwork.set_facing(facing_direction)
 
 
 func _on_turn_warning_timer_timeout() -> void:
@@ -578,6 +578,8 @@ func _prepare_cleaner_walk(to_cart: bool) -> void:
 	turn_warning_timer.stop()
 	_show_turn_preview()
 	_set_cleaner_state("TURN_TO_CART" if to_cart else "TURN_TO_CLEAN")
+	if card_id == "SECURITY":
+		_artwork.set_facing(1 if to_cart else -1, turn_warning_time)
 	behavior_timer.start(turn_warning_time)
 
 
