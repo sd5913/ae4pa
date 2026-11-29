@@ -30,3 +30,9 @@
 诊断：导入保留Windows编辑器safe-save提示；完整路线尽管退出0，退出时还报告2个ObjectDB实例和1个资源未释放，原203／205测试操作也保留TASK_INACTIVE诊断。此处不把这些日志写成无错误或真人验收。未另测真人连续试玩、跨设备／macOS或本地导出；GitHub CI和最终合并状态由本次PR记录。
 
 发布目录的文本日志只规范行末空白与结尾空行，原始进程日志继续保留本机work/alarm_publish_*.log；断言与诊断内容未删改。
+
+## 同步 main@2eff170 后复验
+
+PR首次CI通过后，main新增PR94的逃脱与音效。将main@2eff170合入发布分支，解决文档、翻译追加和LateMainline同位置冲突：保留新逃脱流程、全部音效、has_visible_exterior接口和play_finale_music接线，同时启用ALARM的逐拍双CG。JSON再次比较，仅alarm节与该main不同；本地结尾CG仍未纳入。runtime_sha256.json属于首轮实测，合并后的13路径指纹另见merged_runtime_sha256.json。
+
+Windows Godot4.7.2重新导入、foundation、220拍完整对白、hotel_audio_smoke、更新后的full_mainline_escape_smoke、原29拍escape_ending_smoke和66幅Compatibility alarm_cg_review全部退出0。完整路线包含新核验、追捕、重试、领单批准、真实EXIT和The Final Word终章配乐接线；原结尾输入／历史／取消／完成测试保持通过。新日志为merge_*.log，66幅截图存本机work/alarm_merge_captures，并查看1280×720底部旁白与无遮罩人物CG。导入仍有safe-save提示；结尾专项进程退出仍报告2个ObjectDB实例和1个资源未释放。完整路线保留TASK_INACTIVE诊断，本轮退出没有额外资源释放提示。不替代人工音效试听、真人连续试玩或跨平台验收。

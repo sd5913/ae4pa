@@ -13,6 +13,13 @@ signal safe_return_started(reason: String)
 signal notebook_changed()
 signal friend_rescued()
 signal game_won()
+signal escape_reported(room_id: String, first_call: bool)
+signal escape_form_approved()
+signal escape_gate_passed()
+signal escape_chase_started()
+signal escape_form_picked_up()
+const EscapeRun = preload("res://scripts/escape_run.gd")
+var _escape := EscapeRun.new()
 signal memory_stable_point(reason: String)
 ## D/A consume this request; the pending encounter is not a completed task.
 signal monster_encounter_requested(context: Dictionary)
@@ -25,6 +32,9 @@ func _room_monster_pool(room: String) -> Array:
 	return [fixed[room]] if fixed.has(room) else preload("res://scenes/doors/v4_door_catalog.gd").pool(room)
 
 func get_room_monster(room: String) -> String:
+	if EscapeRun.ROOMS.get(int(int(room) / 100.0), []).has(room):
+		_escape.assign_rooms()
+		return _escape.rooms[room]
 	if not _room_monsters.has(room):
 		var choices := _room_monster_pool(room)
 		if choices.is_empty():
@@ -66,6 +76,7 @@ const LEGACY_THEFT_TASK_SAVE_LIMITS := {
 }
 
 const STAIR_INTERACTION_RADIUS := 70.0
+const ESCAPE_COMPANION_RADIUS := 160.0
 
 const TaskDefinitions = preload("res://scripts/task_definitions.gd")
 const TASK_01_ID: String = "TASK_01_CLEAN"
@@ -103,6 +114,12 @@ var _task_checkpoint: Dictionary = {}
 func _process(delta: float) -> void:
 	if game_state == "PLAYING" and _open_modals.is_empty():
 		play_time_seconds += delta
+	if _escape.active:
+		if is_world_input_allowed() and current_floor >= 4:
+			var was_chasing := _escape.is_chase()
+			_escape.tick(delta)
+			if not was_chasing and _escape.is_chase(): escape_chase_started.emit()
+		return
 	if game_state != "PLAYING" or task_status not in ["ACTIVE", "READY_TO_SUBMIT"] or not _open_modals.is_empty():
 		return
 	remaining_time = maxf(0.0, remaining_time - delta)
@@ -116,6 +133,7 @@ func set_floor_host(host: Node2D, enable_preview: bool = false) -> void:
 
 
 func start_game() -> void:
+	_escape = EscapeRun.new()
 	HotelPlayer.reset_stamina()
 	_safe_return_in_progress = false
 	_last_safe_return_frame = -1
@@ -318,6 +336,9 @@ func capture_memory_state() -> Dictionary:
 	if player == null or not floor_node.has_method("capture_memory_state"):
 		return {}
 	var checkpoint := _encode_task_checkpoint(_task_checkpoint)
+	var escape := _escape.snapshot()
+	if not escape.is_empty() and escape.checked_room != floor_node.get_escape_gate_at_player():
+		escape.checked_room = ""
 	return {
 		"version": 1,
 		"game_state": game_state,
@@ -336,6 +357,7 @@ func capture_memory_state() -> Dictionary:
 		"seen_monsters": _seen_monsters.duplicate(true),
 		"pending_encounter": _pending_monster_encounter.duplicate(true),
 		"retry_checkpoint": checkpoint,
+		"escape": escape,
 		"player": {
 			"position": [player.global_position.x, player.global_position.y],
 			"facing_direction": player.facing_direction,
@@ -370,15 +392,27 @@ func validate_memory_state(value: Dictionary) -> bool:
 	if not (value.player.get("facing_direction") is int or value.player.get("facing_direction") is float) or absf(float(value.player.facing_direction)) != 1.0: return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:335 if not (value.player.get(\"facing_direction\") is int or value.player.get(\"facing_direction\") is float) or absf(float(value.player.facing_direction)) != 1.0")
 	if value.player.has("stamina") and not _is_valid_saved_stamina(value.player.stamina): return _memory_validation_reject("scripts/game_manager.gd:validate_memory_state:336 if value.player.has(\"stamina\") and not _is_valid_saved_stamina(value.player.stamina)")
 	for coordinate: Variant in value.player.position:
-		if not is_finite(float(coordinate)): return _memory_validation_reject("scripts/game_manager.gd: if not is_finite(float(coordinate))")
-	if not value.get("floor") is Dictionary or not preload("res://scenes/work/service_hub/service_hub_state.gd").valid_player_location(value.player.position,value.floor): return _memory_validation_reject("scripts/game_manager.gd: if not value.get(\"floor\") is Dictionary or not preload(\"res://scenes/work/service_hub/service_hub_state.gd\").valid_player_location(value.player.position,value.floor)")
-	if not value.get("floor") is Dictionary or value.floor.get("floor_number") != value.current_floor or not preload("res://scenes/levels/floor.gd").validate_memory_state(value.floor): return _memory_validation_reject("scripts/game_manager.gd: if not value.get(\"floor\") is Dictionary or value.floor.get(\"floor_number\") != value.current_floor or not preload(\"res://scenes/levels/floor.gd\").validate_memory_state(value.floor)")
-	if not value.get("retry_checkpoint") is Dictionary or not _validate_encoded_task_checkpoint(value.retry_checkpoint): return _memory_validation_reject("scripts/game_manager.gd: if not value.get(\"retry_checkpoint\") is Dictionary or not _validate_encoded_task_checkpoint(value.retry_checkpoint)")
-	if status in ["ACTIVE", "READY_TO_SUBMIT"] and value.retry_checkpoint.get("task_id") != task_id: return _memory_validation_reject("scripts/game_manager.gd: if status in [\"ACTIVE\", \"READY_TO_SUBMIT\"] and value.retry_checkpoint.get(\"task_id\") != task_id")
+		if not is_finite(float(coordinate)): return _memory_validation_reject("non-finite player position")
+	if not value.get("floor") is Dictionary or value.floor.get("floor_number") != value.current_floor or not preload("res://scenes/levels/floor.gd").validate_memory_state(value.floor):
+		return _memory_validation_reject("invalid floor snapshot")
+	var hub := preload("res://scenes/work/service_hub/service_hub_state.gd")
+	if not hub.valid_player_location(value.player.position, value.floor):
+		return _memory_validation_reject("invalid corridor or service hub position")
+	if value.has("escape"):
+		if not value.escape is Dictionary or not EscapeRun.valid(value.escape, int(value.current_floor)): return false
+		if int(value.current_floor) >= 4:
+			if not value.has_friend or task_id in LATE_TASKS: return false
+			var area: Dictionary = value.floor.get("area_context", {})
+			var corridor: Array = area.get("return_position", value.player.position)
+			if not preload("res://scenes/levels/floor.gd").validate_escape_position(int(value.current_floor), float(corridor[0]), float(corridor[1]), value.escape): return false
+	if not value.get("retry_checkpoint") is Dictionary or not _validate_encoded_task_checkpoint(value.retry_checkpoint): return false
+	if status in ["ACTIVE", "READY_TO_SUBMIT"] and value.retry_checkpoint.get("task_id") != task_id: return false
 	return true
 
 func restore_memory_state(value: Dictionary) -> bool:
 	if not validate_memory_state(value) or not _has_floor_host(): return false
+	if int(value.current_floor) >= 4 and not value.has("escape"):
+		return _restore_legacy_escape(value)
 	var scene: PackedScene = load("res://scenes/levels/floor_%d.tscn" % value.current_floor)
 	if scene == null: return false
 	var floor_node: Node = scene.instantiate()
@@ -388,12 +422,16 @@ func restore_memory_state(value: Dictionary) -> bool:
 	_open_modals.clear()
 	modal_changed.emit()
 	var old_room_monsters := _room_monsters
+	var old_escape := _escape
+	_escape = EscapeRun.new()
+	_escape.restore(value.get("escape", {}))
 	_room_monsters = value.room_monsters.duplicate(true)
 	_floor_host.add_child(floor_node)
 	var player: HotelPlayer = floor_node.get_node("Player")
 	player.global_position = Vector2(float(value.player.position[0]), float(value.player.position[1]))
 	if not floor_node.restore_memory_state(value.floor):
 		_room_monsters = old_room_monsters
+		_escape = old_escape
 		_floor_host.remove_child(floor_node)
 		floor_node.queue_free()
 		_set_state(previous_state)
@@ -403,6 +441,9 @@ func restore_memory_state(value: Dictionary) -> bool:
 	# Older saves predate running. Start them at full stamina, in walk mode.
 	player.restore_stamina_state(value.player.get("stamina", {}))
 	player.get_node("Camera2D").reset_smoothing()
+	# Older playtest saves may already have picked up a form without an approval point.
+	if int(value.current_floor) == 5 and _escape.form == 1 and not floor_node.has_escape_approval_point():
+		_escape.form = 2
 	# All fallible payload/floor validation has completed. Commit the A-owned facts now.
 	current_floor = int(value.current_floor)
 	has_friend = value.has_friend
@@ -576,7 +617,11 @@ func get_available_floors() -> Array[int]:
 	var available: Array[int] = []
 	if game_state != "PLAYING":
 		return available
+	if _escape.active:
+		if current_floor == 4 and _can_unlock_next_floor(): available.append(5)
+		return available
 	for floor_number: int in _visited_floors:
+		if floor_number >= 4: continue # Escape floors are reached only through their live gate.
 		if has_friend and floor_number < 3:
 			continue
 		if floor_number != current_floor:
@@ -596,6 +641,12 @@ func request_floor_travel(floor_number: int) -> bool:
 	var floor_node: Node2D = _floor_host.get_child(0)
 	if not floor_node.is_player_at_stair(floor_number > current_floor):
 		return false
+	if floor_number == 4 and current_floor == 3:
+		_escape.begin()
+		_task_checkpoint.clear()
+		_pending_monster_encounter.clear()
+	elif current_floor == 4 and floor_number == 5:
+		_escape.enter_next_floor()
 	_load_floor(floor_number, floor_number < current_floor, true, true)
 	return true
 
@@ -625,7 +676,7 @@ func _can_unlock_next_floor() -> bool:
 		3:
 			return has_friend
 		4:
-			return has_friend and _completed_task_ids.has("TASK_04_PATROL")
+			return has_friend and _escape.active and _escape.cleared(4)
 	return false
 
 
@@ -643,6 +694,7 @@ func reveal_tutorial_room(room_id: String) -> bool:
 
 
 func can_offer_task(task_id: String) -> bool:
+	if task_id in LATE_TASKS: return false
 	if game_state != "PLAYING" or not _manager_intro_finished or not ENABLED_TASKS.has(task_id):
 		return false
 	var definition: Dictionary = get_task_definition(task_id)
@@ -715,6 +767,8 @@ func _capture_task_checkpoint() -> Dictionary:
 
 
 func can_retry_current_task() -> bool:
+	if fail_reason == "ESCAPE_CAUGHT":
+		return game_state == "FAILED" and _escape.active and _has_floor_host()
 	return game_state == "FAILED" and task_status == "FAILED" and _has_floor_host() \
 		and _task_checkpoint.get("task_id", "") == current_task_id \
 		and ENABLED_TASKS.has(current_task_id) \
@@ -725,6 +779,17 @@ func can_retry_current_task() -> bool:
 func retry_current_task() -> bool:
 	if not can_retry_current_task():
 		return false
+	if fail_reason == "ESCAPE_CAUGHT":
+		_set_state("RESTORING")
+		_open_modals.clear()
+		fail_reason = ""
+		_visited_floors.erase(5)
+		_escape.begin()
+		HotelPlayer.reset_stamina()
+		_load_floor(4)
+		modal_changed.emit()
+		task_updated.emit()
+		return true
 	var checkpoint: Dictionary = _task_checkpoint.duplicate(true)
 	_room_monsters = checkpoint.get("room_monsters", {}).duplicate(true)
 	_seen_monsters = checkpoint.get("seen_monsters", {}).duplicate(true)
@@ -911,23 +976,116 @@ func rescue_friend() -> bool:
 
 
 func can_escape() -> bool:
-	if not is_world_input_allowed() or current_floor != 5 or not has_friend or task_status != "COMPLETED" or current_task_id != TASK_05_ID or not _pending_monster_encounter.is_empty(): return false
-	if not [TASK_03_ID, TASK_04_ID, TASK_05_ID].all(func(id: String): return _completed_task_ids.has(id)): return false
-	for flag: String in ["registration_309_approved", "rescue_309_completed", "patrol_delivered", "exit_form_approved", "exit_form_delivered"]:
-		if not _world_flags.get(flag, false): return false
-	if not _has_floor_host() or _floor_host.get_child_count() != 1: return false
-	var floor_node: Node = _floor_host.get_child(0)
-	if floor_node.get("floor_number") != 5: return false
-	var player: Node2D = floor_node.get_node_or_null("Player")
-	var exit_point: Node2D = floor_node.get_node_or_null("Interactions/ExitPoint")
-	return player != null and exit_point != null and player.global_position.distance_to(exit_point.global_position) <= 70.0
+	var floor_node := _escape_floor()
+	if floor_node == null or current_floor != 5 or not has_friend or not _world_flags.get("rescue_309_completed", false) or not _escape.floor_4_complete or _escape.form != 2 or not _escape.cleared(5): return false
+	return _companion_near_exit(floor_node) and floor_node.player.global_position.distance_to(floor_node.exit_point.global_position) <= STAIR_INTERACTION_RADIUS
+
+
+func _companion_near_exit(floor_node: Node) -> bool:
+	var companion: Node2D = floor_node.get_node_or_null("Persica")
+	return companion != null and companion.global_position.distance_to(floor_node.exit_point.global_position) <= ESCAPE_COMPANION_RADIUS
+
+
+func get_escape_exit_notice() -> String:
+	var floor_node := _escape_floor()
+	if floor_node != null and has_friend and _escape.form == 2 and _escape.cleared(5) and not _companion_near_exit(floor_node):
+		return "等Terese跟上，再一起离开。"
+	return get_story_objective()
 
 
 func get_story_objective() -> String:
 	if not has_friend: return "309登记已批准；前往309进入救援，无需切换身份。"
-	if not _completed_task_ids.has(TASK_04_ID): return "Terese已同行；前往4F403取得并交付巡房记录。"
-	if not _completed_task_ids.has(TASK_05_ID): return "403已交付；前往5F501办理并交付离店单。"
-	return "离店单已交付；前往五楼消防出口按E逃离。"
+	if current_floor == 3: return "带Terese从右侧楼梯前往4F。"
+	if current_floor == 4: return "通过沿途核验，从右侧楼梯上5F。"
+	if _escape.form == 0: return "在五楼楼梯口按E领取空白离店单。"
+	if _escape.form == 1: return "到本层员工室，用经理身份批准离店单。"
+	return "通过走廊核验，带Terese到消防出口按E逃离。"
+
+
+func escape_view() -> Dictionary:
+	return {"active": _escape.active, "remaining": _escape.remaining, "chase": _escape.is_chase(),
+		"form": _escape.form, "guard_x": _escape.guard_x, "grace": _escape.grace}
+
+
+func escape_room_passed(room: String) -> bool:
+	return _escape.passed.has(room)
+
+
+func _escape_floor() -> Node:
+	if not _escape.active or not is_world_input_allowed() or current_floor < 4 or not _has_floor_host() or _floor_host.get_child_count() != 1: return null
+	var floor_node := _floor_host.get_child(0)
+	if floor_node.has_method("is_in_service_hub") and floor_node.is_in_service_hub(): return null
+	return floor_node
+
+
+func check_escape_gate(room: String) -> void:
+	var floor_node := _escape_floor()
+	if floor_node == null or (current_floor == 5 and _escape.form != 2): return
+	if floor_node.get_escape_gate_at_player() != room or not _escape.begin_check(room): return
+	if CardManager.active_card == EscapeRun.CARDS[_escape.rooms[room]]:
+		if not _escape.passed.has(room):
+			_escape.passed[room] = true
+			escape_gate_passed.emit()
+	elif _escape.report(room):
+		var first_call := not _escape.report_call_seen
+		_escape.report_call_seen = true
+		escape_reported.emit(room, first_call)
+		if _escape.is_chase(): escape_chase_started.emit()
+
+
+func advance_escape_guard(delta: float, floor_node: Node) -> void:
+	if not _escape.is_chase() or _escape_floor() != floor_node: return
+	if _escape.grace > 0:
+		_escape.grace = maxf(0.0, _escape.grace - delta)
+		return
+	_escape.guard_x = move_toward(_escape.guard_x, floor_node.player.global_position.x, EscapeRun.GUARD_SPEED * delta)
+	if absf(_escape.guard_x - floor_node.player.global_position.x) <= EscapeRun.CAPTURE_RADIUS:
+		fail("ESCAPE_CAUGHT")
+
+
+func interact_escape_form(approval: bool) -> bool:
+	var floor_node := _escape_floor()
+	if floor_node == null or current_floor != 5 or not floor_node.is_at_escape_form_point(approval): return false
+	if approval:
+		if _escape.form != 1 or CardManager.active_card != "MANAGER": return false
+		_escape.form = 2
+	else:
+		if _escape.form != 0: return false
+		_escape.form = 1 if floor_node.has_escape_approval_point() else 2
+		escape_form_picked_up.emit()
+	if _escape.form == 2: escape_form_approved.emit()
+	task_updated.emit()
+	return true
+
+
+func _restore_legacy_escape(value: Dictionary) -> bool:
+	if not value.has_friend or not ResourceLoader.exists("res://scenes/levels/floor_4.tscn"): return false
+	_room_monsters = value.room_monsters.duplicate()
+	for room: String in EscapeRun.ROOMS[4] + EscapeRun.ROOMS[5]:
+		_room_monsters.erase(room)
+	_seen_monsters = value.seen_monsters.duplicate()
+	_pending_monster_encounter.clear()
+	_task_checkpoint.clear()
+	_completed_task_ids.assign(value.completed_task_ids.filter(func(id): return id not in LATE_TASKS))
+	_world_flags = value.world_flags.duplicate()
+	for flag: String in ["patrol_collected", "patrol_delivered", "passage_403_unlocked", "exit_form_approved", "exit_form_delivered"]:
+		_world_flags.erase(flag)
+	_manager_intro_finished = value.manager_intro_finished
+	has_friend = true
+	current_task_id = TASK_03_ID
+	task_status = "COMPLETED"
+	remaining_time = 0
+	play_time_seconds = value.play_time_seconds
+	fail_reason = ""
+	_open_modals.clear()
+	_visited_floors.assign(value.visited_floors.filter(func(f): return f < 5).map(func(f): return int(f)))
+	_escape = EscapeRun.new()
+	_escape.begin()
+	HotelPlayer.reset_stamina()
+	_load_floor(4)
+	task_updated.emit()
+	notebook_changed.emit()
+	return true
 
 
 func request_escape() -> bool:

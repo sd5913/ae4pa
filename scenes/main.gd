@@ -6,8 +6,13 @@ const TASK_02_INTRO: String = "TASK_02_INTRO"
 const TASK_03_INTRO: String = "TASK_03_INTRO"
 const HOTEL_MUSIC := preload("res://assets/music/the_haunted_ballroom_1.mp3")
 const ESCAPE_MUSIC := preload("res://assets/music/propulsive_tension_2.mp3")
+const FINALE_MUSIC := preload("res://assets/music/the_final_word.mp3")
 var _active_dialogue_id: String = ""
 var _autosave_pending := false
+var _escape_guidance_seen := false
+var _hotel_audio := preload("res://scenes/hotel_audio.gd").new()
+const ESCAPE_CALL_LINE_SECONDS := 1.5
+var _escape_call_remaining := 0.0
 var _notice_template := ""
 var _notice_arguments: Array = []
 
@@ -33,6 +38,11 @@ func _ready() -> void:
 	add_child(reunion)
 	GameManager.state_changed.connect(_on_state_changed)
 	GameManager.friend_rescued.connect(_sync_background_music)
+	_hotel_audio.name = "HotelAudio"
+	add_child(_hotel_audio)
+	_hotel_audio.bind_dialogue(dialogue)
+	GameManager.escape_reported.connect(_on_escape_reported)
+	GameManager.escape_form_approved.connect(_on_escape_form_approved)
 	CardManager.cards_changed.connect(_on_cards_changed)
 	GameManager.floor_changed.connect(_on_floor_changed)
 	GameManager.game_failed.connect(_on_game_failed)
@@ -52,7 +62,11 @@ func _ready() -> void:
 	hud.bag_requested.connect(_open_bag_from_toolbar)
 	hud.notebook_requested.connect(_open_notebook_from_toolbar)
 	hud.pause_requested.connect($TaskLayer.play_overlay.toggle_pause)
-	hud.task_details_requested.connect($TaskLayer/MissionBoard.open_task_details)
+	hud.task_details_requested.connect(func() -> void:
+		if GameManager.escape_view().active:
+			_show_notice(GameManager.get_story_objective())
+		else:
+			$TaskLayer/MissionBoard.open_task_details())
 	notebook.set_process_unhandled_input(false)
 	bag.set_process_unhandled_input(false)
 	GameManager.set_floor_host($World)
@@ -78,7 +92,10 @@ func _on_memory_stable_point(_reason: String) -> void:
 	_autosave_pending = true
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _escape_call_remaining > 0.0 and GameManager.is_world_input_allowed():
+		_escape_call_remaining = maxf(0.0, _escape_call_remaining - delta)
+		_refresh_escape_call()
 	if not _autosave_pending or not GameManager.get_open_modals().is_empty() or not can_save_memory().allowed:
 		return
 	_autosave_pending = false
@@ -146,6 +163,8 @@ func restore_memory_document(document: Dictionary) -> bool:
 	notebook.close_help()
 	bag.close_bag()
 	$TaskLayer.close_views()
+	var legacy_escape: bool = state.game.current_floor >= 4 and not state.game.has("escape")
+	_escape_guidance_seen = state.game.current_floor >= 4 and not legacy_escape
 	if not GameManager.restore_memory_state(state.game): return false
 	if not CardManager.restore_snapshot(state.cards): return false
 	var history_script: Script = preload("res://scenes/ui/memory_history.gd")
@@ -153,7 +172,7 @@ func restore_memory_document(document: Dictionary) -> bool:
 	if carol_flow != null and not carol_flow.restore_memory_ui_state(state.carol_ui): return false
 	menu.hide()
 	$TaskLayer.show()
-	if GameManager.game_state != "PLAYING" or GameManager.current_floor != state.game.current_floor:
+	if GameManager.game_state != "PLAYING" or GameManager.current_floor != (4 if legacy_escape else state.game.current_floor):
 		return false
 	_sync_background_music()
 	return true
@@ -222,6 +241,7 @@ func _show_menu() -> void:
 
 
 func _start_session() -> void:
+	_escape_guidance_seen = false
 	preload("res://scenes/ui/memory_history.gd").reset_session()
 	# Every new-session entry, including Win/retry menus, clears D's session caches.
 	GameManager.return_to_menu()
@@ -237,7 +257,14 @@ func _start_session() -> void:
 
 
 func _sync_background_music() -> void:
-	var track: AudioStream = ESCAPE_MUSIC if GameManager.has_friend else HOTEL_MUSIC
+	_play_background_music(ESCAPE_MUSIC if GameManager.has_friend else HOTEL_MUSIC)
+
+
+func play_finale_music() -> void:
+	_play_background_music(FINALE_MUSIC)
+
+
+func _play_background_music(track: AudioStream) -> void:
 	if background_music.playing and background_music.stream == track:
 		return
 	background_music.stream = track
@@ -268,6 +295,8 @@ func _show_story_dialogue(dialogue_id: String) -> void:
 
 
 func _on_dialogue_finished(dialogue_id: String) -> void:
+	if dialogue_id == "LATE_ENDING" and background_music.stream == FINALE_MUSIC:
+		background_music.stop()
 	if dialogue_id != _active_dialogue_id:
 		return
 	_active_dialogue_id = ""
@@ -302,7 +331,11 @@ func _on_state_changed(new_state: String) -> void:
 		background_music.stop()
 	elif new_state == "PLAYING" and background_music.playing:
 		_sync_background_music()
-	if new_state != "PLAYING": _autosave_pending = false
+	if new_state != "PLAYING":
+		_autosave_pending = false
+		if _escape_call_remaining > 0.0:
+			_escape_call_remaining = 0.0
+			_refresh_escape_call()
 	if new_state in ["FAILED", "RESTORING", "LOADING", "MENU", "WON"]:
 		notebook.close_help()
 		bag.close_bag()
@@ -323,6 +356,7 @@ func _on_cards_changed() -> void:
 
 func _on_floor_changed(_number: int) -> void:
 	var floor_node: Node = $World.get_child(0)
+	_hotel_audio.bind_floor(floor_node)
 	floor_node.get_node("EntranceLabel").visible = "--developer-ui" in OS.get_cmdline_user_args()
 	floor_node.formatted_notice_requested.connect(_show_notice)
 	floor_node.manager_talk_requested.connect(_on_manager_talk_requested)
@@ -332,7 +366,13 @@ func _on_floor_changed(_number: int) -> void:
 	floor_node.floor_selection_requested.connect($TaskLayer.open_floor_selection)
 	$TaskLayer.bind_interaction_floor(floor_node)
 	_sync_monster_visuals()
-	_show_notice("E 交谈／楼梯／交付；工作处长按 E，Q 切换当前身份。")
+	if _number < 4:
+		_show_notice("E 交谈／楼梯／交付；工作处长按 E，Q 切换当前身份。")
+	elif _number == 4 and not _escape_guidance_seen:
+		_escape_guidance_seen = true
+		_show_notice("先看清门里的住客，在安全处换好工作证。证件对不上，住客就会打给前台。")
+	else:
+		_show_notice("")
 	_on_state_changed(GameManager.game_state)
 	_refresh_objective()
 
@@ -366,6 +406,9 @@ func _on_task_accepted(task_id: String) -> void:
 
 
 func _refresh_objective() -> void:
+	if GameManager.current_floor >= 4 and GameManager.escape_view().active:
+		objective_label.text = tr(GameManager.get_story_objective())
+		return
 	if GameManager.current_task_id in [GameManager.TUTORIAL_03_ID, GameManager.TUTORIAL_04_ID, GameManager.TUTORIAL_05_ID] or GameManager.LATE_TASKS.has(GameManager.current_task_id):
 		var view := GameManager.get_task_view()
 		objective_label.text = "%s · %s" % [view["name"], view["step"]]
@@ -463,7 +506,30 @@ func _on_game_failed(reason: String) -> void:
 		_show_notice("失败：%s", [reason])
 
 
+func _on_escape_reported(room_id: String, first_call: bool) -> void:
+	_show_notice("%s 已向前台举报。剩余时间 −10 秒。", [room_id])
+	if first_call:
+		_escape_call_remaining = ESCAPE_CALL_LINE_SECONDS * 2.0
+		_refresh_escape_call()
+
+
+func _refresh_escape_call() -> void:
+	var line := ""
+	if _escape_call_remaining > ESCAPE_CALL_LINE_SECONDS:
+		line = tr("住客：前台吗？这儿有个证件对不上的。")
+	elif _escape_call_remaining > 0.0:
+		line = tr("前台：收到，我让保安抓紧过去。")
+	$TaskLayer/HUD.set_ambient_dialogue(line)
+
+
+func _on_escape_form_approved() -> void:
+	_show_notice("离店单已批准。消防出口已解锁。")
+
+
 func _on_identity_change_blocked(reason: String) -> void:
+	if reason == "ESCAPE_GATE_ZONE":
+		_show_notice("退回核验区外，再换好工作证。")
+		return
 	match reason:
 		"NPC_OBSERVATION": _show_notice("有人正在看着你，不能在这里更换身份。先离开对方视线。")
 		"CHECKER_RESTRICTION": _show_notice("核验区内不能调整证件。先退到安全工作台，再按I换证。")

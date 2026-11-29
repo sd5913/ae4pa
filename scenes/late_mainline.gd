@@ -75,7 +75,10 @@ func _open_sequence(id: String, rows: Array) -> void:
 	GameManager.set_modal_open(MODAL, true)
 	main.get_node("TaskLayer").hide()
 	var background_scene: String = {"ENDING": "exterior", "ALARM": "alarm_corridor"}.get(id, "")
-	if not dialogue.show_story_sequence(_dialogue_id, rows, background_scene): _clear()
+	if not dialogue.show_story_sequence(_dialogue_id, rows, background_scene):
+		_clear()
+	elif id == "ENDING":
+		main.play_finale_music()
 
 func _finished(id: String) -> void:
 	if id != _dialogue_id: return
