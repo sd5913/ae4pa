@@ -1,0 +1,20 @@
+{
+  "scenes/character_visual.gd": "fe80df26faa5a516ce8b030cb30ff662d3e9e1208e992af541abfbc295a23aab",
+  "scenes/levels/floor_1.tscn": "90351f384b4cc90d4aacab34df29c8ac2820c806ef8ab934f2dbfe2304dd0c10",
+  "scenes/staff/cleaner_art.gd": "271090963b84917091b69aed7436dc96b0013446b466238b224321b4948e7d43",
+  "scenes/staff/cleaner_art.gd.uid": "ae0a5775797832d359baa77ed7912e89c0684c48bf7c6be9f066b4d87c433db1",
+  "scenes/staff/cleaner_frames.gd": "2a42a3765244291b82a6d3447474fcf456efa10f573e0daeb582124b446783b8",
+  "scenes/staff/cleaner_frames.gd.uid": "be5fa66151591d535efa41bc51893d029d3c7fa92bfbd05986344ee57ae59d9a",
+  "scenes/tests/staff/cleaner_animation_review.gd": "57a29386ed23927a134ea9ab998504ef99dd4953034a025f5cb7dcae9498ef9c",
+  "scenes/tests/staff/cleaner_animation_review.gd.uid": "68dda210ee71a52a9498bcafee053b996ce7ca0386028c563abc8aacbf750576",
+  "scenes/tests/staff/staff_floor_ownership_smoke.gd": "64989599a3ad17e8ebb1801875fbd837c023a61a52e1cb835bef48eb9cb96cc7",
+  "scenes/ui/carol_ui_flow.gd": "83fc6519edda13ce9feea5498567855448dfd87e5f6b9f5f1735014c9ac8fa88",
+  "assets/final/characters/cleaner_20261129/alert.png": "fb6a9f24196b71ba844f48b9cad7187a879580d18ebfd12c9d895310a27e31a0",
+  "assets/final/characters/cleaner_20261129/alert.png.import": "e38b6e4433193e34d18dae4bba274c3e6c664fdae88a6b7108e4cdfd0c0988e3",
+  "assets/final/characters/cleaner_20261129/cloth.png": "84e8cc05658cab5e388ccaa2259cab0bfe0ed092942680507195c745ec1afbd2",
+  "assets/final/characters/cleaner_20261129/cloth.png.import": "32396996c8a3e9f67a2c491cb375c1e137802b7bbb38a0d2e04a05ddf6a9c79d",
+  "assets/final/characters/cleaner_20261129/mop.png": "86e0c086ec7088102bbac7f94cb5328bda0a3bdbab65fb3eb4f77066da71fa18",
+  "assets/final/characters/cleaner_20261129/mop.png.import": "36417c2f46e3a3af24e2ecd48948b4ca1b3b401e7a5a1b59b02946c23811dd59",
+  "assets/final/characters/cleaner_20261129/walk.png": "317d9e0cd1278b5c5bf62e27a37d5d8996ece50a384b6467622e022e6d326db5",
+  "assets/final/characters/cleaner_20261129/walk.png.import": "b7703de6efb8b72d5361a4a523ded2ff93b80087a33e031dde4a2392a04bcfc1"
+}

@@ -189,3 +189,17 @@ macOS Apple M1 Pro，Godot4.7.2.stable.ed1daf0bf Compatibility：干净导入、
 ### 2026-11-29 同步PR94后的CG复验
 
 发布分支合入main@2eff170，保留新版逃脱、音效与终章配乐，解决LateMainline和文档／翻译追加冲突。导入、底座、220拍、新完整路线、音效、原29拍结尾与66幅CG图形复验均退出0。剧情JSON仍仅alarm节区别于main，本地结尾CG未纳入。结尾专项仍有退出资源释放诊断，详见[合并后日志和指纹](qa_evidence/alarm_cg_20261129/publish/README.md#同步-main2eff170-后复验)。
+
+## 2026-11-29 新版保洁动画发布候选
+
+以main@9dc1e37建立独立发布分支work/cleaner-animation-20261129，仅带入保洁80格新版动画、展示适配器、190身高校准和1F左右停点2765／3015的避柱调整。速度88、工作停留、偷证／奖励／警觉业务沿用原实现；Carol气笑表情和原本地结尾CG不在本次提交范围。原本地验证及已知旧检查限制见[证据](qa_evidence/cleaner_animation_20261129/README.md)，本发布候选将重新导入及验证，远端状态以对应PR为准。
+
+用户追加授权：本发布候选同时带入Carol双证背包说明和任务超时自言自语的“气笑了”立绘调用，复用main现有确认素材；本地结尾CG继续排除。表情实测见[独立画面记录](qa_evidence/carol_ironic_20261129/README.md)。
+
+### 保洁与Carol发布候选复验
+
+用户追加授权后同时包含Carol两段气笑表情。独立main@9dc1e37候选已完成干净导入、foundation、staff_core、cleaner_v4、完整新局至EXIT、保洁50幅与Carol12幅Compatibility画面检查，均退出0。源图、运行范围和排除结尾CG已逐项核对；仅保留导入safe-save、非法快照拒绝和既有TASK_INACTIVE诊断。详见[发布候选日志与指纹](qa_evidence/cleaner_animation_20261129/publish/README.md)。GitHub状态另见本次PR。
+
+### Carol背包说明最终表情
+
+合并前按用户最新指示，双证背包说明改为“沉思”，任务超时保留“气笑了”。确认已有pensive素材与用户图一致；候选真实main重新触发两段并完成，中英三尺寸12幅画面复查退出0。保洁及避柱运行文件与已通过完整路线的173826f一致。详见[最新表情记录](qa_evidence/cleaner_animation_20261129/publish/README.md#最终carol表情更新)。

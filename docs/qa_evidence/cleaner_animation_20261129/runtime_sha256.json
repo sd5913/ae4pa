@@ -1,0 +1,16 @@
+{
+  "scenes/character_visual.gd": "fe80df26faa5a516ce8b030cb30ff662d3e9e1208e992af541abfbc295a23aab",
+  "scenes/staff/cleaner_art.gd": "271090963b84917091b69aed7436dc96b0013446b466238b224321b4948e7d43",
+  "scenes/staff/cleaner_frames.gd": "c63690123430b9b432b13ec11a000202511d4b340fdbe4b2fa1218256aee1b28",
+  "scenes/levels/floor_1.tscn": "90351f384b4cc90d4aacab34df29c8ac2820c806ef8ab934f2dbfe2304dd0c10",
+  "scenes/tests/staff/cleaner_animation_review.gd": "57a29386ed23927a134ea9ab998504ef99dd4953034a025f5cb7dcae9498ef9c",
+  "scenes/tests/staff/staff_floor_ownership_smoke.gd": "64989599a3ad17e8ebb1801875fbd837c023a61a52e1cb835bef48eb9cb96cc7",
+  "assets/final/characters/cleaner_20261129/alert.png": "fb6a9f24196b71ba844f48b9cad7187a879580d18ebfd12c9d895310a27e31a0",
+  "assets/final/characters/cleaner_20261129/alert.png.import": "e38b6e4433193e34d18dae4bba274c3e6c664fdae88a6b7108e4cdfd0c0988e3",
+  "assets/final/characters/cleaner_20261129/cloth.png": "84e8cc05658cab5e388ccaa2259cab0bfe0ed092942680507195c745ec1afbd2",
+  "assets/final/characters/cleaner_20261129/cloth.png.import": "32396996c8a3e9f67a2c491cb375c1e137802b7bbb38a0d2e04a05ddf6a9c79d",
+  "assets/final/characters/cleaner_20261129/mop.png": "86e0c086ec7088102bbac7f94cb5328bda0a3bdbab65fb3eb4f77066da71fa18",
+  "assets/final/characters/cleaner_20261129/mop.png.import": "36417c2f46e3a3af24e2ecd48948b4ca1b3b401e7a5a1b59b02946c23811dd59",
+  "assets/final/characters/cleaner_20261129/walk.png": "317d9e0cd1278b5c5bf62e27a37d5d8996ece50a384b6467622e022e6d326db5",
+  "assets/final/characters/cleaner_20261129/walk.png.import": "b7703de6efb8b72d5361a4a523ded2ff93b80087a33e031dde4a2392a04bcfc1"
+}

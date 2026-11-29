@@ -15,6 +15,7 @@ var cleaning_active := false
 var _owner_node: Node2D
 var _previous_x := 0.0
 var _refreshed: RefCounted
+var _cleaner_art: RefCounted
 
 # AN: 160px/s / 96px per cycle * 6 frames = 10fps (previously 16fps).
 const AN_WALK_CYCLE_DISTANCE := 96.0
@@ -33,6 +34,14 @@ func set_character(id: String) -> void:
 	character_id = id
 	visible_height = DISPLAY_HEIGHTS[id]
 	_refreshed = null
+	_cleaner_art = null
+	if id == "cleaner":
+		_owner_node = get_parent()
+		_previous_x = _owner_node.global_position.x
+		_cleaner_art = preload("res://scenes/staff/cleaner_art.gd").new()
+		_cleaner_art.update(_owner_node, 0.0, 0.0, false, false)
+		queue_redraw()
+		return
 	if id in ["an", "manager"]:
 		_refreshed = preload("res://scenes/ui/character_world_art_v2.gd").new()
 		_refreshed.setup(id)
@@ -80,6 +89,10 @@ func _process(delta: float) -> void:
 		return
 	var distance := absf(_owner_node.global_position.x-_previous_x)
 	_previous_x = _owner_node.global_position.x
+	if _cleaner_art != null:
+		_cleaner_art.update(_owner_node, delta, distance, _walking, GameManager.game_state == "PLAYING")
+		queue_redraw()
+		return
 	if GameManager.game_state == "PLAYING":
 		var cycle_distance := AN_WALK_CYCLE_DISTANCE if character_id == "an" else STAFF_WALK_CYCLE_DISTANCE
 		_phase += distance/cycle_distance if _walking else delta*0.6
@@ -87,6 +100,8 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func get_render_pose() -> Dictionary:
+	if _cleaner_art != null:
+		return _cleaner_art.pose(visible_height)
 	var frame := -1 if _walking else _stationary_staff_frame()
 	if _refreshed != null and frame < 9:
 		return _refreshed.pose(_walking, _phase, visible_height, cleaning_active)
@@ -119,7 +134,12 @@ func _stationary_staff_frame() -> int:
 func _draw() -> void:
 	var pose := get_render_pose()
 	if pose.is_empty(): return
-	if cleaning_active and character_id=="an":
+	if _cleaner_art != null:
+		# Left cels are already authored facing left; cancel Staff's legacy mirror.
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(float(_owner_node.facing_direction), 1.0))
+		draw_texture_rect_region(pose["texture"],pose["destination"],pose["source"])
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	elif cleaning_active and character_id=="an":
 		_draw_cleaning_mesh(pose)
 	else:
 		draw_texture_rect_region(pose["texture"],pose["destination"],pose["source"])
