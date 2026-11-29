@@ -129,11 +129,31 @@ func _run() -> void:
 	game.set_modal_open("TEST_MODAL", false)
 	game._process(15.0)
 	_expect(game.escape_view().remaining == 135.0, "world input resumes the escape clock")
+	var landing: Node2D = _floor()
+	landing.player.global_position.x = landing.get_stair_interaction_center(false)
+	await _tap()
+	await create_timer(0.4).timeout
+	_expect(landing.is_in_service_hub(), "4F left stair still opens the shared workroom")
+	game._process(1.0)
+	_expect(game.escape_view().remaining == 134.0, "shared workroom stays on the escape timer")
+	landing.player.global_position.x = landing._hub.get_station_position("HUB_EXIT").x
+	await _tap()
+	await create_timer(0.4).timeout
+	_expect(not landing.is_in_service_hub(), "shared workroom returns to the same 4F stair")
+	landing.player.global_position.x = 420.0
+	game._process(134.0)
+	await _settle()
+	var guard := landing.get_node_or_null("EscapeGuard") as Node2D
+	_expect(guard != null and guard.visible, "guard appears in the corridor after time expires")
+	landing.player.global_position.x = landing.get_stair_interaction_center(false)
+	await _tap()
+	await create_timer(0.4).timeout
+	_expect(landing.is_in_service_hub() and guard != null and not guard.visible, "corridor guard stays out of the shared workroom")
 	await _finish()
 
 func _finish() -> void:
 	if failures.is_empty(): print("PASS: late_mainline_main_flow")
 	for message in failures: print("FAIL: ", message)
 	main.queue_free()
-	await process_frame
+	await create_timer(0.15).timeout
 	quit(0 if failures.is_empty() else 1)

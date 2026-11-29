@@ -251,6 +251,7 @@ func _set_service_area(inside: bool) -> void:
 	for child: CanvasItem in _corridor_visibility:
 		child.visible=false if inside else _corridor_visibility[child]
 	$DoorRoot.visible=not inside
+	if is_instance_valid(_escape_guard): _escape_guard.visible = not inside
 	$ServiceHubEntrance.visible=not inside
 	$DoorRoot.process_mode=Node.PROCESS_MODE_DISABLED if inside else Node.PROCESS_MODE_INHERIT
 	_door_scheduler.process_mode=Node.PROCESS_MODE_DISABLED if inside else Node.PROCESS_MODE_INHERIT
