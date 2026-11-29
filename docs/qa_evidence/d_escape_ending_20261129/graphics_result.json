@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "fixture": "main scene at WON, not a new-game playthrough",
+  "renderer": "gl_compatibility",
+  "locales": [
+    "zh_CN",
+    "en"
+  ],
+  "windows": [
+    "960x540",
+    "1280x720",
+    "1920x1080"
+  ]
+}
