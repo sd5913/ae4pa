@@ -50,8 +50,12 @@ func _save_slot(slot_id: int, automatic: bool) -> Dictionary:
 	if not is_instance_valid(_host) or not _host.has_method("capture_memory_document_state"):
 		return _failure("完整存档服务尚未就绪")
 	var state: Variant = _host.capture_memory_document_state()
-	if not state is Dictionary or not _host.has_method("validate_memory_document_state") or not _host.validate_memory_document_state(state):
-		return _failure("记忆数据暂时无法保存")
+	if not state is Dictionary:
+		return _save_validation_failure("capture_memory_document_state returned " + type_string(typeof(state)))
+	if not _host.has_method("validate_memory_document_state"):
+		return _save_validation_failure("host lacks validate_memory_document_state")
+	if not _host.validate_memory_document_state(state):
+		return _save_validation_failure(_host.get_memory_validation_diagnostic() if _host.has_method("get_memory_validation_diagnostic") else "host rejected state; see MEMORY_VALIDATION log")
 	var now := Time.get_unix_time_from_system()
 	var document := {
 		"schema_version": SAVE_VERSION,
@@ -62,7 +66,7 @@ func _save_slot(slot_id: int, automatic: bool) -> Dictionary:
 		"state": state,
 	}
 	if not _commit_document(slot_id, document):
-		return _failure("记忆写入失败，请稍后重试")
+		return {"ok": false, "error": "记忆写入失败，请稍后重试", "diagnostic": memory_validation_error}
 	return {"ok": true, "error": ""}
 
 func load_memory(slot_id: int) -> Dictionary:
@@ -95,10 +99,13 @@ func _make_metadata(state: Dictionary, saved_at_unix: int) -> Dictionary:
 	}
 
 func _commit_document(slot_id: int, document: Dictionary) -> bool:
-	if not _valid_storage_root() or not _validate_document(slot_id, document):
+	if not _valid_storage_root():
+		return _memory_validation_reject("storage_root must stay inside user:// without parent traversal: " + storage_root)
+	if not _validate_document(slot_id, document):
 		return false
-	if _ensure_storage_directory() != OK:
-		return false
+	var directory_error := _ensure_storage_directory()
+	if directory_error != OK:
+		return _memory_validation_reject("storage directory creation failed: " + error_string(directory_error))
 	var prefix := _slot_filename(slot_id) + ".gen_"
 	var generation := int(Time.get_unix_time_from_system() * 1000000.0)
 	for filename: String in _storage_files():
@@ -109,12 +116,12 @@ func _commit_document(slot_id: int, document: Dictionary) -> bool:
 			break
 	var nonce := Crypto.new().generate_random_bytes(16).hex_encode()
 	if nonce.length() != 32:
-		return false
+		return _memory_validation_reject("generation nonce: expected 16 random bytes")
 	var target := storage_root.path_join("%s%020d_%s.json" % [prefix, generation, nonce])
 	var temporary := target + ".tmp"
 	var file := FileAccess.open(temporary, FileAccess.WRITE)
 	if file == null:
-		return false
+		return _memory_validation_reject("temporary save open failed: " + error_string(FileAccess.get_open_error()))
 	file.store_string(JSON.stringify(document, "\t"))
 	file.flush()
 	var write_ok := file.get_error() == OK
@@ -128,7 +135,7 @@ func _commit_document(slot_id: int, document: Dictionary) -> bool:
 		) == OK:
 			return true
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(temporary))
-	return false
+	return _memory_validation_reject("generation commit failed; write_ok=%s, parse_ok=%s; previous generations retained" % [write_ok, candidate.ok])
 
 func _storage_files() -> PackedStringArray:
 	if not _valid_storage_root():
@@ -194,21 +201,21 @@ func _parse_document(path: String) -> Dictionary:
 
 func _validate_document(slot_id: int, document: Dictionary) -> bool:
 	if document.get("schema_version") != SAVE_VERSION or document.get("game_build") != GAME_BUILD:
-		return false
+		return _memory_validation_reject("scripts/memory_service.gd: if document.get(\"schema_version\") != SAVE_VERSION or document.get(\"game_build\") != GAME_BUILD:")
 	if document.get("slot_id") != slot_id or not _is_integral_number(document.get("saved_at_unix")):
-		return false
+		return _memory_validation_reject("scripts/memory_service.gd: if document.get(\"slot_id\") != slot_id or not _is_integral_number(document.get(\"saved_at_unix\")):")
 	if not document.get("metadata") is Dictionary or not document.get("state") is Dictionary:
-		return false
+		return _memory_validation_reject("scripts/memory_service.gd: if not document.get(\"metadata\") is Dictionary or not document.get(\"state\") is Dictionary:")
 	var metadata: Dictionary = document.metadata
 	if not metadata.has_all(["saved_at", "location", "task_name", "play_time", "play_time_seconds", "has_friend"]):
-		return false
+		return _memory_validation_reject("scripts/memory_service.gd: if not metadata.has_all([\"saved_at\", \"location\", \"task_name\", \"play_time\", \"play_time_seconds\", \"has_friend\"]):")
 	if not metadata.saved_at is String or not metadata.location is String or not metadata.task_name is String or not metadata.play_time is String:
-		return false
+		return _memory_validation_reject("scripts/memory_service.gd: if not metadata.saved_at is String or not metadata.location is String or not metadata.task_name is String or not metadata.play_time is String:")
 	if not metadata.play_time_seconds is float or not metadata.has_friend is bool:
-		return false
+		return _memory_validation_reject("scripts/memory_service.gd: if not metadata.play_time_seconds is float or not metadata.has_friend is bool:")
 	if is_instance_valid(_host) and _host.has_method("validate_memory_document_state"):
 		return _host.validate_memory_document_state(document.state)
-	return false
+	return _memory_validation_reject("scripts/memory_service.gd: host validation callback unavailable")
 
 func _ensure_storage_directory() -> Error:
 	if not _valid_storage_root():
@@ -230,3 +237,13 @@ func _failure(reason: String) -> Dictionary:
 
 func _is_integral_number(value: Variant) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and float(value) == floorf(float(value))
+
+static var memory_validation_error := ""
+static func _memory_validation_reject(reason: String) -> bool:
+	memory_validation_error = reason
+	push_warning("MEMORY_VALIDATION: " + reason)
+	return false
+
+func _save_validation_failure(reason: String) -> Dictionary:
+	push_warning("MEMORY_SAVE_REJECTED: " + reason)
+	return {"ok":false,"error":"记忆数据暂时无法保存","diagnostic":reason}

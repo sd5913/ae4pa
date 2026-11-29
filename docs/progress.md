@@ -1530,3 +1530,7 @@ Terese在STAFF外原楼层入口等待，不进入室内，不跨区域snap；�
 用户已初步人工试玩通过并再次授权直接PR/合并。候选基于最新远端main 22aa020；组员音乐、报幕及手机剧情保留。运行逻辑与已验收版一致，仅同步旧测试的工具领取及室内工作位置：检查点两轮均实际领工具；原取消、超时、抓获、重复重试、恢复与交付断言保留；门生命周期/后段主线/跨进程存读夹具改在共享工作间操作，未删除或跳过测试。辅助前置夹具改为等待真实区域切换，其调用点同步await。本地化检查要求领取工具步骤及目标；存档夹具退出时释放主场景音频，避免已知播放资源残留。
 
 macOS Apple M1 Pro，Godot4.7.2.stable.ed1daf0bf Compatibility：干净导入、foundation、task_checkpoint、staff_core、work_items、known_monster_rules、task_door_lifecycle、localization、late_mainline、memory_storage、memory_save/load，以及清洁工具、全局共享、Terese等待/重试、全楼梯菜单均退出0。完整新游戏八任务/309CG/音乐切换/403/501/实际EXIT此前已在同一合并运行代码上退出0，本次仅测试夹具变更不重复跑。原生1280×720中文权限截图已检查；全楼梯检查须图形模式，误用headless会在frame_post_draw等待超时，该诊断保留于本地，不当作功能失败或跳过渲染。非人工连续通关、非跨平台验收；远端CI与PR状态另见发布记录。证据见[候选检查](qa_evidence/shared_hub_merge_20261129/README.md)。
+
+### D · 2026-11-29 保存记忆诊断与合法状态修复
+
+只在 ae4pa 原目录保留当前分支与 HUD 修改。定位 scheduler.cooldown 归零后持续递减导致合法采集被严格校验拒绝，修正运行值下界并保留全部校验。补充各所属模块字段诊断，验证异常保存不会触碰旧代。正常序章自由行动和证件/任务/309后跟随跨进程存读档通过，详见 [QA证据](qa_evidence/memory_fix_20261129/README.md)。未提交、推送或合并；A/C 可审阅调度器单行行为修复及 A/B 数据诊断，没有改任务规则。

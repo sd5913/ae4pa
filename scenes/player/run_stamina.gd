@@ -39,7 +39,17 @@ static func validate_snapshot(data: Dictionary) -> bool:
 	var recovery_time: Variant = data.get("rest")
 	var was_exhausted: Variant = data.get("exhausted")
 	if not (amount is float or amount is int) or not (recovery_time is float or recovery_time is int) or not was_exhausted is bool:
-		return false
-	return is_finite(float(amount)) and amount >= 0.0 and amount <= MAXIMUM \
-		and is_finite(float(recovery_time)) and recovery_time >= 0.0 \
-		and (not was_exhausted or amount < RESTART)
+		return _memory_validation_reject("scenes/player/run_stamina.gd: if not (amount is float or amount is int) or not (recovery_time is float or recovery_time is int) or not was_exhausted is bool:")
+	if not is_finite(float(amount)) or amount < 0.0 or amount > MAXIMUM:
+		return _memory_validation_reject("player.stamina.value: expected finite value in 0..100; actual=" + str(amount))
+	if not is_finite(float(recovery_time)) or recovery_time < 0.0:
+		return _memory_validation_reject("player.stamina.rest: expected finite nonnegative value; actual=" + str(recovery_time))
+	if was_exhausted and amount >= RESTART:
+		return _memory_validation_reject("player.stamina.exhausted: must clear at recovery threshold; value=" + str(amount))
+	return true
+
+static var memory_validation_error := ""
+static func _memory_validation_reject(reason: String) -> bool:
+	memory_validation_error = reason
+	push_warning("MEMORY_VALIDATION: " + reason)
+	return false

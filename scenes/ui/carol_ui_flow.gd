@@ -154,7 +154,7 @@ func capture_memory_ui_state() -> Dictionary:
 	return {"version":1, "tutorial_seen":_tutorial_seen}
 
 static func validate_memory_ui_state(value: Dictionary) -> bool:
-	return value.get("version") == 1 and value.get("tutorial_seen") is bool
+	return _memory_validation_check((value.get("version") == 1 and value.get("tutorial_seen") is bool), "scenes/ui/carol_ui_flow.gd:validate_memory_ui_state:157 value.get(\"version\") == 1 and value.get(\"tutorial_seen\") is bool")
 
 func restore_memory_ui_state(value: Dictionary) -> bool:
 	if not _mode.is_empty() or not validate_memory_ui_state(value): return false
@@ -165,3 +165,12 @@ func restore_memory_ui_state(value: Dictionary) -> bool:
 func _record_history(index: int, serial: int, key: String) -> void:
 	if _mode.is_empty() or _index != index or serial != _history_serial: return
 	preload("res://scenes/ui/memory_history.gd").record("carol:%d:%d:%d" % [get_instance_id(),serial,index],"Carol",_lines[index],_mode,{"switch_key":key})
+
+static func _memory_validation_check(valid: bool, reason: String) -> bool:
+	return true if valid else _memory_validation_reject(reason)
+
+static var memory_validation_error := ""
+static func _memory_validation_reject(reason: String) -> bool:
+	memory_validation_error = reason
+	push_warning("MEMORY_VALIDATION: " + reason)
+	return false

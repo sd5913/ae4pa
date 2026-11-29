@@ -19,11 +19,13 @@ func capture_memory_state() -> Dictionary:
 	}
 
 static func validate_memory_state(value: Dictionary) -> bool:
-	if not value.get("active_room_id") is String or not value.get("story_dialogue_room") is String: return false
-	if not (value.get("elapsed") is float or value.get("elapsed") is int): return false
-	if not (value.get("cooldown") is float or value.get("cooldown") is int): return false
-	if not value.get("tutorial_mode") is bool: return false
-	return is_finite(float(value.elapsed)) and value.elapsed >= 0.0 and is_finite(float(value.cooldown)) and value.cooldown >= 0.0
+	if not value.get("active_room_id") is String or not value.get("story_dialogue_room") is String: return _memory_validation_reject("scenes/doors/door_scheduler.gd:validate_memory_state:22 if not value.get(\"active_room_id\") is String or not value.get(\"story_dialogue_room\") is String")
+	if not (value.get("elapsed") is float or value.get("elapsed") is int): return _memory_validation_reject("scenes/doors/door_scheduler.gd:validate_memory_state:23 if not (value.get(\"elapsed\") is float or value.get(\"elapsed\") is int)")
+	if not (value.get("cooldown") is float or value.get("cooldown") is int): return _memory_validation_reject("scenes/doors/door_scheduler.gd:validate_memory_state:24 if not (value.get(\"cooldown\") is float or value.get(\"cooldown\") is int)")
+	if not value.get("tutorial_mode") is bool: return _memory_validation_reject("scenes/doors/door_scheduler.gd:validate_memory_state:25 if not value.get(\"tutorial_mode\") is bool")
+	if not is_finite(float(value.elapsed)) or value.elapsed < 0.0: return _memory_validation_reject("scheduler.elapsed must be finite and nonnegative; actual=" + str(value.elapsed))
+	if not is_finite(float(value.cooldown)) or value.cooldown < 0.0: return _memory_validation_reject("scheduler.cooldown must be finite and nonnegative; actual=" + str(value.cooldown))
+	return true
 
 func restore_memory_state(value: Dictionary) -> bool:
 	if not validate_memory_state(value): return false
@@ -164,7 +166,7 @@ func _process(delta: float) -> void:
 		return
 	if active != null:
 		return
-	cooldown -= delta
+	cooldown = maxf(0.0, cooldown - delta)
 	if cooldown > 0.0 or doors.is_empty():
 		return
 	var candidates: Array[Node2D] = []
@@ -177,3 +179,9 @@ func _process(delta: float) -> void:
 	active = candidates.pick_random()
 	elapsed = 0.0
 	active.set_managed_state("WARNING")
+
+static var memory_validation_error := ""
+static func _memory_validation_reject(reason: String) -> bool:
+	memory_validation_error = reason
+	push_warning("MEMORY_VALIDATION: " + reason)
+	return false

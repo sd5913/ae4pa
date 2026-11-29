@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PERMISSION: { "allowed": true, "reason": "" }
+SAVE: { "ok": true, "error": "" }
+WARNING: MEMORY_VALIDATION: scheduler.cooldown must be finite and nonnegative; actual=-1.0
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scenes/doors/door_scheduler.gd:186)
+       [1] validate_memory_state (res://scenes/doors/door_scheduler.gd:27)
+       [2] validate_memory_state (res://scenes/levels/floor.gd:393)
+       [3] validate_memory_state (res://scripts/game_manager.gd:340)
+       [4] validate_memory_document_state (res://scenes/main.gd:120)
+       [5] _save_slot (res://scripts/memory_service.gd:57)
+       [6] save_memory (res://scripts/memory_service.gd:39)
+       [7] run (res://scenes/tests/core/memory_live_capture_smoke.gd:41)
+WARNING: MEMORY_VALIDATION: scenes/levels/floor.gd:validate_memory_state:393 if not preload("res://scenes/doors/door_scheduler.gd").validate_memory_state(value.scheduler)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scenes/levels/floor.gd:827)
+       [1] validate_memory_state (res://scenes/levels/floor.gd:393)
+       [2] validate_memory_state (res://scripts/game_manager.gd:340)
+       [3] validate_memory_document_state (res://scenes/main.gd:120)
+       [4] _save_slot (res://scripts/memory_service.gd:57)
+       [5] save_memory (res://scripts/memory_service.gd:39)
+       [6] run (res://scenes/tests/core/memory_live_capture_smoke.gd:41)
+WARNING: MEMORY_VALIDATION: scripts/game_manager.gd:validate_memory_state:340 if not value.get("floor") is Dictionary or value.floor.get("floor_number") != value.current_floor or not preload("res://scenes/levels/floor.gd").validate_memory_state(value.floor)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scripts/game_manager.gd:1013)
+       [1] validate_memory_state (res://scripts/game_manager.gd:340)
+       [2] validate_memory_document_state (res://scenes/main.gd:120)
+       [3] _save_slot (res://scripts/memory_service.gd:57)
+       [4] save_memory (res://scripts/memory_service.gd:39)
+       [5] run (res://scenes/tests/core/memory_live_capture_smoke.gd:41)
+WARNING: MEMORY_VALIDATION: scenes/main.gd:validate_memory_document_state:112 if not GameManager.validate_memory_state(value.game) or not CardManager.validate_snapshot(value.cards)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scenes/main.gd:472)
+       [1] validate_memory_document_state (res://scenes/main.gd:120)
+       [2] _save_slot (res://scripts/memory_service.gd:57)
+       [3] save_memory (res://scripts/memory_service.gd:39)
+       [4] run (res://scenes/tests/core/memory_live_capture_smoke.gd:41)
+WARNING: MEMORY_SAVE_REJECTED: scenes/main.gd:validate_memory_document_state:112 if not GameManager.validate_memory_state(value.game) or not CardManager.validate_snapshot(value.cards) | scripts/game_manager.gd:validate_memory_state:340 if not value.get("floor") is Dictionary or value.floor.get("floor_number") != value.current_floor or not preload("res://scenes/levels/floor.gd").validate_memory_state(value.floor) | scenes/levels/floor.gd:validate_memory_state:393 if not preload("res://scenes/doors/door_scheduler.gd").validate_memory_state(value.scheduler) | scheduler.cooldown must be finite and nonnegative; actual=-1.0
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _save_validation_failure (res://scripts/memory_service.gd:248)
+       [1] _save_slot (res://scripts/memory_service.gd:58)
+       [2] save_memory (res://scripts/memory_service.gd:39)
+       [3] run (res://scenes/tests/core/memory_live_capture_smoke.gd:41)
+INVALID_CAPTURE_PRESERVES_SAVE: PASS
+LIVE_CAPTURE: true
+STORY_SAVE_BLOCKED_WITH_REASON: PASS

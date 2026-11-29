@@ -32,13 +32,13 @@ static func export_ui_history() -> Dictionary:
 	return {"version":2, "entries":entries.duplicate(true)}
 
 static func validate_ui_history(value: Dictionary) -> bool:
-	if value.get("version") != 2 or not value.get("entries") is Array: return false
+	if value.get("version") != 2 or not value.get("entries") is Array: return _memory_validation_reject("scenes/ui/memory_history.gd:validate_ui_history:35 if value.get(\"version\") != 2 or not value.get(\"entries\") is Array")
 	var tokens: Dictionary = {}
 	for entry: Variant in value.entries:
-		if not entry is Dictionary or not entry.get("token") is String or str(entry.token).is_empty(): return false
-		if not entry.get("speaker") is String or not entry.get("source") is String or str(entry.source).is_empty(): return false
-		if not entry.get("chapter") is String or not entry.get("parameters", {}) is Dictionary: return false
-		if tokens.has(entry.token): return false
+		if not entry is Dictionary or not entry.get("token") is String or str(entry.token).is_empty(): return _memory_validation_reject("scenes/ui/memory_history.gd:validate_ui_history:38 if not entry is Dictionary or not entry.get(\"token\") is String or str(entry.token).is_empty()")
+		if not entry.get("speaker") is String or not entry.get("source") is String or str(entry.source).is_empty(): return _memory_validation_reject("scenes/ui/memory_history.gd:validate_ui_history:39 if not entry.get(\"speaker\") is String or not entry.get(\"source\") is String or str(entry.source).is_empty()")
+		if not entry.get("chapter") is String or not entry.get("parameters", {}) is Dictionary: return _memory_validation_reject("scenes/ui/memory_history.gd:validate_ui_history:40 if not entry.get(\"chapter\") is String or not entry.get(\"parameters\", {}) is Dictionary")
+		if tokens.has(entry.token): return _memory_validation_reject("scenes/ui/memory_history.gd:validate_ui_history:41 if tokens.has(entry.token)")
 		tokens[entry.token] = true
 	return true
 
@@ -48,3 +48,9 @@ static func restore_ui_history(value: Dictionary) -> bool:
 	entries.assign(value.entries.duplicate(true))
 	for entry: Dictionary in entries: _seen[entry.token] = true
 	return true
+
+static var memory_validation_error := ""
+static func _memory_validation_reject(reason: String) -> bool:
+	memory_validation_error = reason
+	push_warning("MEMORY_VALIDATION: " + reason)
+	return false
