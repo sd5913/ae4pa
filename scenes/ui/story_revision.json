@@ -2009,54 +2009,294 @@
   ],
   "ending": [
     {
+      "cg": "embrace",
       "speaker": "",
-      "text": "Carol 推开消防门。外面是雨声。她等 Terese 跨出去，才把门轻轻带上。",
+      "text": "Carol 把消防门带上。雨声一下子近了。Terese 还攥着她的衣袖，迟迟没有松开。",
       "mode": "narration",
-      "expression": "none",
       "portrait": false,
       "scene": "exterior",
-      "source_line": 532,
-      "beat_id": "complete_166"
+      "expression": "none",
+      "beat_id": "escape_ending_00"
     },
     {
+      "cg": "embrace",
       "speaker": "Terese",
-      "text": "那顿饭还算数。",
+      "text": "……这回，是真的出来了吧？",
       "mode": "dialogue",
-      "expression": "俏皮",
-      "portrait": true,
+      "portrait": false,
       "scene": "exterior",
-      "source_line": 534,
-      "beat_id": "complete_167"
+      "expression": "none",
+      "beat_id": "escape_ending_01"
     },
     {
+      "cg": "embrace",
       "speaker": "Carol",
-      "text": "一顿可不够。",
+      "text": "嗯。出来了。",
       "mode": "dialogue",
-      "expression": "慵懒",
-      "portrait": true,
-      "scene": "exterior",
-      "source_line": 537,
-      "beat_id": "complete_168"
-    },
-    {
-      "speaker": "Terese",
-      "text": "行！先吃第一顿！",
-      "mode": "dialogue",
-      "expression": "开心",
-      "portrait": true,
-      "scene": "exterior",
-      "source_line": 540,
-      "beat_id": "complete_169"
-    },
-    {
-      "speaker": "",
-      "text": "两人走进雨里。",
-      "mode": "narration",
-      "expression": "none",
       "portrait": false,
       "scene": "exterior",
-      "source_line": 543,
-      "beat_id": "complete_170"
+      "expression": "none",
+      "beat_id": "escape_ending_02"
+    },
+    {
+      "cg": "embrace",
+      "speaker": "Terese",
+      "text": "那让我再抱一下。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_03"
+    },
+    {
+      "cg": "embrace",
+      "speaker": "Carol",
+      "text": "刚才在里面还没抱够？",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_04"
+    },
+    {
+      "cg": "embrace",
+      "speaker": "Terese",
+      "text": "那次不算。那时候我还不知道，我们能不能走出来。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_05"
+    },
+    {
+      "cg": "embrace",
+      "speaker": "Carol",
+      "text": "……行。就一下。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_06"
+    },
+    {
+      "cg": "embrace",
+      "speaker": "",
+      "text": "Terese 抱紧了她。Carol 停了片刻，也收紧了搭在她背上的手。",
+      "mode": "narration",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_07"
+    },
+    {
+      "cg": "embrace",
+      "speaker": "Terese",
+      "text": "你刚才是不是也害怕了？",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_08"
+    },
+    {
+      "cg": "embrace",
+      "speaker": "Carol",
+      "text": "怕。怕你下回还敢接这种兼职。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_09"
+    },
+    {
+      "cg": "embrace",
+      "speaker": "Terese",
+      "text": "不接了。以后先给你看招聘信息。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_10"
+    },
+    {
+      "cg": "embrace",
+      "speaker": "Carol",
+      "text": "地址也发来。我查。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_11"
+    },
+    {
+      "cg": "take_hand",
+      "speaker": "Terese",
+      "text": "Carol。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_12"
+    },
+    {
+      "cg": "take_hand",
+      "speaker": "Carol",
+      "text": "又怎么了？",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_13"
+    },
+    {
+      "cg": "take_hand",
+      "speaker": "Terese",
+      "text": "谢谢你来找我。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_14"
+    },
+    {
+      "cg": "take_hand",
+      "speaker": "",
+      "text": "Carol 偏过脸，抹掉落在眼角的雨水。",
+      "mode": "narration",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_15"
+    },
+    {
+      "cg": "take_hand",
+      "speaker": "Carol",
+      "text": "留着吃饭的时候说。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_16"
+    },
+    {
+      "cg": "take_hand",
+      "speaker": "Terese",
+      "text": "噢——那顿饭！还算数。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_17"
+    },
+    {
+      "cg": "take_hand",
+      "speaker": "Carol",
+      "text": "一顿可不够。我今晚可是干了好几份工。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_18"
+    },
+    {
+      "cg": "take_hand",
+      "speaker": "Terese",
+      "text": "好好好，都补给你。现在想吃什么？",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_19"
+    },
+    {
+      "cg": "take_hand",
+      "speaker": "Carol",
+      "text": "热的。离这儿远一点的。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_20"
+    },
+    {
+      "cg": "take_hand",
+      "speaker": "Terese",
+      "text": "那快走，我知道一家还没关门！",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_21"
+    },
+    {
+      "cg": "take_hand",
+      "speaker": "Carol",
+      "text": "地上滑。手给我。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_22"
+    },
+    {
+      "cg": "take_hand",
+      "speaker": "",
+      "text": "Terese 把手递过去。Carol 握住，朝街口迈开了步子。",
+      "mode": "narration",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_23"
+    },
+    {
+      "cg": "run",
+      "speaker": "Terese",
+      "text": "你不是让我慢点吗？",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_24"
+    },
+    {
+      "cg": "run",
+      "speaker": "Carol",
+      "text": "出了这条街再慢。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_25"
+    },
+    {
+      "cg": "run",
+      "speaker": "Terese",
+      "text": "那你别松手啊！",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_26"
+    },
+    {
+      "cg": "run",
+      "speaker": "Carol",
+      "text": "没打算松。",
+      "mode": "dialogue",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_27"
+    },
+    {
+      "cg": "run",
+      "speaker": "",
+      "text": "两人的脚步溅起细小的水花。旅馆的灯落在身后，牵着的手始终没有松开。",
+      "mode": "narration",
+      "portrait": false,
+      "scene": "exterior",
+      "expression": "none",
+      "beat_id": "escape_ending_28"
     }
   ]
 }
