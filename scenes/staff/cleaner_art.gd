@@ -7,9 +7,17 @@ const TEXTURES := {
 	"cloth": preload(ROOT + "cloth.png"),
 	"mop": preload(ROOT + "mop.png"),
 }
-const WALK_CYCLE_DISTANCE := 64.0
-const BRAKE_SECONDS := 0.18
-const START_SECONDS := 0.16
+const WALK_CYCLE_DISTANCE := 96.0
+const BRAKE_SECONDS := 0.28
+const START_SECONDS := 0.24
+const ALERT_FPS := 8.0
+const ALERT_RETURN_SECONDS := 0.5
+const TURN_FRAMES := [0, 2, 3, 5] # Keep the existing turn window with fewer visual changes.
+const CLOTH_TAKE_FPS := 5.0
+const CLOTH_TAKE_SECONDS := 1.2
+const CLOTH_HOLD_FPS := 4.0
+const MOP_FPS := 5.0
+const ALERT_LAST_FRAME := 3 # Hold the surprised three-quarter pose before the front-facing cels.
 const FRAMES := preload("res://scenes/staff/cleaner_frames.gd").DATA
 var _state := ""
 var _previous_state := ""
@@ -43,14 +51,14 @@ func update(staff: Node, delta: float, distance: float, walking: bool, active: b
 func pose(height: float) -> Dictionary:
 	var side := 0 if _facing > 0 else 8
 	if _state in ["ALERT", "CAUGHT"]:
-		return _pose("alert", side + mini(int(_elapsed * 12.0), 7), height, "alert")
-	if _returning_from_alert and _elapsed < 0.3:
-		return _pose("alert", side + maxi(5 - int(_elapsed * 20.0), 0), height, "alert_return")
+		return _pose("alert", side + mini(int(_elapsed * ALERT_FPS), ALERT_LAST_FRAME), height, "alert")
+	if _returning_from_alert and _elapsed < ALERT_RETURN_SECONDS:
+		return _pose("alert", side + maxi(ALERT_LAST_FRAME - int(_elapsed * ALERT_FPS), 0), height, "alert_return")
 	if _state.begins_with("TURN"):
 		var target := 1 if _state == "TURN_TO_CART" else -1
 		if target != _turn_from:
 			var first := 8 if _turn_from > 0 else 24
-			var frame := mini(int(_elapsed / _turn_seconds * 6.0), 5)
+			var frame: int = TURN_FRAMES[mini(int(_elapsed / _turn_seconds * TURN_FRAMES.size()), TURN_FRAMES.size() - 1)]
 			return _pose("walk", first + frame, height, "turn")
 		return _idle(height)
 	if _state.begins_with("WALK"):
@@ -64,12 +72,12 @@ func pose(height: float) -> Dictionary:
 		return _pose("walk", first + mini(int(_elapsed / BRAKE_SECONDS * 2.0), 1), height, "stop")
 	var work_time := maxf(_elapsed - (BRAKE_SECONDS if _braking else 0.0), 0.0)
 	if _state == "ORGANIZING":
-		if work_time < 0.75:
-			return _pose("cloth", side + mini(int(work_time * 8.0), 5), height, "cloth_take")
+		if work_time < CLOTH_TAKE_SECONDS:
+			return _pose("cloth", side + mini(int(work_time * CLOTH_TAKE_FPS), 5), height, "cloth_take")
 		var loop := [5, 6, 7, 6]
-		return _pose("cloth", side + loop[int((work_time - 0.75) * 6.0) % 4], height, "cloth_hold")
+		return _pose("cloth", side + loop[int((work_time - CLOTH_TAKE_SECONDS) * CLOTH_HOLD_FPS) % 4], height, "cloth_hold")
 	if _state == "CLEANING":
-		return _pose("mop", side + int(work_time * 8.0) % 8, height, "mop")
+		return _pose("mop", side + int(work_time * MOP_FPS) % 8, height, "mop")
 	return _idle(height)
 
 func _idle(height: float) -> Dictionary:
