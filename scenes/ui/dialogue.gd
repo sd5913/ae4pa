@@ -18,6 +18,8 @@ const SCRIPT_PATH := "res://scenes/ui/intro_script.tsv"
 const DEFAULT_PROGRESS_PATH := "user://intro_progress.cfg"
 const STORY_REVISION := "20261126_complete_confirmed_expressions"
 const BACKGROUNDS := {
+	"alarm_corridor": preload("res://assets/final/ui/visual_novel/alarm_corridor.png"),
+	"alarm_escape": preload("res://assets/final/ui/visual_novel/alarm_escape_together.png"),
 	"bedroom": preload("res://assets/final/ui/visual_novel/bedroom_rain.png"),
 	"cafe": preload("res://assets/final/ui/visual_novel/cafe_sunset.png"),
 	"exterior": preload("res://assets/final/ui/visual_novel/hotel_exterior_rain.png"),
@@ -313,13 +315,14 @@ func show_story_sequence(dialogue_id: String, rows: Array, background_scene: Str
 	_dialogue_id = dialogue_id
 	_world_story = true
 	_world_background = background_scene
-	if not background_scene.is_empty(): _set_scene(background_scene, false)
+	if not background_scene.is_empty():
+		_set_scene(str(rows[0].get("scene", background_scene)), false)
 	_line_index = 0
 	_lines.clear()
 	_beats.clear()
 	for source: Dictionary in rows:
 		var beat := source.duplicate(true)
-		beat["scene"] = _current_scene
+		beat["scene"] = source.get("scene", _current_scene) if not background_scene.is_empty() else _current_scene
 		_beats.append(beat)
 	_skip_button.hide()
 	_background.hide()
@@ -339,6 +342,10 @@ func present_background_narration(text: String) -> void:
 	_sms_panel.hide(); _frame.hide(); _speaker.hide(); _line.hide()
 	_portrait.hide(); _portrait.texture = null; _story_title.hide()
 	_cue.text = text
+	_cue.anchor_left = 0.2
+	_cue.anchor_top = 0.25
+	_cue.anchor_right = 0.8
+	_cue.anchor_bottom = 0.55
 	_cue.show()
 	show()
 func present_revision_beat(beat: Dictionary) -> void:
@@ -348,6 +355,12 @@ func present_revision_beat(beat: Dictionary) -> void:
 		return
 	if beat.get("mode", "") == "cue":
 		present_background_narration(tr(str(beat["text"])))
+		var anchors: Array = beat.get("cue_anchors", [])
+		if anchors.size() == 4:
+			_cue.anchor_left = anchors[0]
+			_cue.anchor_top = anchors[1]
+			_cue.anchor_right = anchors[2]
+			_cue.anchor_bottom = anchors[3]
 		return
 	if uses_background_narration(str(beat["text"])):
 		present_background_narration(tr(str(beat["text"])))
@@ -541,7 +554,7 @@ func _show_story_beat() -> void:
 			_ending_art.present(str(beat.cg), _skip_transitions)
 		elif not _world_background.is_empty():
 			_background.show()
-			$Tint.show()
+			$Tint.visible = str(beat.get("scene", "")) != "alarm_escape"
 		return
 	var mode: String = beat.mode
 	if mode == "narration":
