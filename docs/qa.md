@@ -669,3 +669,8 @@ macOS Apple M1 Pro，Godot4.7.2.stable.ed1daf0bf Compatibility：干净导入、
 在main@4fcc527基础上，仅将保洁走路步频由约11降到7.33fps（1F速度88），拖地/取布8降5fps，持布6降4fps，警觉12降8fps；延长起停展示，在既有0.4秒转身业务窗口中选择4格。移动速度、工作停留和取证业务不变。警觉和被发现停在斜侧身，恢复也不经过正面。
 
 cleaner_v4退出0；更新后的cleaner_animation_review在独立APPDATA、fixed-fps60下退出0，50幅Compatibility截图，含实际巡逻、左右状态、失败保持、完整警觉恢复和新局。前两次70秒截图超时保留原日志，将图形检查预算改120秒后通过，未放宽动作断言。目视复核1280×720中文左右警觉图；未重复真人完整通关。详见[独立证据](qa_evidence/cleaner_pacing_20261129/README.md)。本次按用户授权推送并走PR合入main，远端结果以对应PR为准；结尾CG与Carol跑步试画未纳入。
+
+
+## 2026-11-29 角色跑步与保安动作合并发布候选
+
+基于main@be4af6e独立整合本聊天确认的Carol v6、Terese慢跑/90px跟随及185高度保安步行/追逐；按物理位移推进保安画面，避免渲染空隙插入站姿。共享绘制脚本保留main保洁新动作、慢节奏和斜侧警觉，表情/剧情/手机/报幕等原提交保留。全新缓存导入、底座/员工/检查点/体力/调度/修订ownership、完整新局实际EXIT均退出0；中英三尺寸147幅图形检查通过。旧ownership误引用已移除4F节点导致假PASS，已保留错误日志并按显式组件fixture保留原端点/停留覆盖。用户已授权推送合并，远端CI及merge以PR记录为准；未宣称真人、导出或跨机器验收。见[最终范围、指纹、命令、日志与画面](qa_evidence/character_motion_publish_20261129/README.md)。

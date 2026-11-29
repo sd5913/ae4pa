@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: MEMORY_VALIDATION: scripts/card_manager.gd: if not card is String or (card != "NONE" and not unique_owned.has(card)):
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scripts/card_manager.gd:163)
+       [1] validate_snapshot (res://scripts/card_manager.gd:100)
+       [2] can_retry_current_task (res://scripts/game_manager.gd:772)
+       [3] retry_current_task (res://scripts/game_manager.gd:780)
+       [4] _run (res://scenes/tests/core/task_checkpoint_smoke.gd:139)
+       [5] _action (res://scenes/tests/core/task_checkpoint_smoke.gd:309)
+PASS: real theft/work/delivery, checkpoint rollback, caught/timeout recovery and modal boundaries.

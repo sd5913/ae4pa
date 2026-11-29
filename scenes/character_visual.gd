@@ -2,7 +2,7 @@ extends Node2D
 
 @export var character_id := "an"
 @export var visible_height := 190.0
-const DISPLAY_HEIGHTS := {"an":190.0,"manager":190.0,"security":200.0,"cleaner":190.0}
+const DISPLAY_HEIGHTS := {"an":190.0,"manager":190.0,"security":185.0,"cleaner":190.0}
 var _master: Texture2D
 var _atlas: Texture2D
 var _master_rect: Rect2
@@ -16,6 +16,9 @@ var _owner_node: Node2D
 var _previous_x := 0.0
 var _refreshed: RefCounted
 var _cleaner_art: RefCounted
+var _security: RefCounted
+var _sprint: RefCounted
+@export var security_running := false
 
 # AN: 160px/s / 96px per cycle * 6 frames = 10fps (previously 16fps).
 const AN_WALK_CYCLE_DISTANCE := 96.0
@@ -35,11 +38,22 @@ func set_character(id: String) -> void:
 	visible_height = DISPLAY_HEIGHTS[id]
 	_refreshed = null
 	_cleaner_art = null
+	_security = null
+	_sprint = null
 	if id == "cleaner":
 		_owner_node = get_parent()
 		_previous_x = _owner_node.global_position.x
 		_cleaner_art = preload("res://scenes/staff/cleaner_art.gd").new()
 		_cleaner_art.update(_owner_node, 0.0, 0.0, false, false)
+		queue_redraw()
+		return
+	if id == "an":
+		_sprint = preload("res://scenes/sprint_motion.gd").new()
+		_sprint.setup("an")
+	if id == "security":
+		_security = preload("res://scenes/security_motion.gd").new()
+		_owner_node = get_parent().get_parent() if get_parent().name == "Visual" else get_parent()
+		_previous_x = _owner_node.global_position.x
 		queue_redraw()
 		return
 	if id in ["an", "manager"]:
@@ -84,24 +98,50 @@ func _solid_bounds(image: Image) -> Rect2:
 func set_walking(value: bool) -> void:
 	_walking = value
 
+func set_facing(direction: int, duration: float = -1.0) -> void:
+	if _security != null:
+		scale.x = 1.0
+		_security.face(direction, duration)
+	else:
+		scale.x = float(direction)
+
 func _process(delta: float) -> void:
 	if not is_instance_valid(_owner_node):
 		return
+	if _security != null:
+		return # Security samples movement once per physics tick, not render refresh.
 	var distance := absf(_owner_node.global_position.x-_previous_x)
 	_previous_x = _owner_node.global_position.x
 	if _cleaner_art != null:
 		_cleaner_art.update(_owner_node, delta, distance, _walking, GameManager.game_state == "PLAYING")
 		queue_redraw()
 		return
+	if _sprint != null:
+		if cleaning_active:
+			_sprint.reset(_owner_node.facing_direction)
+		elif GameManager.is_world_input_allowed():
+			_sprint.advance(delta, _owner_node.is_running(), _walking, _owner_node.facing_direction)
+		scale.x = float(_sprint.pose(visible_height).axis) * get_parent().scale.x if _sprint.active else 1.0
 	if GameManager.game_state == "PLAYING":
 		var cycle_distance := AN_WALK_CYCLE_DISTANCE if character_id == "an" else STAFF_WALK_CYCLE_DISTANCE
 		_phase += distance/cycle_distance if _walking else delta*0.6
 	if character_id=="an":rotation=0.0
 	queue_redraw()
 
+func _physics_process(delta: float) -> void:
+	if _security == null or not is_instance_valid(_owner_node): return
+	var distance := absf(_owner_node.global_position.x-_previous_x)
+	_previous_x = _owner_node.global_position.x
+	if GameManager.is_world_input_allowed():
+		var travel := distance if distance < 250.0 else 0.0
+		_security.advance(delta, _walking or travel > 0.01, security_running, travel)
+	queue_redraw()
+
 func get_render_pose() -> Dictionary:
 	if _cleaner_art != null:
 		return _cleaner_art.pose(visible_height)
+	if _security != null: return _security.pose(visible_height)
+	if _sprint != null and _sprint.active and not cleaning_active: return _sprint.pose(visible_height)
 	var frame := -1 if _walking else _stationary_staff_frame()
 	if _refreshed != null and frame < 9:
 		return _refreshed.pose(_walking, _phase, visible_height, cleaning_active)
@@ -142,7 +182,10 @@ func _draw() -> void:
 	elif cleaning_active and character_id=="an":
 		_draw_cleaning_mesh(pose)
 	else:
+		if _security != null and pose.get("axis",1) < 0:
+			draw_set_transform(Vector2.ZERO,0.0,Vector2(-1,1))
 		draw_texture_rect_region(pose["texture"],pose["destination"],pose["source"])
+		draw_set_transform(Vector2.ZERO)
 
 func cleaning_vertex(uv: Vector2, destination: Rect2) -> Vector2:
 	# Deform the existing hand/mop portion only. Face, original colors and feet

@@ -805,11 +805,13 @@ func _update_escape_guard() -> void:
 		_escape_guard.z_index = 2
 		var art := preload("res://scenes/character_visual.gd").new()
 		art.character_id = "security"
+		art.name = "Artwork"
+		art.security_running = true
 		_escape_guard.add_child(art)
 		add_child(_escape_guard)
 	var x: float = GameManager.escape_view().guard_x
 	_escape_guard.global_position = Vector2(x, player.global_position.y)
-	_escape_guard.scale.x = 1.0 if player.global_position.x >= x else -1.0
+	_escape_guard.get_node("Artwork").set_facing(1 if player.global_position.x >= x else -1)
 
 
 static func validate_escape_position(floor_index: int, x: float, y: float, snapshot: Dictionary) -> bool:

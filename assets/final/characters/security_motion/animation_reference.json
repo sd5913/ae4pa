@@ -1,0 +1,206 @@
+{
+  "version": 2,
+  "frame_size": [
+    512,
+    512
+  ],
+  "atlas_grid": [
+    4,
+    2
+  ],
+  "atlas_size": [
+    2048,
+    1024
+  ],
+  "transparent": true,
+  "pivot": [
+    256,
+    464
+  ],
+  "root_motion": false,
+  "clips": {
+    "walk_right": {
+      "fps": 4,
+      "loop": true,
+      "atlas": "walk_right_v2.png",
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frame_size": [
+        384,
+        512
+      ],
+      "mirror_x": false,
+      "atlas_size": [
+        1536,
+        1024
+      ],
+      "pivot": [
+        192,
+        445
+      ]
+    },
+    "walk_left": {
+      "fps": 4,
+      "loop": true,
+      "atlas": "walk_right_v2.png",
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frame_size": [
+        384,
+        512
+      ],
+      "mirror_x": true,
+      "atlas_size": [
+        1536,
+        1024
+      ],
+      "pivot": [
+        192,
+        445
+      ]
+    },
+    "walk_turn_rtl": {
+      "loop": false,
+      "durations_ms": [
+        90,
+        110,
+        100,
+        100,
+        140,
+        100,
+        100,
+        80
+      ],
+      "atlas": "walk_turn_rtl.png",
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "walk_turn_ltr": {
+      "loop": false,
+      "durations_ms": [
+        90,
+        110,
+        100,
+        100,
+        140,
+        100,
+        100,
+        80
+      ],
+      "atlas": "walk_turn_ltr.png",
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "run_right": {
+      "fps": 10,
+      "loop": true,
+      "atlas": "run_right.png",
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "run_left": {
+      "fps": 10,
+      "loop": true,
+      "atlas": "run_left.png",
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "run_turn_rtl": {
+      "loop": false,
+      "durations_ms": [
+        70,
+        90,
+        120,
+        100,
+        140,
+        100,
+        90,
+        70
+      ],
+      "atlas": "run_turn_rtl.png",
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "run_turn_ltr": {
+      "loop": false,
+      "durations_ms": [
+        70,
+        90,
+        120,
+        100,
+        140,
+        100,
+        90,
+        70
+      ],
+      "atlas": "run_turn_ltr.png",
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "locomotion_clock": "physics distance: walk56px/cycle; run140px/cycle"
+}

@@ -1,0 +1,153 @@
+{
+  "source": "Git index canonical bytes after EOL normalization",
+  "files": [
+    {
+      "path": "assets/final/characters/security_motion/animation_reference.json",
+      "sha256": "0c9a5fd6fb226fa0ee54b82bc1bd061cb79b09d476c03406c341035c00865f28"
+    },
+    {
+      "path": "assets/final/characters/security_motion/run_left.png",
+      "sha256": "1873f55ff481cf0de1bc8e84e627eca1c834edaca3718190a0aba5ad03f1d0c2"
+    },
+    {
+      "path": "assets/final/characters/security_motion/run_left.png.import",
+      "sha256": "e3d8ff8b0a34dd01f4992362cd4a2407f48220889ff5a01588cb6cb96393bcff"
+    },
+    {
+      "path": "assets/final/characters/security_motion/run_right.png",
+      "sha256": "a303fee7cf1f2478a4eaf49d38378f0eda040a022beef00dd3e90385b2e9f4b5"
+    },
+    {
+      "path": "assets/final/characters/security_motion/run_right.png.import",
+      "sha256": "cb26777a264d1f299232ed58965bfc1ab6cfc56e5e36a916ac99e9977969d36c"
+    },
+    {
+      "path": "assets/final/characters/security_motion/run_turn_ltr.png",
+      "sha256": "299c3f2f4f6e63c80504ae14c49e2a0fd79669aa555b51eed44501ee72b09e09"
+    },
+    {
+      "path": "assets/final/characters/security_motion/run_turn_ltr.png.import",
+      "sha256": "6c315176c1e9018a93fcd195e2ca1f0377e55736dd5400a25e330586e791d78b"
+    },
+    {
+      "path": "assets/final/characters/security_motion/run_turn_rtl.png",
+      "sha256": "354445a859c571c14020b1d700d39331864f590a821e016932a57638f2462ebe"
+    },
+    {
+      "path": "assets/final/characters/security_motion/run_turn_rtl.png.import",
+      "sha256": "635ed93dd02e4cd299357ab7e4d0e28923f80dfa1dbc27e24d0a7a68715954ea"
+    },
+    {
+      "path": "assets/final/characters/security_motion/walk_right_v2.png",
+      "sha256": "0871e1cd5cc4149562d8d87b319e28f3ccf088ba22be0efde890355093f56cc4"
+    },
+    {
+      "path": "assets/final/characters/security_motion/walk_right_v2.png.import",
+      "sha256": "fab94e6a5874e1e625da64259d1b8d329f0a5f3701addd8ceb40cec5ede0be74"
+    },
+    {
+      "path": "assets/final/characters/security_motion/walk_turn_ltr.png",
+      "sha256": "aa3f69a474a45ef7109de5f74add18a284b8d818f8e4fc76e3e08f00f7816fd5"
+    },
+    {
+      "path": "assets/final/characters/security_motion/walk_turn_ltr.png.import",
+      "sha256": "1ebb1cfe960b3db015f2b56c94ebce5b4526d0a57f0b93ac7ab1029d396b7bd0"
+    },
+    {
+      "path": "assets/final/characters/security_motion/walk_turn_rtl.png",
+      "sha256": "0a481daa6db919f88a6756b22687a5ab69823e922102e0131dc850eb0a9f7511"
+    },
+    {
+      "path": "assets/final/characters/security_motion/walk_turn_rtl.png.import",
+      "sha256": "45be1da94cddc586e9e745aadb7a5a2825d0caee3aca9601b670d49b04927f06"
+    },
+    {
+      "path": "assets/final/characters/sprint/carol_run_right_8frames_v6.png",
+      "sha256": "6135183b5cc788764bd52fd007b3688d12d12d2de1fee459026ed7a584624f02"
+    },
+    {
+      "path": "assets/final/characters/sprint/carol_run_right_8frames_v6.png.import",
+      "sha256": "a3ab8501ff232c42008bca1b6c9303476c42bfe59e7e5eb45315ff7a722b7809"
+    },
+    {
+      "path": "assets/final/characters/sprint/terese_jog_right_8frames_v2.png",
+      "sha256": "8dc50624465d33e85a2178074390db659a7983c97baa5cee02f7a09a53bd25cd"
+    },
+    {
+      "path": "assets/final/characters/sprint/terese_jog_right_8frames_v2.png.import",
+      "sha256": "533a243530cc2c171fbffabf994f90dcf488032e26c443d8f2a169db00ed35f4"
+    },
+    {
+      "path": "assets/final/characters/sprint/terese_jog_stop_turn_r2l_8frames_v1.png",
+      "sha256": "77d41a50e3e7743cec4098fb199f7e4ae0b28a9673b37223dab3636d9f090556"
+    },
+    {
+      "path": "assets/final/characters/sprint/terese_jog_stop_turn_r2l_8frames_v1.png.import",
+      "sha256": "ec44b22e9bcecd9600dd2835c1fb192dc9f447cb1588d4805a0b54ecb1a5dbd8"
+    },
+    {
+      "path": "scenes/character_visual.gd",
+      "sha256": "e6dfe5efcd80fab657f92a14010c807e85cdafa4a3c0a97f88d55f2457e79e77"
+    },
+    {
+      "path": "scenes/levels/floor.gd",
+      "sha256": "db160a9b5ad3b23ea8b727a8d4a7b7644436a4cac718d8a782d043dfcb3cf688"
+    },
+    {
+      "path": "scenes/persica_follower.gd",
+      "sha256": "7788064d035a48b3035ee8aa8a4a5a1f522fbe442f50c340a888d701b82a583b"
+    },
+    {
+      "path": "scenes/player/player.gd",
+      "sha256": "075211e77ce556980991ddc2ea6285c12089922b24e890b3199b6914e7241c97"
+    },
+    {
+      "path": "scenes/security_motion.gd",
+      "sha256": "a50c609dcdaeb0c5abae7461e984774afc45fa8495df700b8cfc1f6c608a7145"
+    },
+    {
+      "path": "scenes/security_motion.gd.uid",
+      "sha256": "0cba96321f476c9e69029fd20148fa02489442fba550e0bb2770d6998fe1727d"
+    },
+    {
+      "path": "scenes/sprint_motion.gd",
+      "sha256": "a5a2205b7876eab1bfe6cda69036fa84aafeb66d5d1db239d6bf5b81e05bf032"
+    },
+    {
+      "path": "scenes/sprint_motion.gd.uid",
+      "sha256": "9025ae5b1b636b6a1078af20c481f9054becd7849cbe28b33cf773d1da63f391"
+    },
+    {
+      "path": "scenes/staff/staff.gd",
+      "sha256": "8e68429d7f86a0d08e710cd87ed5315d516f505eb615cec14f3aa218c12d8912"
+    },
+    {
+      "path": "scenes/tests/core/security_render_clock_smoke.gd",
+      "sha256": "02977f45add7e5194ae86a8b0b14c6ed91cde3a3a37c2700442066e24fcafc8e"
+    },
+    {
+      "path": "scenes/tests/core/security_render_clock_smoke.gd.uid",
+      "sha256": "97b95212a5e2267b4e85d1365b423ad1a2806f1fffc9c8138fc85e80d90a8f2d"
+    },
+    {
+      "path": "scenes/tests/staff/staff_floor_ownership_smoke.gd",
+      "sha256": "0490df28372c8eafd6932a809e25f3c6482a0f9aecfa1b03d57811d096479ce1"
+    },
+    {
+      "path": "scenes/tests/ui/security_motion_review.gd",
+      "sha256": "e50ebb0cef9237aa34b45f32a50fc2010bc04f84044b072f5f960a0fcf3ce270"
+    },
+    {
+      "path": "scenes/tests/ui/security_motion_review.gd.uid",
+      "sha256": "36339c07bb778fba5aef29e6dce42d824426d80fe5924bf52eab050771512f67"
+    },
+    {
+      "path": "scenes/tests/ui/sprint_animation_review.gd",
+      "sha256": "1d22a0a713c939abbcc92ec3c4bc0b3f4627ef0d243606b84238e86d40b241ed"
+    },
+    {
+      "path": "scenes/tests/ui/sprint_animation_review.gd.uid",
+      "sha256": "dca7cc92124fb21aadf8851734ada88c0278c05c3beca150d0ffd18762332a87"
+    }
+  ]
+}

@@ -44,6 +44,10 @@ func _physics_process(delta: float) -> void:
 		visual.scale.x = float(facing_direction)
 
 
+func is_running() -> bool:
+	return is_moving and stamina.running and not _movement_locked and GameManager.is_world_input_allowed()
+
+
 func set_walk_bounds(left_x: float, right_x: float) -> void:
 	assert(left_x <= right_x, "Player walk bounds must be ordered left to right.")
 	_left_bound = left_x

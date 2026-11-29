@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Node not found: "StaffRoot/PatrolSlot/Staff" (relative to "/root/@Node2D@2/Floor4").
+   at: get_node (scene/main/node.cpp:1975)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://scenes/tests/staff/staff_floor_ownership_smoke.gd:81)
+SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'null instance'.
+   at: _check_staff_route (res://scenes/tests/staff/staff_floor_ownership_smoke.gd:37)
+   GDScript backtrace (most recent call first):
+       [0] _check_staff_route (res://scenes/tests/staff/staff_floor_ownership_smoke.gd:37)
+       [1] _run (res://scenes/tests/staff/staff_floor_ownership_smoke.gd:81)
+STAFF_FLOOR_OWNERSHIP: PASS
