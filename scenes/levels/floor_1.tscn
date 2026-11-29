@@ -40,7 +40,7 @@ cleaner_walk_speed = 34.0
 patrol_enabled = true
 
 [node name="CleanerSlot" type="Marker2D" parent="StaffRoot" index="1"]
-position = Vector2(2645, 560)
+position = Vector2(2765, 560)
 metadata/card_id = "CLEANER"
 
 [node name="Staff" parent="StaffRoot/CleanerSlot" instance=ExtResource("2_staff")]
@@ -50,7 +50,7 @@ requires_task_eligibility = true
 steal_radius = 95.0
 rear_steal_radius = 145.0
 show_theft_footprint = false
-cleaner_walk_distance = 470.0
+cleaner_walk_distance = 250.0
 cleaner_walk_speed = 88.0
 
 [node name="ManagerSlot" type="Marker2D" parent="StaffRoot" index="2"]

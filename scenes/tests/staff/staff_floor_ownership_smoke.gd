@@ -75,7 +75,7 @@ func _run() -> void:
 			_expect(not guard.is_reward_available(),"Owned security card cannot respawn")
 	var first_floor := host.get_child(0)
 	await _check_1f_theft_reach(first_floor)
-	_check_staff_route(first_floor.get_node("StaffRoot/CleanerSlot/Staff"), 2645.0, 3115.0, "1F cleaner")
+	_check_staff_route(first_floor.get_node("StaffRoot/CleanerSlot/Staff"), 2765.0, 3015.0, "1F cleaner")
 	game._load_floor(4)
 	await process_frame
 	_check_staff_route(host.get_child(0).get_node("StaffRoot/PatrolSlot/Staff"), 1420.0, 1670.0, "4F patrol")

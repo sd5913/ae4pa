@@ -111,7 +111,7 @@ func _show_beat() -> void:
 		if event is InputEventKey:
 			key = OS.get_keycode_string(event.physical_keycode if event.physical_keycode else event.keycode)
 			break
-	_surface.present_character_beat("CAROL", text.replace("{switch_key}",key))
+	_surface.present_revision_beat({"speaker": "Carol", "text": text.replace("{switch_key}",key), "portrait": true, "expression": "气笑了"})
 	_surface.mute_world_prompts()
 	_record_history.call_deferred(_index,_history_serial,key)
 
