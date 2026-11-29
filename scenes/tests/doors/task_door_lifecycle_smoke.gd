@@ -176,25 +176,13 @@ func run() -> void:
 	floor_node.player.global_position.x = hat.global_position.x
 	for i in range(10): scheduler._process(10)
 	check(hat.door_state == "CLOSED", "Completed302 remains closed on return")
-	# Tasks04/05 are not enabled in this revision. Supply explicit future-state
-	# fixtures only to verify the common scheduler policy, never claim gameplay.
+	# Upper-floor visuals reuse door components but do not run the old task scheduler.
 	for pair in [[4, "403", "TASK_04_PATROL"], [5, "501", "TASK_05_EXIT"]]:
 		game._load_floor(pair[0])
 		bind_floor()
 		var door: Node2D = floor_node.get_node("DoorRoot/Room" + pair[1] + "/Door")
-		check(not load("res://scenes/doors/v4_door_catalog.gd").FIRST.has(pair[1]), "Later task room is not duplicate first teaching")
-		game.current_task_id = pair[2]
-		game.task_status = "ACTIVE"
-		floor_node.player.global_position.x = door.global_position.x
-		scheduler._process(100)
-		check(door.door_state == "CLOSED", "Future active task room stays closed: " + pair[1])
-		game.task_status = "READY_TO_SUBMIT"
-		scheduler._process(0)
-		check(door.door_state == "OPEN", "Future delivery opens room: " + pair[1])
-		game._completed_task_ids.append(pair[2])
-		game.task_status = "COMPLETED"
-		for i in range(10): scheduler._process(10)
-		check(door.door_state == "CLOSED", "Completed task never reopens: " + pair[1])
+		check(door.door_mode == "NORMAL" and not scheduler.is_processing(), "escape door replaces the old story task: " + pair[1])
+		check(not game.can_offer_task(pair[2]), "legacy task cannot be offered: " + pair[2])
 	dialogue.queue_free()
 	host.queue_free()
 	await process_frame

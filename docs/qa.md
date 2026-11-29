@@ -529,3 +529,10 @@ main@67c27fd8之上的本地分支work/story-chapter-cues-20261127：新增五�
 2026-11-28 罩层浓度追加：棕色染层由18%–26%提高到35%–45%，继续保留场景色相。仅材质参数变化，Compatibility双语三尺寸84幅复查退出0。见[最新不透明度记录](qa_evidence/animated_chapters_20261128/color_revision/README.md)。
 
 2026-11-28 报幕发布接力：用户已授权提交、push及合入main。本次只发布报幕，人物放大8%和其他候选美术仍独立保留本地。已移除人物尺寸增量后复测确切暂存候选：四项功能及中英三尺寸84幅Compatibility检查全部退出0。[发布候选、指纹、复核范围与日志](qa_evidence/animated_chapters_20261128/publish/README.md)。最终远端CI和合并状态以本次PR为准。
+
+## 新版 4F／5F 逃脱验收
+
+- `escape_state_smoke.gd` 验证时钟、同层相邻房间不同种、每次核验的举报与重进扣时、追捕和重试状态。
+- `full_mainline_escape_smoke.gd` 从正常新局跑到真实 309 和 EXIT，并验证核验、追捕、重试及单据。B 的员工室交付前使用测试审批点，真人验收仍需走正式 5F 员工室。
+- `memory_cross_process_smoke.gd` 独立保存和读取，覆盖逃脱中时钟、追捕、单据、住客分配、非法位置与旧档迁移。
+- 真人确认记录 150 秒总时限、每次错证核验扣 10 秒、175 场景单位/秒追兵和 4 秒转层缓冲，重点测 5F 向左折返后是否仍能合理脱身。

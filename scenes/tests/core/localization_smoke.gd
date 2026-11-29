@@ -143,6 +143,9 @@ func _run() -> void:
 	_check(FileAccess.get_file_as_bytes(story_progress_path) == story_progress,
 		"Locale changes leave the story progress file intact")
 	DirAccess.remove_absolute(story_progress_path)
+	main._show_menu()
+	# Let the audio mixer retire stopped playback before quitting the test process.
+	await create_timer(0.15).timeout
 	_finish()
 
 

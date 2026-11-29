@@ -8,6 +8,11 @@ const STATUS_NAMES: Dictionary = {
 
 
 func _refresh_task_display() -> void:
+	var escape: Dictionary = GameManager.escape_view()
+	if escape.active and GameManager.current_floor >= 4:
+		_apply_task_view({"status": "ACTIVE", "name": "逃离旅馆", "remaining_time": escape.remaining}, tr(GameManager.get_story_objective()))
+		if escape.chase: _apply_task_display(tr(GameManager.get_story_objective()), tr("保安追捕中"))
+		return
 	var view: Dictionary = GameManager.get_task_view()
 	var status: String = view["status"]
 	var objective: String = "前往前台与经理交谈"

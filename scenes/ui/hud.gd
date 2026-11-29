@@ -25,6 +25,7 @@ const ACTIVE_COLOR := Color(0.97, 0.72, 0.39)
 @onready var _active_markers: Array[Label] = [%SlotAActive, %SlotBActive]
 var _notice_source: Label
 var _last_notice := ""
+var _ambient_dialogue := ""
 
 var _last_task_display := ""
 
@@ -148,7 +149,20 @@ func _next_objective(completed_id: String) -> String:
 	return tr("后续目标待主线接口提供")
 
 
+func set_ambient_dialogue(message: String) -> void:
+	if message == _ambient_dialogue: return
+	_ambient_dialogue = message
+	_last_notice = ""
+	set_notice(_notice_source.text if is_instance_valid(_notice_source) else "")
+
+
 func set_notice(message: String) -> void:
+	if not _ambient_dialogue.is_empty():
+		_notice.text = _ambient_dialogue
+		_notice.tooltip_text = _ambient_dialogue
+		_notice_key.text = ""
+		_notice.custom_minimum_size.x = 0.0
+		return
 	message = TaskUiText.notice_for_display(message)
 	var view: Dictionary = GameManager.get_task_view()
 	var cache_key := message + str(view.get("status")) + str(view.get("step")) + CardManager.active_card

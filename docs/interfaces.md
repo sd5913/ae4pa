@@ -811,3 +811,9 @@ D新工具栏bag_requested与I键进入同一A入口，均检查floor.get_identi
 D 的适配合同是实际节点 `MenuLayer/MainMenu/MemoryUI.configure_backend(service)`，数据方法为 `list_memory_slots()`、`can_save_memory()`、`save_memory(slot_id)`、`load_memory(slot_id)`。返回成功代表完整原子磁盘提交或整世界恢复已经完成；未配置服务、预检失败、CG／模态中或任何子模块不支持该版本时禁止成功。自动保存只从任务接受提交、任务交付、楼层载入完成、309 救援与唯一 follower 建立后的稳定事件触发。
 
 存档槽在 `user://memory` 下把通过回读校验的临时文件重命名为未占用的版本文件。以前的主档和备份均保留，读取优先采用最新有效版本，回退时标记 `recovered_from_backup`。临时文件不参与读取。重试检查点同时验证任务、访问楼层、遇怪记录与关卡安全点。双槽已装备且教学未看过时，读档后重新排队播放。
+
+## 新版 4F／5F 逃脱接口
+
+- `GameManager.escape_view()` 返回 `active`、`remaining`、`chase`、`form`、`guard_x`、`grace`。单据阶段 0／1／2 表示未领／已领／已批。HUD 和楼层只读取，楼层通过 GameManager 请求变化。
+- 5F 正式接入时，B 提供 `Interactions/EscapeApprovalPoint`（Node2D 或 Marker2D，玩家脚底同一行走线）。A 的楼层 E 路由负责距离校验、经理身份校验和结算；审批节点无需另监听 E。未配置审批节点的试玩场景会在领取时自动批准，旧的已领未批试玩档也会补批。员工室如延伸至默认左界外，请在 `Interactions/EscapeRoomLeft` 放置玩家脚底可到达的最左点，并与 A 核对相机及追兵路径。
+- 逃脱进度保存在游戏快照的 `escape`；槽和前段任务检查点继续沿用原版本。旧 4F／5F 快照迁到 4F 入口。旧 403／501 ID 保留供识别存档。逃脱存档还记录当前已核验的门，读回同一位置不会重复扣时；离开再进入才重新核验。

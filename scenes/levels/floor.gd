@@ -9,6 +9,13 @@ signal task_offer_requested(task_id: String)
 signal task_dialogue_requested(task_id: String)
 signal task_reminder_requested(task_id: String)
 signal rescue_open_requested()
+signal card_acquired(card_id: String)
+
+const EscapeRun = preload("res://scripts/escape_run.gd")
+const ESCAPE_GATE_DISTANCE := 104.0
+const ESCAPE_REVEAL_DISTANCE := 275.0
+const ESCAPE_FORM_RADIUS := 54.0
+var _escape_guard: Node2D
 
 const CARD_NAMES: Dictionary = {"SECURITY": "保安", "CLEANER": "保洁", "MANAGER": "经理"}
 const STAFF_TARGET_IDS: Dictionary = {"CLEANER": "STAFF_CLEANER_1F", "SECURITY": "STAFF_SECURITY_1F", "MANAGER": "STAFF_MANAGER_1F"}
@@ -43,8 +50,9 @@ func _ready() -> void:
 	add_to_group("current_identity_observer")
 	CardManager.set_identity_change_guard(Callable(self, "get_identity_change_block_reason"))
 	player.global_position = $SpawnPoint.global_position
-	player.set_walk_bounds(64.0, corridor_width - 64.0)
+	player.set_walk_bounds(_left_walk_bound(), corridor_width - 64.0)
 	var camera: Camera2D = player.get_node("Camera2D")
+	camera.limit_left = roundi(_left_walk_bound() - 64.0)
 	camera.limit_right = roundi(corridor_width)
 	camera.reset_smoothing()
 	for slot: Node2D in $StaffRoot.get_children():
@@ -88,7 +96,6 @@ func _process(delta: float) -> void:
 	_refresh_component_eligibility()
 	_try_offer_task_02()
 	_try_offer_task_03()
-	_try_offer_late_tasks()
 	_try_offer_tutorials()
 	_resolve_known_card_encounter()
 	if is_instance_valid(_held_staff):
@@ -128,9 +135,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	_needs_e_release = true
 	if target["kind"] == "EXIT":
 		if not GameManager.request_escape():
-			_emit_notice("消防出口尚未获准：先救出Terese，并完成403巡房与501离店单交付。")
+			_emit_notice(GameManager.get_escape_exit_notice())
+	elif target["kind"] == "ESCAPE_PICKUP":
+		if GameManager.interact_escape_form(false) and GameManager.escape_view().form == 1:
+			_emit_notice("已领取空白离店单。请到本层员工室批准。")
+	elif target["kind"] == "ESCAPE_APPROVAL":
+		if not GameManager.interact_escape_form(true):
+			_emit_notice("请先领取离店单，并切换为当前经理身份。")
 	elif target["kind"] == "STAIR":
-		if floor_selection_requested.has_connections():
+		if floor_number == 4:
+			GameManager.request_floor_travel(target["floor"])
+		elif floor_selection_requested.has_connections():
 			floor_selection_requested.emit()
 		else:
 			GameManager.request_floor_travel(target["floor"])
@@ -190,6 +205,12 @@ func get_interaction_target_id() -> String:
 
 func _choose_interaction_target() -> Dictionary:
 	var candidates: Array[Dictionary] = []
+	if floor_number == 5:
+		var form: int = GameManager.escape_view().form
+		if form == 0 and is_at_escape_form_point(false):
+			candidates.append({"id": "ESCAPE_FORM", "kind": "ESCAPE_PICKUP", "priority": 0, "distance": 0.0})
+		elif form < 2 and is_at_escape_form_point(true):
+			candidates.append({"id": "ESCAPE_APPROVAL", "kind": "ESCAPE_APPROVAL", "priority": 0, "distance": 0.0})
 	if floor_number == 5 and player.global_position.distance_to(exit_point.global_position) <= 70.0:
 		candidates.append({"id": "EXIT_5F", "kind": "EXIT", "priority": 2, "distance": player.global_position.distance_to(exit_point.global_position)})
 	if floor_number == 3 and has_node("Interactions/RescuePoint") and absf(player.global_position.x - $Interactions/RescuePoint.global_position.x) <= 70.0:
@@ -214,7 +235,7 @@ func _choose_interaction_target() -> Dictionary:
 			var target_id: String = staff.target_id
 			candidates.append({"id": target_id, "kind": "STAFF", "node": staff, "priority": 1 if GameManager.is_interaction_allowed(target_id) else 3, "distance": absf(player.global_position.x - staff.global_position.x)})
 	for destination: int in [floor_number - 1, floor_number + 1]:
-		if destination < 1 or destination > 5:
+		if destination < 1 or destination > 5 or (floor_number >= 4 and not GameManager.get_available_floors().has(destination)):
 			continue
 		var upstairs := destination > floor_number
 		if is_player_at_stair(upstairs):
@@ -349,7 +370,7 @@ func _on_modal_changed() -> void:
 	_refresh_component_eligibility()
 	_needs_e_release = _needs_e_release or Input.is_action_pressed("interact")
 	for door: Node2D in _doors:
-		door.set_physics_process(GameManager.is_world_input_allowed())
+		door.set_physics_process(floor_number < 4 and GameManager.is_world_input_allowed())
 	_apply_task_route() # Refresh work/staff eligibility after the task modal closes.
 
 
@@ -358,17 +379,12 @@ func _on_state_changed(state: String) -> void:
 		_cancel_held_interaction()
 	_refresh_component_eligibility()
 	for door: Node2D in _doors:
-		door.set_physics_process(GameManager.is_world_input_allowed())
+		door.set_physics_process(floor_number < 4 and GameManager.is_world_input_allowed())
 
 
 func _on_identity_changed(_action: String) -> void:
 	_cancel_held_interaction()
 	_resolve_known_card_encounter()
-	if floor_number == 4 and GameManager.current_task_id == GameManager.TASK_04_ID and absf(player.global_position.x - $DoorRoot/Room403.global_position.x) <= 120.0:
-		if GameManager.task_status == "ACTIVE":
-			_emit_notice("403需要巡房记录；换证不会放行。先取得记录，再回门前按E交付。")
-		elif GameManager.task_status == "READY_TO_SUBMIT":
-			_emit_notice("巡房记录已取得，在403按E交付；不需要切换身份。")
 
 
 func _exit_tree() -> void:
@@ -435,13 +451,7 @@ func _apply_task_route() -> void:
 	if floor_number == 3 and not GameManager.get_completed_task_ids().has(GameManager.TASK_03_ID):
 		if GameManager.current_task_id != GameManager.TASK_03_ID or GameManager.task_status not in ["ACTIVE", "READY_TO_SUBMIT"]:
 			right_bound = minf(right_bound, $DoorRoot/Room302.global_position.x - 112.0)
-	for task_id: String in GameManager.LATE_TASKS:
-		var definition := GameManager.get_task_definition(task_id)
-		if floor_number != definition["offer_floor"] or GameManager.get_completed_task_ids().has(task_id): continue
-		var room: Node2D = get_node("DoorRoot/Room" + definition["room_id"])
-		var accepted := GameManager.current_task_id == task_id and GameManager.task_status in ["ACTIVE", "READY_TO_SUBMIT"]
-		right_bound = minf(right_bound, room.global_position.x - (24.0 if accepted else 112.0))
-	player.set_walk_bounds(64.0, right_bound)
+	player.set_walk_bounds(_left_walk_bound(), minf(right_bound, _escape_right_bound()) if floor_number >= 4 else right_bound)
 	if has_node("Interactions/Task01Barrier"):
 		$Interactions/Task01Barrier.visible = not GameManager.get_world_flags().get("passage_201_unlocked", false)
 	if has_node("Interactions/Task02Barrier"):
@@ -467,6 +477,8 @@ func get_identity_restriction_room() -> String:
 
 
 func get_identity_change_block_reason(apply_checker_penalty: bool = true) -> String:
+	if floor_number >= 4:
+		return "ESCAPE_GATE_ZONE" if not get_escape_gate_at_player().is_empty() else ""
 	var restricted_room := get_identity_restriction_room()
 	if not restricted_room.is_empty():
 		var checker: Node = get_node_or_null("DoorRoot/Room" + restricted_room + "/Door")
@@ -515,18 +527,15 @@ func _setup_doors() -> void:
 			door.door_mode = "STORY" # Later independent309 task, never a second first tutorial.
 			door.task_id = GameManager.TASK_03_ID
 			door.monster_type = "HAT"
-		for task_id: String in GameManager.LATE_TASKS:
-			var definition := GameManager.get_task_definition(task_id)
-			if room == definition["room_id"]:
-				door.door_mode = "STORY"
-				door.task_id = task_id
-				door.monster_type = definition["monster"]
 		# Coordinated production floors; old standalone component adapters keep their API.
 		door.managed_cycle = true
 		slot.set_meta("monster_type",door.monster_type)
 		slot.add_child(door)
 		door.set_managed_state("CLOSED")
 		door.setup(player)
+		if floor_number >= 4:
+			door.set_process(false)
+			door.set_physics_process(false)
 		door._last_managed_x = player.global_position.x
 		door.rule_violated.connect(_on_door_violation.bind(door))
 		if door.door_mode == "STORY":
@@ -544,6 +553,10 @@ func _setup_doors() -> void:
 		elif has_node("Floor5Art"):
 			$Floor5Art.bind_door(room,door)
 	add_child(scheduler)
+	if floor_number >= 4:
+		scheduler.set_process(false)
+		if floor_number == 5:
+			_add_caption($Interactions/EscapeFormPickup, tr("离店单须经本层员工室批准 · E 领取" if has_escape_approval_point() else "E 领取并批准离店单"), -160.0)
 	GameManager.monster_encounter_requested.connect(_on_monster_encounter)
 
 
@@ -617,18 +630,6 @@ func _try_offer_followup(task_id: String) -> void:
 		task_dialogue_requested.emit(task_id)
 	else:
 		GameManager.offer_task(task_id) # Explicit core adapter; F5 uses real task dialogue.
-
-
-func _try_offer_late_tasks() -> void:
-	if not GameManager.is_world_input_allowed(): return
-	for task_id: String in GameManager.LATE_TASKS:
-		if not GameManager.can_offer_task(task_id): continue
-		var definition := GameManager.get_task_definition(task_id)
-		var room: Node2D = get_node_or_null("DoorRoot/Room" + definition["room_id"])
-		if room == null or absf(player.global_position.x - room.global_position.x) > 120.0: continue
-		if GameManager.get_pending_monster_encounter().is_empty():
-			GameManager.request_monster_encounter(definition["room_id"], definition["monster"], "STORY_TASK")
-		_try_offer_followup(task_id)
 
 
 func _resolve_known_card_encounter() -> void:
@@ -745,6 +746,85 @@ func is_player_at_stair(upstairs: bool) -> bool:
 	return player_x >= interaction_range.x and player_x <= interaction_range.y
 
 
+func get_escape_gate_at_player() -> String:
+	if floor_number < 4: return ""
+	var x := player.global_position.x
+	for door: Node2D in _doors:
+		if absf(x - door.global_position.x) <= ESCAPE_GATE_DISTANCE + 2.0:
+			return door.room_id
+	return ""
+
+
+func has_escape_approval_point() -> bool:
+	return get_node_or_null("Interactions/EscapeApprovalPoint") is Node2D
+
+
+func is_at_escape_form_point(approval: bool) -> bool:
+	var path := "Interactions/EscapeApprovalPoint" if approval else "Interactions/EscapeFormPickup"
+	var point: Node2D = get_node_or_null(path)
+	return point != null and player.global_position.distance_to(point.global_position) <= ESCAPE_FORM_RADIUS
+
+
+func _left_walk_bound() -> float:
+	var point: Node2D = get_node_or_null("Interactions/EscapeRoomLeft") if floor_number == 5 else null
+	return point.position.x if point != null else 64.0
+
+
+func _escape_right_bound() -> float:
+	var result := corridor_width - 64.0
+	for door: Node2D in _doors:
+		if not GameManager.escape_room_passed(door.room_id):
+			result = minf(result, door.global_position.x - ESCAPE_GATE_DISTANCE)
+	return result
+
+
+func _physics_process(delta: float) -> void:
+	if floor_number < 4 or GameManager.current_floor != floor_number: return
+	var view: Dictionary = GameManager.escape_view()
+	if not view.active: return
+	var right_edge := _escape_right_bound()
+	for door: Node2D in _doors:
+		var visible_resident := absf(player.global_position.x - door.global_position.x) <= ESCAPE_REVEAL_DISTANCE
+		door.set_managed_state("OPEN" if visible_resident else "CLOSED")
+	player.set_walk_bounds(_left_walk_bound(), right_edge)
+	if not GameManager.is_world_input_allowed(): return
+	GameManager.check_escape_gate(get_escape_gate_at_player())
+	if view.chase:
+		GameManager.advance_escape_guard(delta, self)
+		_update_escape_guard()
+	var pickup := get_node_or_null("Interactions/EscapeFormPickup")
+	if pickup != null: pickup.visible = view.form == 0
+
+
+func _update_escape_guard() -> void:
+	if _escape_guard == null:
+		_escape_guard = Node2D.new()
+		_escape_guard.name = "EscapeGuard"
+		_escape_guard.z_index = 2
+		var art := preload("res://scenes/character_visual.gd").new()
+		art.character_id = "security"
+		_escape_guard.add_child(art)
+		add_child(_escape_guard)
+	var x: float = GameManager.escape_view().guard_x
+	_escape_guard.global_position = Vector2(x, player.global_position.y)
+	_escape_guard.scale.x = 1.0 if player.global_position.x >= x else -1.0
+
+
+static func validate_escape_position(floor_index: int, x: float, y: float, snapshot: Dictionary) -> bool:
+	var scene: PackedScene = load("res://scenes/levels/floor_%d.tscn" % floor_index)
+	if scene == null: return false
+	var level: Node = scene.instantiate()
+	var left: float = level._left_walk_bound()
+	var valid: bool = is_equal_approx(y, CORRIDOR_PLAYER_Y) and x >= left and x <= level.corridor_width - 64.0
+	valid = valid and snapshot.guard_x >= minf(left, EscapeRun.GUARD_START) and snapshot.guard_x <= level.corridor_width
+	for marker: Node2D in level.get_node("DoorRoot").get_children():
+		if not snapshot.passed.has(str(marker.get_meta("room_number"))) and x > marker.position.x - ESCAPE_GATE_DISTANCE + 2.0:
+			valid = false
+			break
+	level.free()
+	return valid
+
+
 func _refresh_exit_hint() -> void:
 	if floor_number == 5:
 		var light := exit_point.get_node_or_null("ExitStatusLight") as ColorRect
@@ -756,12 +836,14 @@ func _refresh_exit_hint() -> void:
 			light.z_index = 20
 			light.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			exit_point.add_child(light)
-		light.color = Color("62dc8a") if GameManager.get_world_flags().get("exit_form_delivered", false) else Color("d95151")
-		exit_hint.text = "EXIT · 按E与Terese一起逃离" if GameManager.get_world_flags().get("exit_form_delivered", false) else "EXIT · 先完成501离店单交付"
+		var form: int = GameManager.escape_view().form
+		light.color = Color("62dc8a") if form == 2 else Color("d95151")
+		exit_hint.text = tr("EXIT · 按E与Terese一起逃离" if form == 2 else GameManager.get_story_objective())
 		exit_hint.visible = GameManager.is_world_input_allowed() and absf(player.global_position.x - exit_point.global_position.x) <= GameManager.STAIR_INTERACTION_RADIUS
 
 
 func _on_card_stolen(card_id: String) -> void:
+	card_acquired.emit(card_id)
 	_refresh_staff_captions()
 	_emit_notice("获得工作证：%s。已加入收藏，需手动装备。", [CARD_NAMES[card_id]])
 

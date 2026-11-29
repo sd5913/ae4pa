@@ -2804,3 +2804,66 @@ msgstr "FINAL CHAPTER"
 
 msgid "共赴长夜"
 msgstr "Into the Night, Together"
+
+msgid "带Terese从右侧楼梯前往4F。"
+msgstr "Take Terese to 4F using the stairs on the right."
+
+msgid "通过沿途核验，从右侧楼梯上5F。"
+msgstr "Pass the identity checks and take the stairs on the right to 5F."
+
+msgid "在五楼楼梯口按E领取空白离店单。"
+msgstr "Press E near the 5F stairs to pick up a blank departure form."
+
+msgid "到本层员工室，用经理身份批准离店单。"
+msgstr "Approve the departure form as the Manager in the staff room on this floor."
+
+msgid "通过走廊核验，带Terese到消防出口按E逃离。"
+msgstr "Pass the corridor checks and press E at the fire exit with Terese."
+
+msgid "先看清门里的住客，在安全处换好工作证。证件对不上，住客就会打给前台。"
+msgstr "Look at the guests and change credentials in a safe spot. A mismatch makes the guest call the front desk."
+
+msgid "%s 已向前台举报。剩余时间 −10 秒。"
+msgstr "Room %s called the front desk. Lose 10 seconds."
+
+msgid "退回核验区外，再换好工作证。"
+msgstr "Step out of the check area before changing credentials."
+
+msgid "离店单须经本层员工室批准 · E 领取"
+msgstr "The departure form needs staff room approval. Press E to pick it up."
+
+msgid "已领取空白离店单。请到本层员工室批准。"
+msgstr "Blank departure form collected. Take it to this floor's staff room."
+
+msgid "请先领取离店单，并切换为当前经理身份。"
+msgstr "Pick up the form and switch to the Manager identity first."
+
+msgid "离店单已批准。消防出口已解锁。"
+msgstr "Departure form approved. The fire exit is unlocked."
+
+msgid "逃离旅馆"
+msgstr "Escape the hotel"
+
+msgid "保安追捕中"
+msgstr "The guard is chasing you"
+
+msgid "被保安追上"
+msgstr "Caught by the guard"
+
+msgid "从四楼入口重新尝试。"
+msgstr "Try again from the 4F entrance."
+
+msgid "保留Terese、证件及住客分布，重新开始逃脱。"
+msgstr "Restart the escape with Terese, your credentials, and the same guests."
+
+msgid "等Terese跟上，再一起离开。"
+msgstr "Wait for Terese, then leave together."
+
+msgid "E 领取并批准离店单"
+msgstr "Press E to collect and approve the departure form"
+
+msgid "住客：前台吗？这儿有个证件对不上的。"
+msgstr "Guest: Front desk? Someone here has the wrong credentials."
+
+msgid "前台：收到，我让保安抓紧过去。"
+msgstr "Front desk: Understood. I’ll get security there as soon as possible."

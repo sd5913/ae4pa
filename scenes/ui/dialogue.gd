@@ -723,6 +723,10 @@ func _atlas_cell(sheet: Texture2D, face_index: int) -> AtlasTexture:
 	return atlas
 
 
+func has_visible_exterior() -> bool:
+	return _current_scene == "exterior" and _background.is_visible_in_tree()
+
+
 func _set_scene(scene_id: String, fade: bool) -> void:
 	if not BACKGROUNDS.has(scene_id):
 		return

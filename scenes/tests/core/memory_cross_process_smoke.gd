@@ -172,22 +172,23 @@ func _run_save_phase() -> void:
 	await _save_slot(3, "309 rescue after settlement")
 	_check(_game.has_friend and _floor().has_node("Persica"), "post-rescue world has its follower")
 
+	# Purpose-built upper-floor state fixtures isolate persistence from the gameplay test.
+	var run: RefCounted = _game.get("_escape")
+	run.begin()
 	await _move_floor(4)
-	await _offer_and_accept(_game.TASK_04_ID)
-	_game.remaining_time = 91.5
-	_check(_game.record_task_item_result("PATROL_RECORD", "STAFF_PATROL_4F"), "403 record is acquired but not delivered")
-	await _save_slot(4, "403 progress before delivery")
-
-	_check(_game.submit_task(_game.TASK_04_ID), "403 record delivered")
+	run.report("401")
+	run.remaining = 91.5
+	await _save_slot(4, "4F escape with one reported gate")
+	for room: String in run.ROOMS[4]: run.passed[room] = true
+	run.remaining = 0.0
+	run.enter_next_floor()
 	await _move_floor(5)
-	await _offer_and_accept(_game.TASK_05_ID)
-	if _cards.active_card != "MANAGER": _cards.switch_active()
-	_check(_game.record_work_result("EXIT_REGISTER_5F"), "501 exit form approved")
-	_check(_game.submit_task(_game.TASK_05_ID), "501 exit form delivered")
-	await _ready_for_capture()
-	_floor().get_node("Player").global_position = _floor().get_node("Interactions/ExitPoint").global_position
-	_check(_game.can_escape(), "real EXIT requirements pass after delivery")
-	await _save_slot(5, "501 delivered at real EXIT")
+	run.form = 2
+	for room: String in run.ROOMS[5]: run.passed[room] = true
+	_floor().get_node("Player").global_position = _floor().exit_point.global_position
+	_floor().get_node("Persica").snap_to_player()
+	_check(_game.can_escape(), "approved form and all gates authorize actual EXIT during chase")
+	await _save_slot(5, "5F escape chase at real EXIT")
 	_check(_service.list_memory_slots().any(func(slot): return slot.slot_id == -1 and slot.status == "VALID"), "stable progression writes the automatic slot")
 
 func _run_load_phase() -> void:
@@ -247,16 +248,35 @@ func _run_load_phase() -> void:
 	await _shot("history")
 	_ui.close_page()
 	_check(_game.has_friend and _game.current_floor == 3, "reviewing history leaves the world unchanged")
-	await _load_slot(4, "403 progress before delivery")
-	_check(_game.current_floor == 4 and _game.current_task_id == _game.TASK_04_ID and _game.task_status == "READY_TO_SUBMIT", "403 progress restores before hand-in")
-	_check(_game.get_world_flags().get("patrol_collected", false) and not _game.get_world_flags().get("patrol_delivered", false), "403 pickup and delivery remain distinct")
-	await _load_slot(5, "501 delivered at real EXIT")
-	_check(_game.current_floor == 5 and _game.current_task_id == _game.TASK_05_ID and _game.task_status == "COMPLETED", "501 completion restores")
-	_check(_game.can_escape(), "EXIT remains gated by full rescued/delivered state")
-	_game.get("_world_flags")["exit_form_delivered"] = false
-	_check(not _game.request_escape(), "EXIT refuses a missing delivery flag")
-	_game.get("_world_flags")["exit_form_delivered"] = true
-	_check(_game.request_escape() and _game.game_state == "WON", "real EXIT request wins only after restored conditions")
+	await _load_slot(4, "4F escape with one reported gate")
+	var run: RefCounted = _game.get("_escape")
+	_check(_game.current_floor == 4 and run.remaining == 91.5 and run.reported.has("401"), "4F restores timer and reports")
+	var assignments: Dictionary = run.rooms.duplicate()
+	await _load_slot(5, "5F escape chase at real EXIT")
+	run = _game.get("_escape")
+	_check(_game.current_floor == 5 and run.form == 2 and run.is_chase() and run.rooms == assignments, "5F restores chase, form and unchanged room assignments")
+	_check(_game.can_escape(), "EXIT permits a successful escape with new progress")
+	var saved_state: Dictionary = _main.capture_memory_document_state()
+	var broken := saved_state.duplicate(true)
+	broken.game.escape.passed.erase("501")
+	_check(not _main.restore_memory_document({"state": broken}), "a save beyond an unpassed gate is rejected")
+	var waiting_form := saved_state.duplicate(true)
+	waiting_form.game.escape.form = 1
+	for room: String in run.ROOMS[5]:
+		waiting_form.game.escape.passed.erase(room)
+	waiting_form.game.player.position[0] = 240.0
+	_check(_main.restore_memory_document({"state": waiting_form}), "older playtest save with unapproved form loads")
+	_check(_game.escape_view().form == 2 and _game.escape_view().remaining == 0.0, "missing approval point clears the old softlock without refilling time")
+	var legacy := saved_state.duplicate(true)
+	legacy.game.erase("escape")
+	legacy.game.current_task_id = _game.TASK_05_ID
+	legacy.game.completed_task_ids.append_array([_game.TASK_04_ID, _game.TASK_05_ID])
+	legacy.game.world_flags.merge({"patrol_delivered": true, "exit_form_approved": true, "exit_form_delivered": true}, true)
+	_check(_main.restore_memory_document({"state": legacy}), "old 5F memory migrates")
+	_check(_game.current_floor == 4 and _game.escape_view().remaining == 150.0 and _game.escape_view().form == 0 and _game.has_friend, "legacy save restarts escape at 4F without granting progress")
+	await _load_slot(5, "5F repeated load")
+	_check(_game.escape_view().remaining == 0.0 and _game.can_escape(), "repeat loading restores chase without resetting time")
+	_check(_game.request_escape() and _game.game_state == "WON", "real EXIT works after restoring new escape state")
 
 func _floor() -> Node:
 	return _main.get_node("World").get_child(0)
