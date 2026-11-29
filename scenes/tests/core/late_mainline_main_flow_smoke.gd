@@ -288,7 +288,7 @@ func _run() -> void:
 	_expect(game.game_state == "WON" and won_count == 1, "Real EXIT E wins exactly once")
 	_expect(not game.request_escape(), "Repeated escape rejected")
 	_expect(main.dialogue.get("_dialogue_id") == "LATE_ENDING", "EXIT opens revised ending dialogue")
-	_expect(main.dialogue.get_node("%Background").visible and main.dialogue.get_node("%Background").texture == main.dialogue.BACKGROUNDS.exterior, "rain ending uses the existing exterior background")
+	_expect(main.dialogue.get_node("EscapeEndingArt").visible and main.dialogue.get_node("EscapeEndingArt").current_frame == "embrace" and not main.dialogue.get_node("%Portrait").visible, "rain ending opens the escape CG without a duplicate portrait")
 	await _read_story()
 	var win: Control = main.get_node_or_null("MenuLayer/Win")
 	_expect(win != null and win.visible, "Existing D success panel is actually shown")

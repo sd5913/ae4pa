@@ -2878,3 +2878,90 @@ msgstr "Leave the staff room, return to3F and go directly to309."
 msgid "309已批准，返回走廊，直接前往309。"
 msgstr "309 approved. Return to the corridor and go directly to309."
 
+
+msgid "Carol 把消防门带上。雨声一下子近了。Terese 还攥着她的衣袖，迟迟没有松开。"
+msgstr "Carol eased the fire door shut. The rain suddenly sounded closer. Terese still held her sleeve, unwilling to let go."
+
+msgid "……这回，是真的出来了吧？"
+msgstr "...We really made it out this time, right?"
+
+msgid "嗯。出来了。"
+msgstr "Yeah. We did."
+
+msgid "那让我再抱一下。"
+msgstr "Then let me hug you again."
+
+msgid "刚才在里面还没抱够？"
+msgstr "Didn't you get enough of that inside?"
+
+msgid "那次不算。那时候我还不知道，我们能不能走出来。"
+msgstr "That one doesn't count. I still didn't know if we'd make it out."
+
+msgid "……行。就一下。"
+msgstr "...Fine. Just once."
+
+msgid "Terese 抱紧了她。Carol 停了片刻，也收紧了搭在她背上的手。"
+msgstr "Terese held her tight. After a moment, Carol tightened the arm around her back."
+
+msgid "你刚才是不是也害怕了？"
+msgstr "Were you scared back there too?"
+
+msgid "怕。怕你下回还敢接这种兼职。"
+msgstr "Yeah. Scared you'd take another job like this."
+
+msgid "不接了。以后先给你看招聘信息。"
+msgstr "Never again. I'll show you the ad first next time."
+
+msgid "地址也发来。我查。"
+msgstr "The address too. I'll check it."
+
+msgid "Carol。"
+msgstr "Carol."
+
+msgid "又怎么了？"
+msgstr "What now?"
+
+msgid "谢谢你来找我。"
+msgstr "Thanks for coming to find me."
+
+msgid "Carol 偏过脸，抹掉落在眼角的雨水。"
+msgstr "Carol turned aside and wiped the rain from the corner of her eye."
+
+msgid "留着吃饭的时候说。"
+msgstr "Save it for dinner."
+
+msgid "噢——那顿饭！还算数。"
+msgstr "Oh—the dinner I promised! The offer still stands."
+
+msgid "一顿可不够。我今晚可是干了好几份工。"
+msgstr "One meal won't cover it. I worked about five jobs tonight."
+
+msgid "好好好，都补给你。现在想吃什么？"
+msgstr "Fine, fine. I'll make it up to you. What do you want to eat?"
+
+msgid "热的。离这儿远一点的。"
+msgstr "Something hot. Somewhere far from here."
+
+msgid "那快走，我知道一家还没关门！"
+msgstr "Come on, then! I know a place that's still open!"
+
+msgid "地上滑。手给我。"
+msgstr "It's slippery. Give me your hand."
+
+msgid "Terese 把手递过去。Carol 握住，朝街口迈开了步子。"
+msgstr "Terese reached out. Carol took her hand and headed toward the end of the street."
+
+msgid "你不是让我慢点吗？"
+msgstr "Didn't you just tell me to slow down?"
+
+msgid "出了这条街再慢。"
+msgstr "After we get off this street."
+
+msgid "那你别松手啊！"
+msgstr "Then don't let go!"
+
+msgid "没打算松。"
+msgstr "Wasn't planning to."
+
+msgid "两人的脚步溅起细小的水花。旅馆的灯落在身后，牵着的手始终没有松开。"
+msgstr "Their footsteps scattered little splashes. The hotel lights fell behind them. Neither let go."
