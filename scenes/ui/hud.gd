@@ -57,7 +57,43 @@ func _ready() -> void:
 	var stack := %NoticeRow.get_parent()
 	stack.move_child(stack.get_node("TaskPlate"), 0)
 	stack.move_child(%NoticeRow, stack.get_child_count() - 1)
+	_arrange_edge_hud()
 	_refresh()
+
+func _arrange_edge_hud() -> void:
+	# Keep the original unique nodes and signal entry points for A's adapters.
+	var right := $Margin/Groups/Right
+	right.custom_minimum_size.x = 256
+	$Margin.add_theme_constant_override("margin_right", 160)
+	$Margin/Groups/Right/Readout/FloorColumn.hide()
+	var hint: Label = %SwitchHint
+	hint.reparent(right)
+	var rail := Control.new()
+	rail.name = "EdgeActions"
+	rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(rail)
+	var index := 0
+	for id in ["BagButton", "NotebookButton", "PauseButton", "TaskButton"]:
+		var button: Button = get_node("%" + id)
+		var caption := button.text
+		button.reparent(rail)
+		button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+		button.offset_top = 24 + index * 56
+		button.offset_bottom = 72 + index * 56
+		button.offset_right = -8
+		button.set_script(preload("res://scenes/ui/edge_action.gd"))
+		button.configure(caption)
+		index += 1
+	right.get_node("Toolbar").hide()
+	for slot in [$Margin/Groups/Right/Readout/SlotA, $Margin/Groups/Right/Readout/SlotB]:
+		slot.get_node("Letter").hide()
+		slot.custom_minimum_size.x = 120
+		slot.get_node("Image").custom_minimum_size = Vector2(120, 112)
+		var art: TextureRect = slot.get_node("Image").get_child(1)
+		art.offset_left = 26
+		art.offset_right = -26
+		art.offset_top = 16
+		art.offset_bottom = -18
 
 
 func _notification(what: int) -> void:
@@ -230,7 +266,7 @@ func _refresh_cards() -> void:
 		icon.texture = CardDisplay.art_for(equipped[index])
 		icon.visible = icon.texture != null
 		_slot_frames[index].texture = (
-			ACTIVE_SLOT_FRAME if active_card != "NONE" and active_slot == index else INACTIVE_SLOT_FRAME
+			_trim_frame(ACTIVE_SLOT_FRAME if active_card != "NONE" and active_slot == index else INACTIVE_SLOT_FRAME)
 		)
 	_set_slot(_slot_a_value, equipped[0], active_card != "NONE" and active_slot == 0)
 	_set_slot(_slot_b_value, equipped[1], active_card != "NONE" and active_slot == 1)
@@ -242,3 +278,21 @@ func _set_slot(label: Label, card_id: String, is_active: bool) -> void:
 	var names := {"CLEANER":"保洁", "SECURITY":"保安", "MANAGER":"经理", "NONE":"未装备"}
 	label.text = tr(names.get(card_id, CardDisplay.name_for(card_id)))
 	label.self_modulate = ACTIVE_COLOR if is_active else Color.WHITE
+
+# Remove transparent canvas padding; KEEP_ASPECT_CENTERED still preserves the visible frame.
+var _frame_crops: Dictionary = {}
+func _trim_frame(source: Texture2D) -> Texture2D:
+	if not _frame_crops.has(source):
+		var cropped := AtlasTexture.new()
+		cropped.atlas = source
+		var image := source.get_image()
+		var low := image.get_size()
+		var high := Vector2i.ZERO
+		for y in image.get_height():
+			for x in image.get_width():
+				if image.get_pixel(x,y).a >= 0.2:
+					low = Vector2i(mini(low.x,x),mini(low.y,y))
+					high = Vector2i(maxi(high.x,x),maxi(high.y,y))
+		cropped.region = Rect2(Rect2i(low,high-low+Vector2i.ONE).grow(1).intersection(Rect2i(Vector2i.ZERO,image.get_size())))
+		_frame_crops[source] = cropped
+	return _frame_crops[source]
