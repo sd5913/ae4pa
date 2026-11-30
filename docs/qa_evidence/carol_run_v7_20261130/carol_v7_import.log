@@ -12,12 +12,12 @@ ERROR: Safe save failed. This may be a permissions problem, but also may happen 
 [ DONE ] first_scan_filesystem
 
 [   0% ] update_scripts_classes | Started 正在注册全局类…… (6 steps)
-[   0% ] update_scripts_classes | 
-[  14% ] update_scripts_classes | 
-[  28% ] update_scripts_classes | 
-[  42% ] update_scripts_classes | 
-[  57% ] update_scripts_classes | 
-[  71% ] update_scripts_classes | 
+[   0% ] update_scripts_classes |
+[  14% ] update_scripts_classes |
+[  28% ] update_scripts_classes |
+[  42% ] update_scripts_classes |
+[  57% ] update_scripts_classes |
+[  71% ] update_scripts_classes |
 [ DONE ] update_scripts_classes
 
 [   0% ] _update_scan_actions | Started 正在扫描动作…… (6 steps)
@@ -48,4 +48,3 @@ ERROR: Safe save failed. This may be a permissions problem, but also may happen 
 [   0% ] loading_editor_layout | 正在加载编辑器布局……
 [  16% ] loading_editor_layout | 正在加载停靠面板……
 [ DONE ] loading_editor_layout
-

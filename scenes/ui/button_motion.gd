@@ -16,6 +16,10 @@ func _bind_button(button: Button) -> void:
 	if _buttons.has(button):
 		return
 	_buttons.append(button)
+	# Reparenting leaves existing connections intact; only restore tracking.
+	if button.is_connected(&"mouse_entered", _refresh.bind(button)):
+		_refresh(button)
+		return
 	button.theme = UI_THEME
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
