@@ -122,6 +122,7 @@ func _ready() -> void:
 	$SMSPanel/PhoneScreen/PhoneNotification/Notice/Avatar.texture = CharacterArt.avatar("friend")
 	resized.connect(_fit_dialogue_text.call_deferred)
 	_line.resized.connect(_fit_dialogue_text.call_deferred)
+	_sms_scroll.resized.connect(_reflow_sms.call_deferred)
 
 
 func _notification(what: int) -> void:
@@ -635,9 +636,9 @@ func _add_sms_message(speaker: String, text: String) -> void:
 	var row := HBoxContainer.new()
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_theme_constant_override("separation", 7)
+	row.add_theme_constant_override("separation", 6)
 	var avatar := TextureRect.new()
-	avatar.custom_minimum_size = Vector2(36, 36)
+	avatar.custom_minimum_size = Vector2(30, 30)
 	avatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	avatar.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	avatar.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -649,16 +650,17 @@ func _add_sms_message(speaker: String, text: String) -> void:
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("414a34") if is_friend else Color("dfbd78")
 	style.set_corner_radius_all(8)
-	style.content_margin_left = 10
-	style.content_margin_right = 10
-	style.content_margin_top = 7
-	style.content_margin_bottom = 7
+	style.content_margin_left = 8
+	style.content_margin_right = 8
+	style.content_margin_top = 6
+	style.content_margin_bottom = 6
 	bubble.add_theme_stylebox_override("panel", style)
 	var body := Label.new()
 	body.text = text
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_theme_color_override("font_color", Color("fff4dc") if is_friend else Color("3c2920"))
-	body.add_theme_font_size_override("font_size", 18)
+	body.add_theme_font_size_override("font_size", 14)
+	body.add_theme_constant_override("line_spacing", 0)
 	body.name = "Body"
 	bubble.add_child(body)
 	var spacer := Control.new()
@@ -679,9 +681,16 @@ func _add_sms_message(speaker: String, text: String) -> void:
 
 func _size_sms_body(body: Label) -> void:
 	var font := body.get_theme_font("font")
-	body.custom_minimum_size.x = minf(maxf(100.0, _sms_scroll.size.x * 0.76 - 20.0), ceilf(font.get_string_size(
+	# Messages are inserted before containers have their final size on the first frame.
+	var available := _sms_scroll.size.x if _sms_scroll.size.x >= 120 else maxf(120.0, _phone_screen.size.x - 18.0)
+	body.custom_minimum_size.x = minf(maxf(80.0, available - 64.0), ceilf(font.get_string_size(
 		tr(body.text), HORIZONTAL_ALIGNMENT_LEFT, -1, body.get_theme_font_size("font_size")
 	).x))
+
+
+func _reflow_sms() -> void:
+	for row: Control in _sms_history.get_children():
+		_size_sms_body(row.get_node("Bubble/Body"))
 
 
 func _scroll_sms_to_message(row: Control) -> void:
@@ -689,6 +698,10 @@ func _scroll_sms_to_message(row: Control) -> void:
 	var generation := _sms_scroll_generation
 	# Settle nested HBox/Panel/Label minimum sizes before reading the final range.
 	for tick in range(4):
+		await get_tree().process_frame
+		if generation != _sms_scroll_generation or not is_instance_valid(row): return
+	_reflow_sms()
+	for tick in range(2):
 		await get_tree().process_frame
 		if generation != _sms_scroll_generation or not is_instance_valid(row): return
 	if row.is_inside_tree():

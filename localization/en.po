@@ -3080,3 +3080,9 @@ msgstr "Right here. Everyone drags a foot when they reach this spot. Dry it off,
 #. Existing main staff-workroom dialogue: missing English coverage found during CG release verification
 msgid "Carol 装上保洁证和保安证。她分别领取清洁工具和巡房记录，完成走廊清理后回 204 交付。"
 msgstr "Carol equips the cleaner and security IDs. She collects the cleaning tools and patrol record, cleans the corridor, and returns to 204 to report back."
+
+msgid "收藏"
+msgstr "Collected"
+
+msgid "装备"
+msgstr "Equipped"
