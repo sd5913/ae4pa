@@ -214,3 +214,8 @@ PR #74 合并前：独立后段夹具481cd5c已完成中英文Windows定向复�
 用户已初步人工试玩验收并授权PR及合并。独立候选 work/shared-hub-integration-20261129 已合入 origin/main@22aa020，保留音乐、章节动画及手机剧情。仅追加文档/en.po发生冲突，双方内容保留；无运行代码冲突。候选提交055dae7，干净导入退出0，foundation_smoke退出0。task_checkpoint_smoke退出1：旧夹具没有领取201清洁工具即执行清洁，随后七项断言失败。未放宽断言或绕过工具规则；按用户“运行失败暂停”指示，不推送、不开PR、不合并远端main。日志 /private/tmp/hub_merge_checks/checkpoint.log。继续前需使检查点夹具覆盖新的实际工具领取流程，并重跑CI及主线。
 
 2026-11-29：共享工作间检查点与旧位置测试按新玩法同步，全部本地必要检查通过，暂停阻塞已解除；用户授权直接PR及合并，见docs/qa_evidence/shared_hub_merge_20261129。
+
+
+## D 存档／失败 CG 恢复交付（2026-11-30）
+
+保留八项 UI，恢复截图存档、三人失败演出与角色命名；main@58e3536 已合入个人分支。新环境导入、底座、跨进程存档、完整逃脱及中英三尺寸 Compatibility 检查退出 0。参见[本轮 QA 与未验范围](docs/qa_evidence/d_recovered_memory_20261130/README.md)，不代表 main 或用户本机已更新。
