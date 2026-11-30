@@ -3086,3 +3086,21 @@ msgstr "Collected"
 
 msgid "装备"
 msgstr "Equipped"
+
+msgid "旧存档未附截图"
+msgstr "No screenshot in this older save"
+
+msgid "Carol 和 Terese 成功逃出了旅馆。"
+msgstr "Carol and Terese escaped the hotel."
+
+msgid "到此为止。两位，请跟我回前台。"
+msgstr "That's far enough. Both of you, back to the front desk."
+
+msgid "站我后面，Terese。"
+msgstr "Stay behind me, Terese."
+
+msgid "……我们明明就快到了。"
+msgstr "...We were so close."
+
+msgid "还没完。先别松手。"
+msgstr "It's not over. Don't let go."

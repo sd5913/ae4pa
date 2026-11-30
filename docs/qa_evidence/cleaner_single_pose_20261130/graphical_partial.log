@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+PATROL_SEEN: ["mop:1", "turn:1", "walk:1", "cloth_take:1", "cloth_hold:1", "turn:-1", "walk:-1", "mop:-1"]
+FAIL: cleaner review timed out
