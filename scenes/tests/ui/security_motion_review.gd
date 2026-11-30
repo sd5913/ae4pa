@@ -31,12 +31,23 @@ func run() -> void:
 	check(motion.pose(200).animation == "walk_left", "left walk uses new left atlas")
 	motion.face(1,0.4)
 	motion.advance(0.19,false,false)
-	check(motion.turning and motion.pose(200).animation == "walk_turn_ltr","turn passes through intermediate front poses")
+	check(motion.turning and motion.pose(200).animation == "walk_turn_ltr" and motion.pose(200).frame == 2,"walk turn holds the left three-quarter frame")
 	motion.face(-1)
 	motion.advance(0.22,false,false)
 	check(motion.turning and motion.turn_from == 1,"rapid reversal queues a return turn without flickering")
 	motion.advance(1.0,false,false)
 	check(not motion.turning and motion.facing == -1,"queued turn settles at most recent direction")
+	for from_direction: int in [1,-1]:
+		var single = load("res://scenes/security_motion.gd").new()
+		single.face(from_direction)
+		single.advance(0.05,true,false)
+		single.face(-from_direction,0.4)
+		for tick in range(7):
+			single.advance(0.05,false,false)
+			check(single.turning and single.pose(185).frame == 2,"entire walk warning uses one three-quarter frame without front poses")
+		check(single.turn_duration == 0.4 and single.facing == from_direction,"walk visual keeps original facing and warning duration")
+		single.advance(0.06,true,false)
+		check(not single.turning and single.facing == -from_direction and single.pose(185).animation == ("walk_left" if from_direction > 0 else "walk_right"),"one-frame turn goes directly into opposite walk")
 	for running: bool in [false,true]:
 		motion.advance(0.0,true,running)
 		var frames := {}
@@ -70,10 +81,17 @@ func run() -> void:
 	staff._prepare_cleaner_walk(false)
 	check(staff.facing_direction == 1 and art._security.turning,"visual warning starts without changing logical facing early")
 	art._security.advance(0.2,false,false)
+	check(art.get_render_pose().frame == 2,"real right-to-left walk warning holds a single half-side frame")
 	await shots("1f_turn",art)
 	await create_timer(0.5).timeout
 	check(staff.facing_direction == -1 and not art._security.turning,"original turn timer commits facing and the visual settles")
 	await shots("1f_walk_left",art)
+	staff._prepare_cleaner_walk(true)
+	art._security.advance(0.2,false,false)
+	check(art.get_render_pose().animation == "walk_turn_ltr" and art.get_render_pose().frame == 2,"real left-to-right walk warning holds its matching half-side frame")
+	await shots("1f_turn_ltr",art)
+	await create_timer(0.5).timeout
+	check(staff.facing_direction == 1 and not art._security.turning,"left-to-right half-side warning resumes right walking on the original timer")
 	for number in [4,5]:
 		# The real floor switch disconnects world interaction observers before
 		# freeing the floor; preserve that order in this focused visual fixture.

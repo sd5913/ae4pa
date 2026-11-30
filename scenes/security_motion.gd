@@ -1,7 +1,7 @@
 extends RefCounted
 ## Presentation only: logical facing, patrol, detection and pursuit stay with owners.
 const ROOT := "res://assets/final/characters/security_motion/"
-const TURN_TIMES := [0.09, 0.11, 0.10, 0.10, 0.14, 0.10, 0.10, 0.08]
+const WALK_TURN_FRAME := 2 # Hold the authored three-quarter view, then resume opposite walk.
 const RUN_TURN_TIMES := [0.07, 0.09, 0.12, 0.10, 0.14, 0.10, 0.09, 0.07]
 const WALK_FPS := 4.0
 const RUN_FPS := 10.0
@@ -58,15 +58,17 @@ func pose(height: float) -> Dictionary:
 	var frame := int(phase) % 8
 	if turning:
 		clip = mode + ("_turn_rtl" if turn_from > 0 else "_turn_ltr")
-		var times: Array = RUN_TURN_TIMES if running else TURN_TIMES
-		var elapsed := 0.0
-		var progress := clampf(turn_time / turn_duration, 0.0, 0.99999) * (0.78 if running else 0.82)
-		frame = 7
-		for i in range(8):
-			elapsed += float(times[i])
-			if progress < elapsed:
-				frame = i
-				break
+		if not running:
+			frame = WALK_TURN_FRAME
+		else:
+			var elapsed := 0.0
+			var progress := clampf(turn_time / turn_duration, 0.0, 0.99999) * 0.78
+			frame = 7
+			for i in range(8):
+				elapsed += float(RUN_TURN_TIMES[i])
+				if progress < elapsed:
+					frame = i
+					break
 	elif not moving:
 		clip = "walk_turn_rtl" if facing > 0 else "walk_turn_ltr"
 		frame = 1

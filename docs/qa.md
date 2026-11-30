@@ -674,3 +674,9 @@ cleaner_v4退出0；更新后的cleaner_animation_review在独立APPDATA、fixed
 ## 2026-11-29 角色跑步与保安动作合并发布候选
 
 基于main@be4af6e独立整合本聊天确认的Carol v6、Terese慢跑/90px跟随及185高度保安步行/追逐；按物理位移推进保安画面，避免渲染空隙插入站姿。共享绘制脚本保留main保洁新动作、慢节奏和斜侧警觉，表情/剧情/手机/报幕等原提交保留。全新缓存导入、底座/员工/检查点/体力/调度/修订ownership、完整新局实际EXIT均退出0；中英三尺寸147幅图形检查通过。旧ownership误引用已移除4F节点导致假PASS，已保留错误日志并按显式组件fixture保留原端点/停留覆盖。用户已授权推送合并，远端CI及merge以PR记录为准；未宣称真人、导出或跨机器验收。见[最终范围、指纹、命令、日志与画面](qa_evidence/character_motion_publish_20261129/README.md)。
+
+## 2026-11-30 保安步行单帧转向
+
+基于main@0f11503，按用户要求将步行完整转身改为对应方向一张半侧身（原图集0-based 2），等待原预警窗口后直接反向步行。保留跑步转身、185高度、位移时钟和员工业务。增量导入退出0；foundation/staff/clock及中英三尺寸60幅图形检查PASS，左右中文截图目视确认。仅本地分支work/security-quarter-turn-20261130，未提交推送；完整通关、导出和跨机器未复测。见[验证与截图](qa_evidence/security_quarter_turn_20261130/README.md)。
+
+2026-11-30 发布跟进：用户已授权推送GitHub。本次仅提交保安步行单帧转向、对应检查及证据，创建功能分支PR；不自动合入main。
