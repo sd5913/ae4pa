@@ -105,6 +105,11 @@ func set_facing(direction: int, duration: float = -1.0) -> void:
 	else:
 		scale.x = float(direction)
 
+func commit_patrol_facing(direction: int) -> void:
+	if _security != null:
+		_security.commit_facing(direction)
+		queue_redraw()
+
 func _process(delta: float) -> void:
 	if not is_instance_valid(_owner_node):
 		return

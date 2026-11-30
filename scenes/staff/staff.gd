@@ -587,6 +587,8 @@ func _start_cleaner_walk(to_cart: bool) -> void:
 	turn_warning.visible = false
 	facing_direction = 1 if to_cart else -1
 	_update_facing_visual()
+	if card_id == "SECURITY":
+		_artwork.commit_patrol_facing(facing_direction)
 	_cleaner_target_position = _cleaner_home_position + Vector2(cleaner_walk_distance if to_cart else 0.0, 0.0)
 	_set_cleaner_state("WALK_TO_CART" if to_cart else "WALK_TO_CLEAN")
 
