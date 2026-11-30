@@ -680,3 +680,13 @@ cleaner_v4退出0；更新后的cleaner_animation_review在独立APPDATA、fixed
 基于main@0f11503，按用户要求将步行完整转身改为对应方向一张半侧身（原图集0-based 2），等待原预警窗口后直接反向步行。保留跑步转身、185高度、位移时钟和员工业务。增量导入退出0；foundation/staff/clock及中英三尺寸60幅图形检查PASS，左右中文截图目视确认。仅本地分支work/security-quarter-turn-20261130，未提交推送；完整通关、导出和跨机器未复测。见[验证与截图](qa_evidence/security_quarter_turn_20261130/README.md)。
 
 2026-11-30 发布跟进：用户已授权推送GitHub。本次仅提交保安步行单帧转向、对应检查及证据，创建功能分支PR；不自动合入main。
+
+## 2026-11-30 保安开场动画时钟同步
+
+本地基于bfec796修正modal期间巡逻计时与画面转身时钟不同步造成的起步滑行；Staff起步时提交已完成的转身朝向。clock/staff及60幅图形检查退出0。未提交推送，需重启游戏加载。见[证据](qa_evidence/security_startup_sync_20261130/README.md)。
+
+## 2026-11-30 最终确认Carol跑步GIF接入v7
+
+已接入用户最终附件对应透明源v7，80ms每帧；移除人工弹跳，固定图集轴保持源帧起伏，走路参考倍率与镜像保留。增量导入/foundation及43幅Compatibility动画检查退出0。未切换被否定的调色候选；保留已有保安开场同步修正。仅本地替换，未提交推送。详见[指纹和验证](qa_evidence/carol_run_v7_20261130/README.md)。
+
+2026-11-30 发布跟进：用户已明确授权将保安修复及最终Carol v7推送并合入main。此前未发布的人工起伏候选不纳入；远端状态以本次PR为准。

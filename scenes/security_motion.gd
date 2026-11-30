@@ -36,6 +36,15 @@ func face(direction: int, duration: float = -1.0) -> void:
 	turn_time = 0.0
 	turn_duration = duration if duration > 0.0 else (0.78 if running else 0.82)
 
+func commit_facing(direction: int) -> void:
+	# Staff owns the warning timer; it can finish while a modal freezes art.
+	facing = 1 if direction >= 0 else -1
+	target = facing
+	initialized = true
+	turning = false
+	turn_time = 0.0
+	phase = 0.0
+
 func advance(delta: float, is_moving: bool, is_running: bool, travel: float = -1.0) -> void:
 	moving = is_moving
 	running = is_running
