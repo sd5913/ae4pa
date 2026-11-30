@@ -7,8 +7,11 @@ var expanded := false
 var _motion: Tween
 var _label: Label
 var _picture: TextureRect
+var _keyboard_focus := true
 func configure(value: String) -> void:
  caption = value
+ # HUD installs this script after the Button has already entered the tree.
+ set_process_input(true)
  custom_minimum_size = Vector2(COLLAPSED,48)
  size_flags_horizontal = Control.SIZE_SHRINK_END
  var artwork := icon
@@ -49,10 +52,31 @@ func configure(value: String) -> void:
   style.content_margin_bottom = 0
   add_theme_stylebox_override(state,style)
  mouse_entered.connect(func() -> void: set_expanded(true))
- mouse_exited.connect(func() -> void: set_expanded(has_focus()))
- focus_entered.connect(func() -> void: set_expanded(true))
+ mouse_exited.connect(func() -> void: set_expanded(_keyboard_focus and has_focus()))
+ focus_entered.connect(_sync_expansion)
  focus_exited.connect(func() -> void: set_expanded(is_hovered()))
+ visibility_changed.connect(func() -> void:
+  if not is_visible_in_tree():
+   _keyboard_focus = false
+   set_expanded(false,true)
+ )
+ GameManager.modal_changed.connect(func() -> void:
+  if not GameManager.get_open_modals().is_empty():
+   _keyboard_focus = false
+   set_expanded(false,true)
+ )
  set_expanded(false,true)
+func _input(event: InputEvent) -> void:
+ if not is_visible_in_tree() or disabled: return
+ if event is InputEventKey and event.pressed:
+  _keyboard_focus = true
+ elif event is InputEventMouse or event is InputEventScreenTouch or event is InputEventScreenDrag:
+  _keyboard_focus = false
+ else: return
+ _sync_expansion()
+func _sync_expansion() -> void:
+ var requested := is_hovered() or (_keyboard_focus and has_focus())
+ if requested != expanded: set_expanded(requested)
 func set_expanded(value: bool, instant: bool = false) -> void:
  expanded = value
  if is_instance_valid(_motion): _motion.kill()

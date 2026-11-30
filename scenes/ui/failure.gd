@@ -6,6 +6,14 @@ const THEFT_ASSET_ROOT := "res://assets/final/ui/theft_failure/"
 const STAFF_NAMES := {"SECURITY": "保安", "CLEANER": "保洁", "MANAGER": "经理"}
 const THEFT_MIN_HOLD_SECONDS := 0.8
 
+const ESCAPE_CG := preload("res://assets/final/cg/escape_caught/guard_carol_terese.png")
+const ESCAPE_LINES := [
+	{"speaker":"SECURITY", "zh":"到此为止。两位，请跟我回前台。", "en":"That's far enough. Both of you, back to the front desk."},
+	{"speaker":"Carol", "zh":"站我后面，Terese。", "en":"Stay behind me, Terese."},
+	{"speaker":"Terese", "zh":"……我们明明就快到了。", "en":"...We were so close."},
+	{"speaker":"Carol", "zh":"还没完。先别松手。", "en":"It's not over. Don't let go."},
+]
+
 enum TheftPhase { IDLE, ENTERING, HOLDING, WAIT_FIRST, READING, EXITING }
 
 signal retry_requested()
@@ -79,13 +87,20 @@ func play_theft_failure(staff_id: String) -> bool:
 		return false
 	var texture := load(texture_path) as Texture2D
 	var lines: Variant = sequence.get("lines", [])
+	return _play_failure_cg(staff_id,texture,lines)
+
+func play_escape_caught() -> bool:
+	return _play_failure_cg("ESCAPE_CAUGHT",ESCAPE_CG,ESCAPE_LINES)
+
+func _play_failure_cg(role: String, texture: Texture2D, lines: Variant) -> bool:
+	if _theft_phase != TheftPhase.IDLE: return false
 	if texture == null or not lines is Array or lines.size() != 4:
 		return false
 	for beat: Variant in lines:
 		if not beat is Dictionary or str(beat.get("zh", "")).is_empty() or str(beat.get("en", "")).is_empty():
 			return false
 	_history_serial += 1
-	_theft_role = staff_id
+	_theft_role = role
 	_theft_lines = lines
 	_theft_line_index = -1
 	_cg.texture = texture
@@ -148,11 +163,18 @@ func _on_staff_failure_requested(reason: String, target_id: String, staff: Node)
 
 
 func _on_game_failed(reason: String) -> void:
+	if reason == "ESCAPE_CAUGHT":
+		_begin_escape_caught.call_deferred()
+		return
 	if reason == "STAFF_CAUGHT":
 		# The floor's listener requests the failure before our later staff observer
 		# runs. Defer so the actual source card_id is captured before presentation.
 		call_deferred("_begin_pending_theft_failure")
 
+
+func _begin_escape_caught() -> void:
+	if GameManager.game_state == "FAILED" and GameManager.fail_reason == "ESCAPE_CAUGHT":
+		play_escape_caught()
 
 func _begin_pending_theft_failure() -> void:
 	var staff_id := _pending_staff_role
@@ -314,4 +336,4 @@ func _exit_tree() -> void:
 func _record_history(index: int, serial: int) -> void:
 	if _theft_phase != TheftPhase.READING or _theft_line_index != index or _history_serial != serial: return
 	var beat: Dictionary = _theft_lines[index]
-	preload("res://scenes/ui/memory_history.gd").record("theft:%d:%d:%d" % [get_instance_id(),serial,index],str(beat.speaker),str(beat.zh),"STAFF_CAUGHT")
+	preload("res://scenes/ui/memory_history.gd").record("theft:%d:%d:%d" % [get_instance_id(),serial,index],str(beat.speaker),str(beat.zh),"ESCAPE_CAUGHT" if _theft_role == "ESCAPE_CAUGHT" else "STAFF_CAUGHT")

@@ -212,10 +212,10 @@ text = "空位"
 
 [node name="SlotAArt" type="TextureRect" parent="Case"]
 layout_mode = 0
-offset_left = 732.0
-offset_top = 223.0
-offset_right = 840.0
-offset_bottom = 331.0
+offset_left = 718.0
+offset_top = 215.0
+offset_right = 854.0
+offset_bottom = 393.0
 unique_name_in_owner = true
 mouse_filter = 2
 expand_mode = 1
@@ -224,9 +224,9 @@ stretch_mode = 5
 [node name="SlotAValue" type="Label" parent="Case"]
 layout_mode = 0
 offset_left = 711.0
-offset_top = 335.0
+offset_top = 270.0
 offset_right = 861.0
-offset_bottom = 379.0
+offset_bottom = 330.0
 autowrap_mode = 2
 vertical_alignment = 1
 mouse_filter = 2
@@ -238,22 +238,22 @@ unique_name_in_owner = true
 
 [node name="EquipSlotA" type="Button" parent="Case"]
 layout_mode = 0
-offset_left = 721.0
-offset_top = 381.0
-offset_right = 851.0
-offset_bottom = 420.0
+offset_left = 724.0
+offset_top = 399.0
+offset_right = 848.0
+offset_bottom = 429.0
 unique_name_in_owner = true
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 13
 focus_next = NodePath("../EquipSlotB")
 focus_previous = NodePath("../OwnedCards")
 text = "装备到槽 A"
 
 [node name="SlotBArt" type="TextureRect" parent="Case"]
 layout_mode = 0
-offset_left = 903.0
-offset_top = 223.0
-offset_right = 1011.0
-offset_bottom = 331.0
+offset_left = 889.0
+offset_top = 215.0
+offset_right = 1025.0
+offset_bottom = 393.0
 unique_name_in_owner = true
 mouse_filter = 2
 expand_mode = 1
@@ -262,9 +262,9 @@ stretch_mode = 5
 [node name="SlotBValue" type="Label" parent="Case"]
 layout_mode = 0
 offset_left = 882.0
-offset_top = 335.0
+offset_top = 270.0
 offset_right = 1032.0
-offset_bottom = 379.0
+offset_bottom = 330.0
 autowrap_mode = 2
 vertical_alignment = 1
 mouse_filter = 2
@@ -276,12 +276,12 @@ unique_name_in_owner = true
 
 [node name="EquipSlotB" type="Button" parent="Case"]
 layout_mode = 0
-offset_left = 892.0
-offset_top = 381.0
-offset_right = 1022.0
-offset_bottom = 420.0
+offset_left = 895.0
+offset_top = 399.0
+offset_right = 1019.0
+offset_bottom = 429.0
 unique_name_in_owner = true
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 13
 focus_next = NodePath("../CloseButton")
 focus_previous = NodePath("../EquipSlotA")
 text = "装备到槽 B"
@@ -289,12 +289,12 @@ text = "装备到槽 B"
 [node name="Status" type="Label" parent="Case"]
 layout_mode = 0
 offset_left = 85.0
-offset_top = 463.0
+offset_top = 470.0
 offset_right = 611.0
-offset_bottom = 510.0
+offset_bottom = 514.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.24, 0.15, 0.08, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 13
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -302,10 +302,10 @@ unique_name_in_owner = true
 
 [node name="CloseButton" type="Button" parent="Case"]
 layout_mode = 0
-offset_left = 1008.0
-offset_top = 112.0
-offset_right = 1048.0
-offset_bottom = 152.0
+offset_left = 1140.0
+offset_top = 0.0
+offset_right = 1180.0
+offset_bottom = 40.0
 unique_name_in_owner = true
 script = ExtResource("close_script")
 focus_next = NodePath("../OwnedCards")

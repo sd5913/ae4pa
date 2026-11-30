@@ -1,0 +1,76 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (18 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | caught.png[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | restarted.png[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | save_en_960.png[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | save_en_1280.png[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | save_en_1920.png[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | save_zh_CN_960.png[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | save_zh_CN_1280.png[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | save_zh_CN_1920.png[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | automatic.json.gen_00001796043398793290_d02cfd7634b285f53fa9d264a9e27418.png[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | manual_0.json.gen_00001796043389215880_119eacc342ce58d5b49c18a27bd817dc.png[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | manual_1.json.gen_00001796043390399957_5d2cf607c3c696d1cb0a1e5843763623.png[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | manual_2.json.gen_00001796043392087651_2768f2415fc90b58d73a2db3f234339c.png[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | manual_3.json.gen_00001796043394098145_4f176aabcd6eb6f168e42c401cc2faf8.png[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | manual_4.json.gen_00001796043395190688_bbeca551d28439f23bf4a29ef7bb6845.png[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | manual_5.json.gen_00001796043396964989_b882f14bca298c92192b237372f82e4b.png[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | 怪兽旅馆小组合作项目-任务清单v1.csv[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | 怪兽旅馆小组合作项目-功能状态v1.csv[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | 怪兽旅馆小组合作项目-问题与待办v1.csv[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (15 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   6% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  12% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  18% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  25% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  31% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  37% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  43% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  56% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  62% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  68% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  75% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  81% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  87% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | caught.png[39m[0m
+[   6% ] [90m[1mreimport[22m | restarted.png[39m[0m
+[  12% ] [90m[1mreimport[22m | save_en_960.png[39m[0m
+[  18% ] [90m[1mreimport[22m | save_en_1280.png[39m[0m
+[  25% ] [90m[1mreimport[22m | save_en_1920.png[39m[0m
+[  31% ] [90m[1mreimport[22m | save_zh_CN_960.png[39m[0m
+[  37% ] [90m[1mreimport[22m | save_zh_CN_1280.png[39m[0m
+[  43% ] [90m[1mreimport[22m | save_zh_CN_1920.png[39m[0m
+[  50% ] [90m[1mreimport[22m | automatic.json.gen_00001796043398793290_d02cfd7634b285f53fa9d264a9e27418.png[39m[0m
+[  56% ] [90m[1mreimport[22m | manual_0.json.gen_00001796043389215880_119eacc342ce58d5b49c18a27bd817dc.png[39m[0m
+[  62% ] [90m[1mreimport[22m | manual_1.json.gen_00001796043390399957_5d2cf607c3c696d1cb0a1e5843763623.png[39m[0m
+[  68% ] [90m[1mreimport[22m | manual_2.json.gen_00001796043392087651_2768f2415fc90b58d73a2db3f234339c.png[39m[0m
+[  75% ] [90m[1mreimport[22m | manual_3.json.gen_00001796043394098145_4f176aabcd6eb6f168e42c401cc2faf8.png[39m[0m
+[  81% ] [90m[1mreimport[22m | manual_4.json.gen_00001796043395190688_bbeca551d28439f23bf4a29ef7bb6845.png[39m[0m
+[  87% ] [90m[1mreimport[22m | manual_5.json.gen_00001796043396964989_b882f14bca298c92192b237372f82e4b.png[39m[0m
+[  93% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (15 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m

@@ -8,6 +8,10 @@ const GAME_BUILD := "1"
 
 var storage_root: String = DEFAULT_STORAGE_ROOT
 var _host: Node
+var _manual_preview: Image
+
+func set_memory_preview(image: Image) -> void:
+	_manual_preview = image
 
 func configure_host(host: Node) -> void:
 	_host = host
@@ -20,6 +24,8 @@ func list_memory_slots() -> Array[Dictionary]:
 		var slot: Dictionary = {"slot_id": slot_id, "status": result.status}
 		if result.status == "VALID":
 			slot.merge(result.document.metadata, true)
+			if result.document.metadata.has("preview_file"):
+				slot["preview_path"] = storage_root.path_join(str(result.document.metadata.preview_file))
 			slot["recovered_from_backup"] = bool(result.get("recovered_from_backup", false))
 		elif result.status not in ["EMPTY"]:
 			slot["error"] = result.get("error", "记忆暂时无法读取")
@@ -65,7 +71,10 @@ func _save_slot(slot_id: int, automatic: bool) -> Dictionary:
 		"metadata": _make_metadata(state, int(now)),
 		"state": state,
 	}
-	if not _commit_document(slot_id, document):
+	var preview: Image = _manual_preview if not automatic else null
+	if preview == null and DisplayServer.get_name() != "headless" and not preload("res://scenes/ui/memory_ui.gd").is_open():
+		preview = get_viewport().get_texture().get_image()
+	if not _commit_document(slot_id, document, preview):
 		return {"ok": false, "error": "记忆写入失败，请稍后重试", "diagnostic": memory_validation_error}
 	return {"ok": true, "error": ""}
 
@@ -98,7 +107,7 @@ func _make_metadata(state: Dictionary, saved_at_unix: int) -> Dictionary:
 		"has_friend": bool(state.get("game", {}).get("has_friend", false)),
 	}
 
-func _commit_document(slot_id: int, document: Dictionary) -> bool:
+func _commit_document(slot_id: int, document: Dictionary, preview: Image = null) -> bool:
 	if not _valid_storage_root():
 		return _memory_validation_reject("storage_root must stay inside user:// without parent traversal: " + storage_root)
 	if not _validate_document(slot_id, document):
@@ -119,8 +128,20 @@ func _commit_document(slot_id: int, document: Dictionary) -> bool:
 		return _memory_validation_reject("generation nonce: expected 16 random bytes")
 	var target := storage_root.path_join("%s%020d_%s.json" % [prefix, generation, nonce])
 	var temporary := target + ".tmp"
+	var preview_path := ""
+	if preview != null and not preview.is_empty():
+		var thumbnail := preview.duplicate() as Image
+		var ratio := minf(480.0 / thumbnail.get_width(),270.0 / thumbnail.get_height())
+		thumbnail.resize(maxi(1,roundi(thumbnail.get_width()*ratio)),maxi(1,roundi(thumbnail.get_height()*ratio)),Image.INTERPOLATE_LANCZOS)
+		preview_path = target.trim_suffix(".json") + ".png"
+		var preview_temp := preview_path + ".tmp"
+		if thumbnail.save_png(preview_temp) != OK or DirAccess.rename_absolute(ProjectSettings.globalize_path(preview_temp),ProjectSettings.globalize_path(preview_path)) != OK:
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(preview_temp))
+			return _memory_validation_reject("preview commit failed; existing save generations retained")
+		document.metadata["preview_file"] = preview_path.get_file()
 	var file := FileAccess.open(temporary, FileAccess.WRITE)
 	if file == null:
+		if not preview_path.is_empty(): DirAccess.remove_absolute(ProjectSettings.globalize_path(preview_path))
 		return _memory_validation_reject("temporary save open failed: " + error_string(FileAccess.get_open_error()))
 	file.store_string(JSON.stringify(document, "\t"))
 	file.flush()
@@ -135,12 +156,13 @@ func _commit_document(slot_id: int, document: Dictionary) -> bool:
 		) == OK:
 			return true
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(temporary))
+	if not preview_path.is_empty(): DirAccess.remove_absolute(ProjectSettings.globalize_path(preview_path))
 	return _memory_validation_reject("generation commit failed; write_ok=%s, parse_ok=%s; previous generations retained" % [write_ok, candidate.ok])
 
 func _storage_files() -> PackedStringArray:
 	if not _valid_storage_root():
 		return []
-	var directory := DirAccess.open(storage_root)
+	var directory := DirAccess.open(ProjectSettings.globalize_path(storage_root))
 	if directory == null:
 		return []
 	var files := directory.get_files()
@@ -207,6 +229,10 @@ func _validate_document(slot_id: int, document: Dictionary) -> bool:
 	if not document.get("metadata") is Dictionary or not document.get("state") is Dictionary:
 		return _memory_validation_reject("scripts/memory_service.gd: if not document.get(\"metadata\") is Dictionary or not document.get(\"state\") is Dictionary:")
 	var metadata: Dictionary = document.metadata
+	if metadata.has("preview_file"):
+		var preview: Variant = metadata.preview_file
+		if not preview is String or not preview.is_valid_filename() or preview.get_file() != preview or not preview.begins_with(_slot_filename(slot_id)+".gen_") or not preview.ends_with(".png"):
+			return _memory_validation_reject("preview_file must be a relative generation PNG filename")
 	if not metadata.has_all(["saved_at", "location", "task_name", "play_time", "play_time_seconds", "has_friend"]):
 		return _memory_validation_reject("scripts/memory_service.gd: if not metadata.has_all([\"saved_at\", \"location\", \"task_name\", \"play_time\", \"play_time_seconds\", \"has_friend\"]):")
 	if not metadata.saved_at is String or not metadata.location is String or not metadata.task_name is String or not metadata.play_time is String:

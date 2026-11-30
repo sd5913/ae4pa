@@ -1,0 +1,228 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS: first four SMS remain in order zh_CN_960
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: long SMS uses the available bubble width without single-letter wrapping
+PASS: headings contain titles only, no fractions
+PASS: centered label %OwnedHeading
+PASS: centered label %EquippedHeading
+PASS: centered label %Status
+PASS: card names/active text removed from below cards
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: equip button fits inside well in zh_CN
+PASS: equip button fits inside well in zh_CN
+PASS: close circle is outside upper right of case
+PASS: outside close circle stays inside viewport
+PASS: well click selects manager
+PASS: real equipment button preserves all cards
+PASS: outside close circle closes actual bag
+PASS: hover expands without activation
+PASS: drawer click opens actual bag
+PASS: mouse leaves after click/close: drawer retracts despite retained focus
+PASS: keyboard focus still reveals drawer label
+PASS: switching back to mouse retracts keyboard-focused drawer
+PASS: first four SMS remain in order zh_CN_1280
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: long SMS uses the available bubble width without single-letter wrapping
+PASS: headings contain titles only, no fractions
+PASS: centered label %OwnedHeading
+PASS: centered label %EquippedHeading
+PASS: centered label %Status
+PASS: card names/active text removed from below cards
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: equip button fits inside well in zh_CN
+PASS: equip button fits inside well in zh_CN
+PASS: close circle is outside upper right of case
+PASS: outside close circle stays inside viewport
+PASS: well click selects manager
+PASS: real equipment button preserves all cards
+PASS: outside close circle closes actual bag
+PASS: hover expands without activation
+PASS: drawer click opens actual bag
+PASS: mouse leaves after click/close: drawer retracts despite retained focus
+PASS: keyboard focus still reveals drawer label
+PASS: switching back to mouse retracts keyboard-focused drawer
+PASS: first four SMS remain in order zh_CN_1920
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: long SMS uses the available bubble width without single-letter wrapping
+PASS: headings contain titles only, no fractions
+PASS: centered label %OwnedHeading
+PASS: centered label %EquippedHeading
+PASS: centered label %Status
+PASS: card names/active text removed from below cards
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: equip button fits inside well in zh_CN
+PASS: equip button fits inside well in zh_CN
+PASS: close circle is outside upper right of case
+PASS: outside close circle stays inside viewport
+PASS: well click selects manager
+PASS: real equipment button preserves all cards
+PASS: outside close circle closes actual bag
+PASS: hover expands without activation
+PASS: drawer click opens actual bag
+PASS: mouse leaves after click/close: drawer retracts despite retained focus
+PASS: keyboard focus still reveals drawer label
+PASS: switching back to mouse retracts keyboard-focused drawer
+PASS: first four SMS remain in order en_960
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: long SMS uses the available bubble width without single-letter wrapping
+PASS: headings contain titles only, no fractions
+PASS: centered label %OwnedHeading
+PASS: centered label %EquippedHeading
+PASS: centered label %Status
+PASS: card names/active text removed from below cards
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: equip button fits inside well in en
+PASS: equip button fits inside well in en
+PASS: close circle is outside upper right of case
+PASS: outside close circle stays inside viewport
+PASS: well click selects manager
+PASS: real equipment button preserves all cards
+PASS: outside close circle closes actual bag
+PASS: hover expands without activation
+PASS: drawer click opens actual bag
+PASS: mouse leaves after click/close: drawer retracts despite retained focus
+PASS: keyboard focus still reveals drawer label
+PASS: switching back to mouse retracts keyboard-focused drawer
+PASS: first four SMS remain in order en_1280
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: long SMS uses the available bubble width without single-letter wrapping
+PASS: headings contain titles only, no fractions
+PASS: centered label %OwnedHeading
+PASS: centered label %EquippedHeading
+PASS: centered label %Status
+PASS: card names/active text removed from below cards
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: equip button fits inside well in en
+PASS: equip button fits inside well in en
+PASS: close circle is outside upper right of case
+PASS: outside close circle stays inside viewport
+PASS: well click selects manager
+PASS: real equipment button preserves all cards
+PASS: outside close circle closes actual bag
+PASS: hover expands without activation
+PASS: drawer click opens actual bag
+PASS: mouse leaves after click/close: drawer retracts despite retained focus
+PASS: keyboard focus still reveals drawer label
+PASS: switching back to mouse retracts keyboard-focused drawer
+PASS: first four SMS remain in order en_1920
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: smaller compact SMS text
+PASS: complete SMS text remains visible
+PASS: long SMS uses the available bubble width without single-letter wrapping
+PASS: headings contain titles only, no fractions
+PASS: centered label %OwnedHeading
+PASS: centered label %EquippedHeading
+PASS: centered label %Status
+PASS: card names/active text removed from below cards
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: visible card canvas excludes transparent side padding
+PASS: card aspect ratio preserved
+PASS: equip button fits inside well in en
+PASS: equip button fits inside well in en
+PASS: close circle is outside upper right of case
+PASS: outside close circle stays inside viewport
+PASS: well click selects manager
+PASS: real equipment button preserves all cards
+PASS: outside close circle closes actual bag
+PASS: hover expands without activation
+PASS: drawer click opens actual bag
+PASS: mouse leaves after click/close: drawer retracts despite retained focus
+PASS: keyboard focus still reveals drawer label
+PASS: switching back to mouse retracts keyboard-focused drawer
+UI_POLISH_20261130: PASS

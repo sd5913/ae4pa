@@ -99,7 +99,14 @@ func _process(delta: float) -> void:
 	if not _autosave_pending or not GameManager.get_open_modals().is_empty() or not can_save_memory().allowed:
 		return
 	_autosave_pending = false
-	$MemoryService.save_automatic_memory()
+	_save_automatic_memory_after_draw.call_deferred()
+
+func _save_automatic_memory_after_draw() -> void:
+	if DisplayServer.get_name() != "headless": await RenderingServer.frame_post_draw
+	if GameManager.get_open_modals().is_empty() and can_save_memory().allowed:
+		$MemoryService.save_automatic_memory()
+	elif GameManager.game_state == "PLAYING":
+		_autosave_pending = true
 
 
 func can_save_memory() -> Dictionary:
