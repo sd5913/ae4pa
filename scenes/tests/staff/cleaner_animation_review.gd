@@ -67,7 +67,7 @@ func run() -> void:
 	staff.set_cleaner_behavior_enabled(true)
 	staff.get_node("BehaviorTimer").start(0.8)
 	var seen: Dictionary = {}
-	var expected := ["walk:1","walk:-1","turn:1","turn:-1","stop:1","stop:-1","start:1","start:-1","cloth_hold:1","mop:1","mop:-1"]
+	var expected := ["walk:1","walk:-1","turn:1","turn:-1","cloth_hold:1","mop:1","mop:-1"]
 	var elapsed := 0.0
 	var previous_x: float = staff.global_position.x
 	while elapsed < 30.0:
@@ -79,6 +79,10 @@ func run() -> void:
 		check(staff.global_position.x >= home_x-0.1 and staff.global_position.x <= end_x+0.1, "new patrol endpoints")
 		if pose.animation == "walk":
 			check((staff.global_position.x-previous_x)*staff.facing_direction >= -0.01, "walk cels follow actual movement direction")
+		if absf(staff.global_position.x - previous_x) > 0.01 and staff.get_cleaner_behavior_state().begins_with("WALK"):
+			check(pose.animation == "walk", "moving cleaner always uses walking cels, never a standing transition")
+		if pose.animation == "turn":
+			check(pose.sheet == "alert" and pose.frame % 8 == 2, "turn holds exactly one half-side cel")
 		previous_x = staff.global_position.x
 		if not seen.has(key):
 			seen[key] = true
@@ -119,13 +123,18 @@ func run() -> void:
 					if state == "ALERT":
 						staff._is_suspicious = false
 						art._process(0.0)
-						check(art.get_render_pose().frame % 8 == 3, "alert recovery starts at the held three-quarter pose")
-						for step in range(12):
-							art._process(0.05)
-							var recovery: Dictionary = art.get_render_pose()
-							check(recovery.sheet != "alert" or recovery.frame % 8 <= 3, "alert recovery never flashes a front-facing cel")
-						check(art.get_render_pose().animation != "alert_return", "slower alert recovery completes")
-	# Caught pose completes even when the gameplay has already stopped.
+						check(art.get_render_pose().sheet == "mop", "alert ends directly in the resumed work pose")
+	# Walking recovery fixture: no stationary start or reverse-turn cels during translation.
+	for direction in [-1,1]:
+		staff.facing_direction = direction
+		staff._set_cleaner_state("WALK_TO_CART" if direction > 0 else "WALK_TO_CLEAN")
+		staff._is_suspicious = true
+		art._process(0.0)
+		check(art.get_render_pose().frame == (3 if direction > 0 else 11), "alert shows the surprised cel immediately")
+		staff._is_suspicious = false
+		art._process(0.0)
+		check(art.get_render_pose().animation == "walk", "alert ends directly in the resumed walking cycle")
+	# Caught pose is held immediately, including after gameplay stops.
 	staff._is_suspicious = false
 	staff.show_caught_alert()
 	game.fail("STAFF_CAUGHT")
