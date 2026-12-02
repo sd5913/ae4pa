@@ -1654,3 +1654,9 @@ Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、f
 ## 2026-12-02 经理站姿与地址发布候选
 
 用户已授权push／合入main。运行候选0a78c9f整合远端main@1bd39b5，保留保安起步、Carol v7及存档界面等新交付；仅追加文档冲突，双方内容保留。独立无缓存worktree导入、foundation、219拍剧情／英文、经理18秒真实巡逻与左右停点专项、staff_core全部退出0。运行差异仍只限经理展示及短信地址；无新增阻断风险发现。原图形与旧美术总测15条尺寸失败保留各自证据；本候选未重复全路线／图形矩阵／真人／导出验收。[发布日志与审查](qa_evidence/manager_standing_20261202/publish/README.md)，[PR #105](https://github.com/sd5913/ae4pa/pull/105) 的CI与合并结果以GitHub记录为准。
+
+## 2026-12-03 A：浏览器试玩候选
+
+在独立工作区从 `main@26b201f` 新增 `export_presets.cfg` 的 Web 预设和 `.github/workflows/godot-web.yml`，复用固定版本的 Godot 安装脚本和 PCK 检查脚本。Pages 已设为 GitHub Actions 发布，手动触发只从本仓库的 `main` 部署。
+
+本机资源包、底座、本地化和完整主线检查见 [QA 记录](qa.md#2026-12-03-浏览器试玩候选)。接力入口为 [PR #106](https://github.com/sd5913/ae4pa/pull/106)，待 Actions 构建、部署和线上试玩核对后补上首页链接。

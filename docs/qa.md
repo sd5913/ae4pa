@@ -718,3 +718,9 @@ Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、f
 ## 2026-12-02 经理站姿与地址发布候选
 
 用户已授权push／合入main。运行候选0a78c9f整合远端main@1bd39b5，保留保安起步、Carol v7及存档界面等新交付；仅追加文档冲突，双方内容保留。独立无缓存worktree导入、foundation、219拍剧情／英文、经理18秒真实巡逻与左右停点专项、staff_core全部退出0。运行差异仍只限经理展示及短信地址；无新增阻断风险发现。原图形与旧美术总测15条尺寸失败保留各自证据；本候选未重复全路线／图形矩阵／真人／导出验收。[发布日志与审查](qa_evidence/manager_standing_20261202/publish/README.md)，[PR #105](https://github.com/sd5913/ae4pa/pull/105) 的CI与合并结果以GitHub记录为准。
+
+## 2026-12-03 浏览器试玩候选
+
+以远端 `main@26b201f` 为基线，验证 `d102a79` 的 Godot 4.7.2 单线程 Web 导出预设。在 macOS 独立工作区导入退出 0，保留本机系统字体、证书读取和编辑器设置写入诊断。底座、本地化、从正常新局到实际 EXIT 的主线自动回归均退出 0。完整主线退出报告两项对象和一项资源仍在使用。
+
+`--export-pack Web` 生成约 373 MiB 的 PCK，内容核验通过，确认正式入口、英文翻译和四份运行时对白文件。线上构建与实际浏览器复测见 [PR #106](https://github.com/sd5913/ae4pa/pull/106) 的后续记录。
