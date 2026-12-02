@@ -8,7 +8,7 @@ on:
       - '.github/scripts/install_desktop_godot.sh'
       - '.github/workflows/godot-web.yml'
       - 'export_presets.cfg'
-  workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read

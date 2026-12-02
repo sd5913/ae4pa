@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_web:
+        description: Publish the Web playtest to GitHub Pages
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -88,3 +93,12 @@ jobs:
           path: ${{ runner.temp }}/godot-logs/
           if-no-files-found: ignore
           retention-days: 7
+
+  publish_web:
+    name: Publish the Web playtest
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_web && github.ref == 'refs/heads/main' && github.repository == 'sd5913/ae4pa'
+    permissions:
+      contents: read
+      id-token: write
+      pages: write
+    uses: ./.github/workflows/godot-web.yml
