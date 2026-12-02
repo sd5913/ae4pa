@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MANAGER_STANDING_REVIEW: PASS states=["CLEANING", "TURN_TO_CART", "WALK_TO_CART", "ORGANIZING", "TURN_TO_CLEAN", "WALK_TO_CLEAN"]
