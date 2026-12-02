@@ -1,0 +1,748 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+PASS: intro hides game chrome
+PASS: story has no memory rail or focus targets
+PASS: normal exploration restores HUD
+PASS: read non-prologue dialogue does not offer the prologue skip
+PASS: world dialogue hides toolbar
+PASS: opening finishes while keeping modal
+PASS: unknown archive hides all six values
+PASS: page 0 label stays on its paper: 走之前，先记两笔
+PASS: page 0 label stays on its paper: 左右方向键或 A、D 可以移动。按下 Shift 切
+PASS: page 0 label stays on its paper: 靠近人物或工作点，再按互动键。需要花时间的工作，要按
+PASS: page 0 label stays on its paper: 口袋里的小提醒
+PASS: page 0 label stays on its paper: 背包里收着工作证。佩戴最多两张，亮着的那张才是现在的
+PASS: page 0 label stays on its paper: 接下住客的任务后，先办事，再回去交付。拿到证件，可不
+PASS: page 0 label stays on its paper: 随手记：E 互动 · Q 换身份
+PASS: page 1 label stays on its paper: 夹在这里，别弄丢。
+PASS: page 1 label stays on its paper: Carol 的备忘
+PASS: page 1 label stays on its paper: 经过独眼客的开门检查时，记得让保安工作证生效。别戴错
+PASS: page 1 label stays on its paper: 保管柜里的取件权限，也要看当前身份。任务要求的包裹拿
+PASS: page 2 label stays on its paper: 夹在这里，别弄丢。
+PASS: page 2 label stays on its paper: Carol 的备忘
+PASS: page 2 label stays on its paper: 长鼻客闻得很仔细。经过它的开门检查时，要让保洁工作证
+PASS: page 2 label stays on its paper: 要打扫，先按任务要求备好清洁工具。清理干净之后，还得
+PASS: page 3 label stays on its paper: 夹在这里，别弄丢。
+PASS: page 3 label stays on its paper: Carol 的备忘
+PASS: page 3 label stays on its paper: 礼帽客很看重手续。经过它的开门检查时，经理工作证可不
+PASS: page 3 label stays on its paper: 需要管理批准时，先让经理身份生效，再到审批处办理。批
+PASS: page 4 label stays on its paper: 两张在身，其他收好
+PASS: page 4 label stays on its paper: 亮框标出当前身份。要换一组证件，就打开背包调整两个装
+PASS: page 4 label stays on its paper: 工作证只应付对应的身份检查。它不是万能钥匙，也不能替
+PASS: page 4 label stays on its paper: 别忘了回去
+PASS: page 4 label stays on its paper: 照着任务牌办理工作。需要领取的物件、批准的文件，都得
+PASS: page 4 label stays on its paper: 办完后，留点时间回原住客处交付。待交付，还不算过关。
+PASS: page 5 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 5 label stays on its paper: 姓名：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 种族：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 性格：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 爱好：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 观察记录：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 应对提示：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 6 label stays on its paper: 姓名：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 种族：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 性格：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 爱好：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 观察记录：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 应对提示：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 7 label stays on its paper: 姓名：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 种族：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 性格：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 爱好：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 观察记录：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 应对提示：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 8 label stays on its paper: 姓名：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 种族：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 性格：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 爱好：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 观察记录：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 应对提示：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 9 label stays on its paper: 姓名：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 种族：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 性格：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 爱好：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 观察记录：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 应对提示：
+PASS: page 9 label stays on its paper: ？？？
+PASS: rapid next clicks turn just one spread
+PASS: page 0 label stays on its paper: 走之前，先记两笔
+PASS: page 0 label stays on its paper: 左右方向键或 A、D 可以移动。按下 Shift 切
+PASS: page 0 label stays on its paper: 靠近人物或工作点，再按互动键。需要花时间的工作，要按
+PASS: page 0 label stays on its paper: 口袋里的小提醒
+PASS: page 0 label stays on its paper: 背包里收着工作证。佩戴最多两张，亮着的那张才是现在的
+PASS: page 0 label stays on its paper: 接下住客的任务后，先办事，再回去交付。拿到证件，可不
+PASS: page 0 label stays on its paper: 随手记：E 互动 · Q 换身份
+PASS: page 1 label stays on its paper: 夹在这里，别弄丢。
+PASS: page 1 label stays on its paper: Carol 的备忘
+PASS: page 1 label stays on its paper: 经过独眼客的开门检查时，记得让保安工作证生效。别戴错
+PASS: page 1 label stays on its paper: 保管柜里的取件权限，也要看当前身份。任务要求的包裹拿
+PASS: page 2 label stays on its paper: 夹在这里，别弄丢。
+PASS: page 2 label stays on its paper: Carol 的备忘
+PASS: page 2 label stays on its paper: 长鼻客闻得很仔细。经过它的开门检查时，要让保洁工作证
+PASS: page 2 label stays on its paper: 要打扫，先按任务要求备好清洁工具。清理干净之后，还得
+PASS: page 3 label stays on its paper: 夹在这里，别弄丢。
+PASS: page 3 label stays on its paper: Carol 的备忘
+PASS: page 3 label stays on its paper: 礼帽客很看重手续。经过它的开门检查时，经理工作证可不
+PASS: page 3 label stays on its paper: 需要管理批准时，先让经理身份生效，再到审批处办理。批
+PASS: page 4 label stays on its paper: 两张在身，其他收好
+PASS: page 4 label stays on its paper: 亮框标出当前身份。要换一组证件，就打开背包调整两个装
+PASS: page 4 label stays on its paper: 工作证只应付对应的身份检查。它不是万能钥匙，也不能替
+PASS: page 4 label stays on its paper: 别忘了回去
+PASS: page 4 label stays on its paper: 照着任务牌办理工作。需要领取的物件、批准的文件，都得
+PASS: page 4 label stays on its paper: 办完后，留点时间回原住客处交付。待交付，还不算过关。
+PASS: page 5 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 5 label stays on its paper: 姓名：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 种族：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 性格：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 爱好：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 观察记录：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 应对提示：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 6 label stays on its paper: 姓名：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 种族：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 性格：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 爱好：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 观察记录：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 应对提示：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 7 label stays on its paper: 姓名：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 种族：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 性格：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 爱好：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 观察记录：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 应对提示：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 8 label stays on its paper: 姓名：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 种族：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 性格：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 爱好：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 观察记录：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 应对提示：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 9 label stays on its paper: 姓名：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 种族：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 性格：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 爱好：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 观察记录：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 应对提示：
+PASS: page 9 label stays on its paper: ？？？
+PASS: rapid next clicks turn just one spread
+PASS: page 0 label stays on its paper: 走之前，先记两笔
+PASS: page 0 label stays on its paper: 左右方向键或 A、D 可以移动。按下 Shift 切
+PASS: page 0 label stays on its paper: 靠近人物或工作点，再按互动键。需要花时间的工作，要按
+PASS: page 0 label stays on its paper: 口袋里的小提醒
+PASS: page 0 label stays on its paper: 背包里收着工作证。佩戴最多两张，亮着的那张才是现在的
+PASS: page 0 label stays on its paper: 接下住客的任务后，先办事，再回去交付。拿到证件，可不
+PASS: page 0 label stays on its paper: 随手记：E 互动 · Q 换身份
+PASS: page 1 label stays on its paper: 夹在这里，别弄丢。
+PASS: page 1 label stays on its paper: Carol 的备忘
+PASS: page 1 label stays on its paper: 经过独眼客的开门检查时，记得让保安工作证生效。别戴错
+PASS: page 1 label stays on its paper: 保管柜里的取件权限，也要看当前身份。任务要求的包裹拿
+PASS: page 2 label stays on its paper: 夹在这里，别弄丢。
+PASS: page 2 label stays on its paper: Carol 的备忘
+PASS: page 2 label stays on its paper: 长鼻客闻得很仔细。经过它的开门检查时，要让保洁工作证
+PASS: page 2 label stays on its paper: 要打扫，先按任务要求备好清洁工具。清理干净之后，还得
+PASS: page 3 label stays on its paper: 夹在这里，别弄丢。
+PASS: page 3 label stays on its paper: Carol 的备忘
+PASS: page 3 label stays on its paper: 礼帽客很看重手续。经过它的开门检查时，经理工作证可不
+PASS: page 3 label stays on its paper: 需要管理批准时，先让经理身份生效，再到审批处办理。批
+PASS: page 4 label stays on its paper: 两张在身，其他收好
+PASS: page 4 label stays on its paper: 亮框标出当前身份。要换一组证件，就打开背包调整两个装
+PASS: page 4 label stays on its paper: 工作证只应付对应的身份检查。它不是万能钥匙，也不能替
+PASS: page 4 label stays on its paper: 别忘了回去
+PASS: page 4 label stays on its paper: 照着任务牌办理工作。需要领取的物件、批准的文件，都得
+PASS: page 4 label stays on its paper: 办完后，留点时间回原住客处交付。待交付，还不算过关。
+PASS: page 5 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 5 label stays on its paper: 姓名：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 种族：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 性格：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 爱好：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 观察记录：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: 应对提示：
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 6 label stays on its paper: 姓名：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 种族：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 性格：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 爱好：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 观察记录：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: 应对提示：
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 7 label stays on its paper: 姓名：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 种族：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 性格：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 爱好：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 观察记录：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: 应对提示：
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 8 label stays on its paper: 姓名：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 种族：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 性格：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 爱好：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 观察记录：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: 应对提示：
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 尚未遇见。先把这一页留空。
+PASS: page 9 label stays on its paper: 姓名：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 种族：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 性格：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 爱好：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 观察记录：
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: 应对提示：
+PASS: page 9 label stays on its paper: ？？？
+PASS: rapid next clicks turn just one spread
+PASS: page 0 label stays on its paper: Before I step outside
+PASS: page 0 label stays on its paper: Move with the arrow keys o
+PASS: page 0 label stays on its paper: Get close, then use the in
+PASS: page 0 label stays on its paper: A few pocket reminders
+PASS: page 0 label stays on its paper: My bag holds the IDs. I ca
+PASS: page 0 label stays on its paper: After accepting a guest’s
+PASS: page 0 label stays on its paper: Quick keys: E interact · Q
+PASS: page 1 label stays on its paper: Keep this one safe.
+PASS: page 1 label stays on its paper: Carol’s reminder
+PASS: page 1 label stays on its paper: Before passing an open-eye
+PASS: page 1 label stays on its paper: Collection permissions dep
+PASS: page 2 label stays on its paper: Keep this one safe.
+PASS: page 2 label stays on its paper: Carol’s reminder
+PASS: page 2 label stays on its paper: The long-nosed guest is ve
+PASS: page 2 label stays on its paper: For cleaning, prepare the
+PASS: page 3 label stays on its paper: Keep this one safe.
+PASS: page 3 label stays on its paper: Carol’s reminder
+PASS: page 3 label stays on its paper: The guest in the hat cares
+PASS: page 3 label stays on its paper: For management approval, a
+PASS: page 4 label stays on its paper: Two to wear, the rest in m
+PASS: page 4 label stays on its paper: The bright frame marks my
+PASS: page 4 label stays on its paper: An ID helps with its match
+PASS: page 4 label stays on its paper: Remember the return trip
+PASS: page 4 label stays on its paper: Follow the task card. Coll
+PASS: page 4 label stays on its paper: Leave time to return to th
+PASS: page 5 label stays on its paper: Not met yet. Leave this pa
+PASS: page 5 label stays on its paper: Name:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Species:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Temperament:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Likes:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Observation:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Approach:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Not met yet. Leave this pa
+PASS: page 6 label stays on its paper: Name:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Species:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Temperament:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Likes:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Observation:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Approach:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Not met yet. Leave this pa
+PASS: page 7 label stays on its paper: Name:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Species:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Temperament:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Likes:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Observation:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Approach:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Not met yet. Leave this pa
+PASS: page 8 label stays on its paper: Name:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Species:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Temperament:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Likes:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Observation:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Approach:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Not met yet. Leave this pa
+PASS: page 9 label stays on its paper: Name:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Species:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Temperament:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Likes:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Observation:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Approach:
+PASS: page 9 label stays on its paper: ？？？
+PASS: rapid next clicks turn just one spread
+PASS: page 0 label stays on its paper: Before I step outside
+PASS: page 0 label stays on its paper: Move with the arrow keys o
+PASS: page 0 label stays on its paper: Get close, then use the in
+PASS: page 0 label stays on its paper: A few pocket reminders
+PASS: page 0 label stays on its paper: My bag holds the IDs. I ca
+PASS: page 0 label stays on its paper: After accepting a guest’s
+PASS: page 0 label stays on its paper: Quick keys: E interact · Q
+PASS: page 1 label stays on its paper: Keep this one safe.
+PASS: page 1 label stays on its paper: Carol’s reminder
+PASS: page 1 label stays on its paper: Before passing an open-eye
+PASS: page 1 label stays on its paper: Collection permissions dep
+PASS: page 2 label stays on its paper: Keep this one safe.
+PASS: page 2 label stays on its paper: Carol’s reminder
+PASS: page 2 label stays on its paper: The long-nosed guest is ve
+PASS: page 2 label stays on its paper: For cleaning, prepare the
+PASS: page 3 label stays on its paper: Keep this one safe.
+PASS: page 3 label stays on its paper: Carol’s reminder
+PASS: page 3 label stays on its paper: The guest in the hat cares
+PASS: page 3 label stays on its paper: For management approval, a
+PASS: page 4 label stays on its paper: Two to wear, the rest in m
+PASS: page 4 label stays on its paper: The bright frame marks my
+PASS: page 4 label stays on its paper: An ID helps with its match
+PASS: page 4 label stays on its paper: Remember the return trip
+PASS: page 4 label stays on its paper: Follow the task card. Coll
+PASS: page 4 label stays on its paper: Leave time to return to th
+PASS: page 5 label stays on its paper: Not met yet. Leave this pa
+PASS: page 5 label stays on its paper: Name:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Species:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Temperament:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Likes:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Observation:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Approach:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Not met yet. Leave this pa
+PASS: page 6 label stays on its paper: Name:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Species:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Temperament:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Likes:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Observation:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Approach:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Not met yet. Leave this pa
+PASS: page 7 label stays on its paper: Name:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Species:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Temperament:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Likes:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Observation:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Approach:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Not met yet. Leave this pa
+PASS: page 8 label stays on its paper: Name:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Species:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Temperament:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Likes:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Observation:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Approach:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Not met yet. Leave this pa
+PASS: page 9 label stays on its paper: Name:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Species:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Temperament:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Likes:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Observation:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Approach:
+PASS: page 9 label stays on its paper: ？？？
+PASS: rapid next clicks turn just one spread
+PASS: page 0 label stays on its paper: Before I step outside
+PASS: page 0 label stays on its paper: Move with the arrow keys o
+PASS: page 0 label stays on its paper: Get close, then use the in
+PASS: page 0 label stays on its paper: A few pocket reminders
+PASS: page 0 label stays on its paper: My bag holds the IDs. I ca
+PASS: page 0 label stays on its paper: After accepting a guest’s
+PASS: page 0 label stays on its paper: Quick keys: E interact · Q
+PASS: page 1 label stays on its paper: Keep this one safe.
+PASS: page 1 label stays on its paper: Carol’s reminder
+PASS: page 1 label stays on its paper: Before passing an open-eye
+PASS: page 1 label stays on its paper: Collection permissions dep
+PASS: page 2 label stays on its paper: Keep this one safe.
+PASS: page 2 label stays on its paper: Carol’s reminder
+PASS: page 2 label stays on its paper: The long-nosed guest is ve
+PASS: page 2 label stays on its paper: For cleaning, prepare the
+PASS: page 3 label stays on its paper: Keep this one safe.
+PASS: page 3 label stays on its paper: Carol’s reminder
+PASS: page 3 label stays on its paper: The guest in the hat cares
+PASS: page 3 label stays on its paper: For management approval, a
+PASS: page 4 label stays on its paper: Two to wear, the rest in m
+PASS: page 4 label stays on its paper: The bright frame marks my
+PASS: page 4 label stays on its paper: An ID helps with its match
+PASS: page 4 label stays on its paper: Remember the return trip
+PASS: page 4 label stays on its paper: Follow the task card. Coll
+PASS: page 4 label stays on its paper: Leave time to return to th
+PASS: page 5 label stays on its paper: Not met yet. Leave this pa
+PASS: page 5 label stays on its paper: Name:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Species:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Temperament:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Likes:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Observation:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 5 label stays on its paper: Approach:
+PASS: page 5 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Not met yet. Leave this pa
+PASS: page 6 label stays on its paper: Name:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Species:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Temperament:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Likes:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Observation:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 6 label stays on its paper: Approach:
+PASS: page 6 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Not met yet. Leave this pa
+PASS: page 7 label stays on its paper: Name:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Species:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Temperament:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Likes:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Observation:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 7 label stays on its paper: Approach:
+PASS: page 7 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Not met yet. Leave this pa
+PASS: page 8 label stays on its paper: Name:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Species:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Temperament:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Likes:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Observation:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 8 label stays on its paper: Approach:
+PASS: page 8 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Not met yet. Leave this pa
+PASS: page 9 label stays on its paper: Name:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Species:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Temperament:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Likes:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Observation:
+PASS: page 9 label stays on its paper: ？？？
+PASS: page 9 label stays on its paper: Approach:
+PASS: page 9 label stays on its paper: ？？？
+PASS: rapid next clicks turn just one spread
+PASS: reopen during closing is queued safely
+PASS: close releases only notebook modal
+PASS: close releases only notebook modal
+PASS: close releases only notebook modal
+PASS: close releases only notebook modal
+PASS: close releases only notebook modal
+PASS: close releases only notebook modal
+PASS: close releases only notebook modal
+PASS: close releases only notebook modal
+PASS: close releases only notebook modal
+PASS: close releases only notebook modal
+PASS: ten complete notebook cycles
+PASS: HUD notebook click opens the production notebook
+PASS: Escape closes notebook and releases its modal
+PASS: notebook shortcut opens it
+PASS: notebook shortcut closes it
+PASS: real encounters unlock archive 5
+PASS: page 5 label stays on its paper: 观察札记 · Carol
+PASS: page 5 label stays on its paper: 线索 · 有些住客不喜欢陌生人。
+PASS: page 5 label stays on its paper: 姓名：
+PASS: page 5 label stays on its paper: 独眼客
+PASS: page 5 label stays on its paper: 种族：
+PASS: page 5 label stays on its paper: 待观察
+PASS: page 5 label stays on its paper: 性格：
+PASS: page 5 label stays on its paper: 多疑，核对得很仔细。
+PASS: page 5 label stays on its paper: 爱好：
+PASS: page 5 label stays on its paper: 待观察
+PASS: page 5 label stays on its paper: 观察记录：
+PASS: page 5 label stays on its paper: 它只凭眼前生效的身份核验。
+PASS: page 5 label stays on its paper: 应对提示：
+PASS: page 5 label stays on its paper: 开门检查时使用保安身份，或等门关好再走。任务还要另外
+PASS: real encounters unlock archive 6
+PASS: page 6 label stays on its paper: 观察札记 · Carol
+PASS: page 6 label stays on its paper: 线索 · 有些住客对气味敏感。
+PASS: page 6 label stays on its paper: 姓名：
+PASS: page 6 label stays on its paper: 长鼻客
+PASS: page 6 label stays on its paper: 种族：
+PASS: page 6 label stays on its paper: 待观察
+PASS: page 6 label stays on its paper: 性格：
+PASS: page 6 label stays on its paper: 挑剔，对气味和污渍很敏感。
+PASS: page 6 label stays on its paper: 爱好：
+PASS: page 6 label stays on its paper: 待观察
+PASS: page 6 label stays on its paper: 观察记录：
+PASS: page 6 label stays on its paper: 证件不会让脏地毯自己变干净。
+PASS: page 6 label stays on its paper: 应对提示：
+PASS: page 6 label stays on its paper: 开门检查时使用保洁身份。清洁任务要实际打扫，再返回交
+PASS: real encounters unlock archive 7
+PASS: page 7 label stays on its paper: 观察札记 · Carol
+PASS: page 7 label stays on its paper: 待观察 · 尚未取得线索。
+PASS: page 7 label stays on its paper: 姓名：
+PASS: page 7 label stays on its paper: 礼帽客
+PASS: page 7 label stays on its paper: 种族：
+PASS: page 7 label stays on its paper: 待观察
+PASS: page 7 label stays on its paper: 性格：
+PASS: page 7 label stays on its paper: 客气，却很讲究手续。
+PASS: page 7 label stays on its paper: 爱好：
+PASS: page 7 label stays on its paper: 待观察
+PASS: page 7 label stays on its paper: 观察记录：
+PASS: page 7 label stays on its paper: 它要的是办妥的手续。
+PASS: page 7 label stays on its paper: 应对提示：
+PASS: page 7 label stays on its paper: 开门检查时使用经理身份。任务审批后，仍须按目标返回回
+PASS: real encounters unlock archive 8
+PASS: page 8 label stays on its paper: 观察札记 · Carol
+PASS: page 8 label stays on its paper: 待观察 · 尚未取得线索。
+PASS: page 8 label stays on its paper: 姓名：
+PASS: page 8 label stays on its paper: 大耳客
+PASS: page 8 label stays on its paper: 种族：
+PASS: page 8 label stays on its paper: 待观察
+PASS: page 8 label stays on its paper: 性格：
+PASS: page 8 label stays on its paper: 敏感，留心走廊里的动静。
+PASS: page 8 label stays on its paper: 爱好：
+PASS: page 8 label stays on its paper: 待观察
+PASS: page 8 label stays on its paper: 观察记录：
+PASS: page 8 label stays on its paper: 它开门时，会注意附近的脚步。
+PASS: page 8 label stays on its paper: 应对提示：
+PASS: page 8 label stays on its paper: 在开门检查范围内停下，等门关好再动。
+PASS: real encounters unlock archive 9
+PASS: page 9 label stays on its paper: 观察札记 · Carol
+PASS: page 9 label stays on its paper: 待观察 · 尚未取得线索。
+PASS: page 9 label stays on its paper: 姓名：
+PASS: page 9 label stays on its paper: 门缝客
+PASS: page 9 label stays on its paper: 种族：
+PASS: page 9 label stays on its paper: 待观察
+PASS: page 9 label stays on its paper: 性格：
+PASS: page 9 label stays on its paper: 冷静，核验得一板一眼。
+PASS: page 9 label stays on its paper: 爱好：
+PASS: page 9 label stays on its paper: 待观察
+PASS: page 9 label stays on its paper: 观察记录：
+PASS: page 9 label stays on its paper: 在它面前换证，会引来额外核验。
+PASS: page 9 label stays on its paper: 应对提示：
+PASS: page 9 label stays on its paper: 提前准备身份。在开门检查范围内，不要切换或更换佩戴的
+PASS: real encounters unlock archive 5
+PASS: page 5 label stays on its paper: Field notes · Carol
+PASS: page 5 label stays on its paper: Clue · Some guests don't l
+PASS: page 5 label stays on its paper: Name:
+PASS: page 5 label stays on its paper: One-Eyed Guest
+PASS: page 5 label stays on its paper: Species:
+PASS: page 5 label stays on its paper: To observe
+PASS: page 5 label stays on its paper: Temperament:
+PASS: page 5 label stays on its paper: Suspicious; checks every d
+PASS: page 5 label stays on its paper: Likes:
+PASS: page 5 label stays on its paper: To observe
+PASS: page 5 label stays on its paper: Observation:
+PASS: page 5 label stays on its paper: It checks the identity I a
+PASS: page 5 label stays on its paper: Approach:
+PASS: page 5 label stays on its paper: Use the security ID for it
+PASS: real encounters unlock archive 6
+PASS: page 6 label stays on its paper: Field notes · Carol
+PASS: page 6 label stays on its paper: Clue · Some guests are sen
+PASS: page 6 label stays on its paper: Name:
+PASS: page 6 label stays on its paper: Long-Nosed Guest
+PASS: page 6 label stays on its paper: Species:
+PASS: page 6 label stays on its paper: To observe
+PASS: page 6 label stays on its paper: Temperament:
+PASS: page 6 label stays on its paper: Fussy; sensitive to smells
+PASS: page 6 label stays on its paper: Likes:
+PASS: page 6 label stays on its paper: To observe
+PASS: page 6 label stays on its paper: Observation:
+PASS: page 6 label stays on its paper: An ID will not clean a dir
+PASS: page 6 label stays on its paper: Approach:
+PASS: page 6 label stays on its paper: Use the housekeeping ID fo
+PASS: real encounters unlock archive 7
+PASS: page 7 label stays on its paper: Field notes · Carol
+PASS: page 7 label stays on its paper: To observe · No clues yet.
+PASS: page 7 label stays on its paper: Name:
+PASS: page 7 label stays on its paper: Top-Hat Guest
+PASS: page 7 label stays on its paper: Species:
+PASS: page 7 label stays on its paper: To observe
+PASS: page 7 label stays on its paper: Temperament:
+PASS: page 7 label stays on its paper: Courteous, but strict abou
+PASS: page 7 label stays on its paper: Likes:
+PASS: page 7 label stays on its paper: To observe
+PASS: page 7 label stays on its paper: Observation:
+PASS: page 7 label stays on its paper: It wants the paperwork pro
+PASS: page 7 label stays on its paper: Approach:
+PASS: page 7 label stays on its paper: Use the manager ID for its
+PASS: real encounters unlock archive 8
+PASS: page 8 label stays on its paper: Field notes · Carol
+PASS: page 8 label stays on its paper: To observe · No clues yet.
+PASS: page 8 label stays on its paper: Name:
+PASS: page 8 label stays on its paper: Big-Eared Guest
+PASS: page 8 label stays on its paper: Species:
+PASS: page 8 label stays on its paper: To observe
+PASS: page 8 label stays on its paper: Temperament:
+PASS: page 8 label stays on its paper: Sensitive to movement in t
+PASS: page 8 label stays on its paper: Likes:
+PASS: page 8 label stays on its paper: To observe
+PASS: page 8 label stays on its paper: Observation:
+PASS: page 8 label stays on its paper: When its door opens, it no
+PASS: page 8 label stays on its paper: Approach:
+PASS: page 8 label stays on its paper: Stop within its open-door
+PASS: real encounters unlock archive 9
+PASS: page 9 label stays on its paper: Field notes · Carol
+PASS: page 9 label stays on its paper: To observe · No clues yet.
+PASS: page 9 label stays on its paper: Name:
+PASS: page 9 label stays on its paper: Door-Gap Guest
+PASS: page 9 label stays on its paper: Species:
+PASS: page 9 label stays on its paper: To observe
+PASS: page 9 label stays on its paper: Temperament:
+PASS: page 9 label stays on its paper: Calm and methodical in its
+PASS: page 9 label stays on its paper: Likes:
+PASS: page 9 label stays on its paper: To observe
+PASS: page 9 label stays on its paper: Observation:
+PASS: page 9 label stays on its paper: Changing IDs in front of i
+PASS: page 9 label stays on its paper: Approach:
+PASS: page 9 label stays on its paper: Prepare my ID first. Do no
+PASS: page leaf cleans up after closing
+PASS: equipment button raised and narrowed
+PASS: equipment label fits its button
+PASS: equipment button raised and narrowed
+PASS: equipment label fits its button
+PASS: equipment button raised and narrowed
+PASS: equipment label fits its button
+PASS: equipment button raised and narrowed
+PASS: equipment label fits its button
+PASS: equipment button raised and narrowed
+PASS: equipment label fits its button
+PASS: equipment button raised and narrowed
+PASS: equipment label fits its button
+PASS: equipment button raised and narrowed
+PASS: equipment label fits its button
+PASS: equipment button raised and narrowed
+PASS: equipment label fits its button
+PASS: equipment button raised and narrowed
+PASS: equipment label fits its button
+PASS: equipment button raised and narrowed
+PASS: equipment label fits its button
+PASS: equipment button raised and narrowed
+PASS: equipment label fits its button
+PASS: equipment button raised and narrowed
+PASS: equipment label fits its button
+NOTEBOOK_POLISH: PASS

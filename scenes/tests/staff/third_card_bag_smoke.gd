@@ -109,8 +109,15 @@ func _run() -> void:
 	_expect(cards.export_snapshot() == snapshot,"Floor travel preserves all cards and equipment")
 	cards.equip_card("SECURITY",0)
 	_expect(cards.restore_snapshot(snapshot) and cards.export_snapshot() == snapshot,"Checkpoint card restore restores exact three-card/two-slot state")
+	var playbacks: Array[WeakRef] = []
+	for audio: AudioStreamPlayer in main.find_children("*","AudioStreamPlayer",true,false):
+		if audio.playing: playbacks.append(weakref(audio.get_stream_playback()))
 	main.queue_free()
 	await process_frame
+	var deadline := Time.get_ticks_msec()+1000
+	while playbacks.any(func(value: WeakRef): return value.get_ref()!=null) and Time.get_ticks_msec()<deadline:
+		await create_timer(0.01).timeout
+	_expect(playbacks.all(func(value: WeakRef): return value.get_ref()==null),"Scene audio releases before ending the headless process")
 	game.set_process(true)
 	for message in failures:
 		printerr("FAIL: ",message)

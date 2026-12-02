@@ -58,6 +58,9 @@ func _ready() -> void:
 	stack.move_child(stack.get_node("TaskPlate"), 0)
 	stack.move_child(%NoticeRow, stack.get_child_count() - 1)
 	_arrange_edge_hud()
+	GameManager.modal_changed.connect(_sync_story_chrome)
+	GameManager.state_changed.connect(_sync_story_chrome.unbind(1))
+	_sync_story_chrome()
 	_refresh()
 
 func _arrange_edge_hud() -> void:
@@ -102,6 +105,7 @@ func _notification(what: int) -> void:
 
 
 func _process(_delta: float) -> void:
+	_sync_story_chrome()
 	# Read A's authoritative clock for display; this UI does not advance a timer.
 	_refresh_task_display()
 	if is_instance_valid(_notice_source):
@@ -296,3 +300,14 @@ func _trim_frame(source: Texture2D) -> Texture2D:
 		cropped.region = Rect2(Rect2i(low,high-low+Vector2i.ONE).grow(1).intersection(Rect2i(Vector2i.ZERO,image.get_size())))
 		_frame_crops[source] = cropped
 	return _frame_crops[source]
+
+func _sync_story_chrome() -> void:
+	if not is_inside_tree(): return
+	var story := preload("res://scenes/ui/story_chrome_guard.gd").active(get_tree())
+	for path: String in ["Margin", "EdgeActions"]:
+		var chrome := get_node_or_null(path) as Control
+		if chrome == null: continue
+		if story:
+			var focused := get_viewport().gui_get_focus_owner()
+			if focused != null and (focused == chrome or chrome.is_ancestor_of(focused)): focused.release_focus()
+		chrome.visible = not story

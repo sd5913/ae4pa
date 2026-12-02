@@ -703,3 +703,7 @@ cleaner_v4退出0；更新后的cleaner_animation_review在独立APPDATA、fixed
 ## D 存档截图与失败演出恢复（2026-11-30）
 
 功能分支 ffc4cfd（树 c510c63）已恢复真实截图存档、三列对齐、三人被追上 CG 和 Carol／Terese 成功文案，保留先前八项 UI 修正；合入 main@58e3536。环境清理后已重新验证，结果、夹具、截图及未验范围见[交接](qa_evidence/d_recovered_memory_20261130/README.md)。尚未合并 main 或同步用户 Windows。
+
+### 2026-12-02 D 剧情按钮与双页笔记
+
+基线1bd39b5，分支codex/story-notebook-polish。十跨页中英文三窗口、开合/翻页/键盘/拖放、遇怪档案与原存读档回归通过；自动化与图形夹具证据、测试迁移和未验范围见[本轮记录](qa_evidence/notebook_polish_20261202/README.md)。未人工完整通关或验收导出包。

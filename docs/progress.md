@@ -1637,3 +1637,7 @@ cleaner_v4退出0；更新后的cleaner_animation_review在独立APPDATA、fixed
 ### 2026-11-30 保洁单帧发布候选
 
 用户已授权推送并同步main。快进到main@bc5d608后，增量导入、headless单帧/实际巡逻专项和cleaner_v4再次退出0；差异仍仅保洁展示、既有专项与文档。完整图形检查仍保留120秒超时限制，不能标为通过。日志与审查范围见[发布复验](qa_evidence/cleaner_single_pose_20261130/README.md#同步main后的发布复验)，远端CI和合并状态以对应PR为准。
+
+### 2026-12-02 D 剧情按钮与双页笔记
+
+基线1bd39b5，分支codex/story-notebook-polish。十跨页中英文三窗口、开合/翻页/键盘/拖放、遇怪档案与原存读档回归通过；自动化与图形夹具证据、测试迁移和未验范围见[本轮记录](qa_evidence/notebook_polish_20261202/README.md)。未人工完整通关或验收导出包。

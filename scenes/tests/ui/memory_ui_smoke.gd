@@ -43,17 +43,10 @@ func run() -> void:
 	check(not History.entries.is_empty(), "history records actual displayed story text")
 	var original_index: int = story._line_index
 	var original_count := History.entries.size()
-	var history_button: Button = story.get_node("MemoryRail").get_child(2)
-	# Send real viewport events through _input and GUI dispatch, not pressed.emit().
-	var click_position := history_button.get_global_rect().get_center()
-	for pressed in [true,false]:
-		var mouse := InputEventMouseButton.new()
-		mouse.button_index = MOUSE_BUTTON_LEFT
-		mouse.position = click_position
-		mouse.pressed = pressed
-		root.push_input(mouse, true)
-		await process_frame
-	check(memory._root.visible and memory._mode == "history", "dialogue rail receives a real GUI click without advancing underneath")
+	check(story.get_node_or_null("MemoryRail")==null,"story has no memory buttons or hidden click targets")
+	memory.open("history") # Retained history API, without a player-facing story rail.
+	await settle()
+	check(memory._root.visible and memory._mode=="history","history API opens without changing the story beat")
 	check(memory._board.is_ancestor_of(root.gui_get_focus_owner()), "opening a page transfers keyboard focus away from the underlying story")
 	await shot("history")
 	check(root.get_node("GameManager").has_method("set_modal_open") and not root.get_node("GameManager").is_world_input_allowed(), "memory page preserves the underlying story modal")

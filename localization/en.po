@@ -3104,3 +3104,15 @@ msgstr "...We were so close."
 
 msgid "还没完。先别松手。"
 msgstr "It's not over. Don't let go."
+
+msgid "装备到 A"
+msgstr "Equip A"
+
+msgid "装备到 B"
+msgstr "Equip B"
+
+msgid "待观察"
+msgstr "To observe"
+
+msgid "独眼客只认可保安身份。将保安工作证切为当前身份后再经过。"
+msgstr "Activate the security ID before passing its check."

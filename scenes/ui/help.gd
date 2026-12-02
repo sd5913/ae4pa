@@ -1,57 +1,72 @@
 extends Control
-
 const CardDisplay = preload("res://scenes/ui/card_display.gd")
+const Roles = preload("res://scenes/ui/dialogue_roles.gd")
 const PAGE_COUNT := 10
 const MODAL_ID := "help"
 const DEFAULT_CODEX_PATH := "user://monster_codex_seen.cfg"
-const CARD_PAGES := [
-	{"id": "SECURITY", "name": "保安工作证", "rule": "独眼客 EYE 检查时安全；只保护独眼客。"},
-	{"id": "CLEANER", "name": "保洁工作证", "rule": "长鼻客 NOSE 检查时安全；只保护长鼻客。"},
-	{"id": "MANAGER", "name": "经理工作证", "rule": "礼帽客 HAT 检查时安全；只保护礼帽客。"},
-]
-const MONSTER_PAGES := [
-	{"id": "EYE", "name": "独眼客", "art": "eye", "rule": "游玩中，门 OPEN 且在范围内：当前卡非 SECURITY → WRONG_CARD；用保安卡或等关门。"},
-	{"id": "NOSE", "name": "长鼻客", "art": "nose", "rule": "游玩中，门 OPEN 且在范围内：当前卡非 CLEANER → WRONG_CARD；用保洁卡或等关门。"},
-	{"id": "HAT", "name": "礼帽客", "art": "hat", "rule": "游玩中，门 OPEN 且在范围内：当前卡非 MANAGER → WRONG_CARD；用经理卡或等关门。"},
-	{"id": "EAR", "name": "大耳客", "art": "ear", "rule": "游玩中，门 OPEN 且在范围内仍移动 → MOVED_NEAR_EAR；停步，等门关再走。"},
-	{"id": "CHECKER", "name": "门缝客", "art": "checker", "rule": "游玩中，门 OPEN 且在范围内主动切卡或更换佩戴槽 → SWITCHED_NEAR_CHECKER；提前选卡，门前不换证。"},
-]
-const MONSTER_SHEETS := {
-	"EYE": preload("res://assets/final/monster_idle/eye_idle_sheet.png"),
-	"NOSE": preload("res://assets/final/monster_idle/nose_idle_sheet.png"),
-	"HAT": preload("res://assets/final/monster_idle/hat_idle_sheet.png"),
-	"EAR": preload("res://assets/final/monster_idle/ear_idle_sheet.png"),
-	"CHECKER": preload("res://assets/final/monster_idle/checker_idle_sheet.png"),
-}
-
+const NotebookContent = preload("res://scenes/ui/notebook_content.gd")
+const MONSTER_PAGES := [{"id":"EYE"},{"id":"NOSE"},{"id":"HAT"},{"id":"EAR"},{"id":"CHECKER"}]
+const MONSTER_SHEETS := {"EYE":true,"NOSE":true,"HAT":true,"EAR":true,"CHECKER":true}
 var _previous_focus: Control
 var _page_index := 0
 var _seen_in_run: Dictionary = {}
 var _codex_path := DEFAULT_CODEX_PATH
-
+var _busy := false
+var _closing := false
+var _reopen_requested := false
+var _motion: Tween
+var _ratio := 1.0
+var _data: Dictionary
+var _ink: SystemFont
+@onready var _book: Control = $Book
 @onready var _page_title: Label = %PageTitle
 @onready var _work_card_page: GridContainer = %WorkCardPage
 @onready var _monster_page: VBoxContainer = %MonsterPage
+@onready var _right: VBoxContainer = %RightPage
 @onready var _page_indicator: Label = %PageIndicator
 @onready var _previous_button: Button = %PreviousButton
 @onready var _next_button: Button = %NextButton
 
-
 func _ready() -> void:
+	_data = NotebookContent.DATA.duplicate(true)
+	_ink = SystemFont.new()
+	_ink.fallbacks = [preload("res://assets/final/fonts/hotel_staff_cjk.otf")]
+	var note_theme: Theme = theme.duplicate()
+	note_theme.default_font = _ink
+	theme = note_theme
+	_page_title.add_theme_font_override("font",_ink)
+	var close: Button = %CloseButton
+	close.icon = null
+	for state in ["normal","hover","pressed","focus","disabled"]: close.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+	var glyph := TextureRect.new()
+	glyph.texture = preload("res://assets/final/ui/memory/icons/close.svg")
+	glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	glyph.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	glyph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	close.add_child(glyph)
+	glyph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	visibility_changed.connect(_sync_modal_state)
 	resized.connect(_layout_book)
-	_layout_book()
 	GameManager.monster_encounter_requested.connect(_on_monster_encounter)
+	GameManager.modal_changed.connect(_on_world_modal_reset)
+	_layout_book()
 	_show_page(0)
 	_sync_modal_state()
 
-
 func _layout_book() -> void:
 	if not is_node_ready(): return
-	var width := minf(900.0, maxf(320.0, size.x - 48.0))
-	$Center/Panel.custom_minimum_size.x = width
-	$Center/Panel/Content/Scroll.custom_minimum_size.y = minf(350.0, maxf(160.0, size.y - 240.0))
-	$Center/Panel/Content/Scroll/Pages.custom_minimum_size.x = width - 80.0
+	_ratio = minf(1.0,minf((size.x-128.0)/1120.0,(size.y-80.0)/574.0))
+	_ratio = maxf(0.1,_ratio)
+	_book.position = (size-Vector2(1120,574))*0.5
+	_book.scale = Vector2.ONE*_ratio
+	_book.pivot_offset = Vector2(560,287)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready(): _show_page(_page_index)
+
+func _en() -> bool: return TranslationServer.get_locale().begins_with("en")
+func _text(pair: Array) -> String: return str(pair[1] if _en() else pair[0])
+func _word(zh: String,en: String) -> String: return en if _en() else zh
 
 func _mapped_press(event: InputEvent, action: StringName) -> bool:
 	if not event.is_pressed() or event.is_echo(): return false
@@ -65,8 +80,8 @@ func _mapped_press(event: InputEvent, action: StringName) -> bool:
 	return false
 
 func _input(event: InputEvent) -> void:
-	var help_pressed := _mapped_press(event, &"open_help")
-	if visible and (_mapped_press(event, &"pause") or help_pressed):
+	var help_pressed := _mapped_press(event,&"open_help")
+	if visible and (_mapped_press(event,&"pause") or help_pressed):
 		close_help()
 		get_viewport().set_input_as_handled()
 	elif not visible and help_pressed and (GameManager.game_state == "MENU" or GameManager.is_world_input_allowed()):
@@ -74,36 +89,77 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _sync_modal_state() -> void:
-	if GameManager.has_method("set_modal_open"):
-		GameManager.set_modal_open(MODAL_ID, visible)
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("open_help"):
-		return
-	if visible:
-		close_help()
-	else:
-		open_help()
-	get_viewport().set_input_as_handled()
-
+	GameManager.set_modal_open(MODAL_ID,visible)
+	if not visible and is_instance_valid(_motion):
+		_motion.kill()
+		_busy = false
+		_closing = false
+		_reopen_requested = false
 
 func open_help() -> void:
 	if visible:
+		if _closing: _reopen_requested = true
 		return
 	_previous_focus = get_viewport().gui_get_focus_owner()
 	_refresh_encounter_records()
+	%PageContents.scale = Vector2.ONE
+	_right.scale = Vector2.ONE
+	%TurningPaper.hide()
+	for item in [_work_card_page,_monster_page,_page_title]: item.modulate.a = 1.0
 	_show_page(0)
 	show()
-	%CloseButton.grab_focus()
-
+	_layout_book()
+	_busy = true
+	_book.scale.x = _ratio*0.06
+	_book.modulate.a = 0.0
+	_motion = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+	_motion.tween_property(_book,"scale:x",_ratio,0.48).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_motion.tween_property(_book,"modulate:a",1.0,0.25)
+	_motion.chain().tween_callback(func():
+		_busy = false
+		_layout_book()
+		%CloseButton.grab_focus()
+	)
 
 func close_help() -> void:
-	hide()
-	if is_instance_valid(_previous_focus) and _previous_focus.is_visible_in_tree():
-		_previous_focus.grab_focus()
-	_previous_focus = null
+	if not visible or _closing: return
+	if is_instance_valid(_motion): _motion.kill()
+	_busy = true
+	_closing = true
+	_motion = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+	_motion.tween_property(_book,"scale:x",_ratio*0.06,0.30).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	_motion.tween_property(_book,"modulate:a",0.0,0.30)
+	_motion.chain().tween_callback(func():
+		var reopen := _reopen_requested
+		_reopen_requested = false
+		hide()
+		_busy = false
+		_closing = false
+		if is_instance_valid(_previous_focus) and _previous_focus.is_visible_in_tree(): _previous_focus.grab_focus()
+		_previous_focus = null
+		if reopen:
+			open_help()
+	)
 
+func _turn(index: int) -> void:
+	if _busy or index == _page_index: return
+	_busy = true
+	var spread: Control = _right
+	spread.pivot_offset = Vector2(0,210)
+	%TurningPaper.show()
+	%TurningPaper.scale.x = 1.0
+	_motion = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_motion.parallel().tween_property(%TurningPaper,"scale:x",0.04,0.14)
+	_motion.parallel().tween_property(spread,"scale:x",0.04,0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	for item in [_work_card_page,_monster_page,_page_title]: _motion.parallel().tween_property(item,"modulate:a",0.0,0.14)
+	_motion.tween_callback(func(): _show_page(index))
+	_motion.parallel().tween_property(%TurningPaper,"scale:x",1.0,0.16)
+	_motion.parallel().tween_property(spread,"scale:x",1.0,0.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	for item in [_work_card_page,_monster_page,_page_title]: _motion.parallel().tween_property(item,"modulate:a",1.0,0.16)
+	_motion.tween_callback(func():
+		%TurningPaper.hide()
+		_busy = false
+	)
 
 func set_codex_path_for_test(path: String) -> void:
 	_codex_path = path
@@ -116,12 +172,10 @@ func reset_codex_file_for_test() -> void:
 
 
 func next_page() -> void:
-	_show_page(mini(_page_index + 1, PAGE_COUNT - 1))
-
+	_turn(mini(_page_index + 1, PAGE_COUNT - 1))
 
 func previous_page() -> void:
-	_show_page(maxi(_page_index - 1, 0))
-
+	_turn(maxi(_page_index - 1, 0))
 
 func _on_monster_encounter(context: Dictionary) -> void:
 	var monster_id := str(context.get("monster_type", ""))
@@ -163,114 +217,106 @@ func _is_seen(monster_id: String) -> bool:
 	return bool(_seen_in_run.get(monster_id, false)) or GameManager.has_met_monster(monster_id)
 
 
-func _show_page(page_index: int) -> void:
-	_page_index = clampi(page_index, 0, PAGE_COUNT - 1)
-	_work_card_page.visible = false
-	_monster_page.visible = false
-	if _page_index == 0:
-		_page_title.text = "夜班操作"
-		_show_text_page(_work_card_page, [
-			"A / ←　向左移动",
-			"D / →　向右移动",
-			"E　交谈、工作交互、楼梯与出口",
-			"Q　切换当前生效工作证",
-			"I　打开背包　　H　打开本手册　　Esc　暂停菜单",
-		])
-	elif _page_index in [1, 2, 3]:
-		var card: Dictionary = CARD_PAGES[_page_index - 1]
-		_page_title.text = str(card.name)
-		_show_card_page(card)
-	elif _page_index == 4:
-		_page_title.text = "佩戴与任务"
-		_show_text_page(_work_card_page, [
-			"最多佩戴两张工作证；当前生效身份由高亮槽位标记。",
-			"按 Q 切换生效槽；按 I 打开背包调整佩戴槽。",
-			"工作证只匹配对应身份检查，不提供速度或通用开门权限。",
-			"接受任务后，按目标使用身份完成实际工作，并返回住客处交付。",
-		])
-	else:
-		var monster: Dictionary = MONSTER_PAGES[_page_index - 5]
-		_show_monster_page(monster)
-	_page_indicator.text = "%d / %d" % [_page_index + 1, PAGE_COUNT]
-	_previous_button.disabled = _page_index == 0
-	_next_button.disabled = _page_index == PAGE_COUNT - 1
 
+func _label(text_value: String, heading: bool = false) -> Label:
+	var label := Label.new()
+	label.text = text_value
+	label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	label.size_flags_vertical = Control.SIZE_FILL
+	label.add_theme_font_override("font",_ink)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_font_size_override("font_size",24 if heading else 20)
+	label.add_theme_color_override("font_color",Color("62451f") if heading else Color("3c362b"))
+	label.add_theme_constant_override("line_spacing",5)
+	return label
 
 func _clear(container: Control) -> void:
 	for child: Node in container.get_children():
 		container.remove_child(child)
 		child.queue_free()
 
-
-func _show_text_page(container: GridContainer, lines: Array[String]) -> void:
-	container.columns = 1
-	container.visible = true
-	_clear(container)
-	for line_text: String in lines:
-		var line := Label.new()
-		line.text = line_text
-		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		line.add_theme_font_size_override("font_size", 22)
-		line.add_theme_color_override("font_color", Color("493827"))
-		container.add_child(line)
-
-
-func _show_card_page(card: Dictionary) -> void:
-	_work_card_page.columns = 1
-	_work_card_page.visible = true
+func _show_page(index: int) -> void:
+	if _data.is_empty(): return
+	_ink.font_names = PackedStringArray(["Segoe Print","Comic Sans MS"] if _en() else ["KaiTi","STKaiti"])
+	_page_index = clampi(index,0,PAGE_COUNT-1)
+	%PaperNote.visible = _page_index<5
 	_clear(_work_card_page)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 34)
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var icon := TextureRect.new()
-	icon.texture = CardDisplay.art_for(str(card.id))
-	icon.custom_minimum_size = Vector2(300, 220)
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(icon)
-	var description := VBoxContainer.new()
-	description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	description.custom_minimum_size.x = 360
-	description.add_theme_constant_override("separation", 18)
-	var identity := Label.new()
-	identity.text = str(card.id)
-	identity.add_theme_font_size_override("font_size", 25)
-	identity.add_theme_color_override("font_color", Color("8b5c28"))
-	description.add_child(identity)
-	var rule := Label.new()
-	rule.text = str(card.rule)
-	rule.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	rule.add_theme_font_size_override("font_size", 22)
-	rule.add_theme_color_override("font_color", Color("493827"))
-	description.add_child(rule)
-	row.add_child(description)
-	_work_card_page.add_child(row)
-
-
-func _show_monster_page(monster: Dictionary) -> void:
-	_monster_page.visible = true
 	_clear(_monster_page)
-	var seen := _is_seen(str(monster.id))
-	_page_title.text = str(monster.name) if seen else "未知住客"
+	_clear(_right)
+	_work_card_page.visible = _page_index<5
+	_monster_page.visible = _page_index>=5
+	_work_card_page.columns = 1
+	if _page_index in [0,4]:
+		var page: Dictionary = _data.controls if _page_index==0 else _data.equipment
+		_page_title.text = _text(page.title)
+		for i in page.left.size(): _work_card_page.add_child(_label(_text(page.left[i]),i==0))
+		for i in page.right.size(): _right.add_child(_label(_text(page.right[i]),i==0))
+		if _page_index==0:
+			var keys := _label(_word("随手记：", "Quick keys: ")+_key("interact")+_word(" 互动 · "," interact · ")+_key("switch_id")+_word(" 换身份", " switch ID"))
+			_right.add_child(keys)
+	elif _page_index<4:
+		var card: Dictionary = _data.cards[_page_index-1]
+		_page_title.text = _text(card.title)
+		_work_card_page.add_child(_art(CardDisplay.art_for(card.id),Vector2(250,260)))
+		_work_card_page.add_child(_label(_word("夹在这里，别弄丢。","Keep this one safe.")))
+		_right.add_child(_label(_word("Carol 的备忘","Carol’s reminder"),true))
+		_right.add_child(_label(_text(card.note)))
+		_right.add_child(_label(_text(card.job)))
+	else:
+		_show_monster_page(_data.monsters[_page_index-5])
+	_page_indicator.text = "%d / %d"%[_page_index+1,PAGE_COUNT]
+	%LeftNumber.text = str(_page_index*2+1)
+	%RightNumber.text = str(_page_index*2+2)
+	_previous_button.text = _word("上一页","Back")
+	_next_button.text = _word("下一页","Next")
+	_previous_button.disabled = _page_index==0
+	_next_button.disabled = _page_index==PAGE_COUNT-1
+
+func _key(action: String) -> String:
+	for event in InputMap.action_get_events(action):
+		if event is InputEventKey: return OS.get_keycode_string(event.physical_keycode if event.physical_keycode != 0 else event.keycode)
+	return _word("未绑定","Unbound")
+
+func _art(texture: Texture2D, minimum: Vector2) -> TextureRect:
 	var art := TextureRect.new()
-	var atlas := AtlasTexture.new()
-	atlas.atlas = MONSTER_SHEETS[str(monster.id)]
-	atlas.region = Rect2(0, 0, 362, 543)
-	art.texture = atlas
-	art.custom_minimum_size = Vector2(200, 300)
+	art.texture = texture
+	art.custom_minimum_size = minimum
+	art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if not seen:
-		art.modulate = Color(0.025, 0.035, 0.045, 1.0)
-	_monster_page.add_child(art)
-	var rule := Label.new()
-	rule.text = str(monster.rule) if seen else "尚未遇见。首次实际遇见后，才会解锁住客档案。"
-	rule.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	rule.add_theme_font_size_override("font_size", 20)
-	rule.add_theme_color_override("font_color", Color("493827"))
-	_monster_page.add_child(rule)
+	return art
+
+func _show_monster_page(monster: Dictionary) -> void:
+	var seen := _is_seen(monster.id)
+	_page_title.text = Roles.display_name(monster.id) if seen else _word("未知住客","Unknown guest")
+	_monster_page.add_child(_art(Roles.portrait(monster.id) if seen else preload("res://scenes/ui/notebook_unknown.svg"),Vector2(260,240)))
+	_monster_page.add_child(_label(_word("观察札记 · Carol","Field notes · Carol") if seen else _word("尚未遇见。先把这一页留空。","Not met yet. Leave this page blank.")))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation",12)
+	grid.add_theme_constant_override("v_separation",9)
+	_right.add_child(grid)
+	var fields := [_word("姓名：","Name:"),_word("种族：","Species:"),_word("性格：","Temperament:"),_word("爱好：","Likes:"),_word("观察记录：","Observation:"),_word("应对提示：","Approach:")]
+	var values := [Roles.display_name(monster.id),_word("待观察","To observe"),_text(monster.personality),_word("待观察","To observe"),_text(monster.observation),_text(monster.tip)]
+	for i in fields.size():
+		var field := _label(fields[i])
+		field.custom_minimum_size.x = 108 if _en() else 100
+		field.add_theme_font_size_override("font_size",18)
+		var value := _label(str(values[i]) if seen else "？？？")
+		value.custom_minimum_size.x = 240
+		value.add_theme_font_size_override("font_size",18)
+		grid.add_child(field)
+		grid.add_child(value)
+
+func _on_world_modal_reset() -> void:
+	# Loading/retrying can clear all world modals while the closing tween is active.
+	if visible and _closing and not GameManager.get_open_modals().has(MODAL_ID):
+		hide()
+		_previous_focus = null
+
+func _exit_tree() -> void:
+	if is_instance_valid(_motion): _motion.kill()
+	if is_instance_valid(GameManager): GameManager.set_modal_open(MODAL_ID,false)
