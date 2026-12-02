@@ -713,3 +713,8 @@ Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、f
 ## D 存档截图与失败演出恢复（2026-11-30）
 
 功能分支 ffc4cfd（树 c510c63）已恢复真实截图存档、三列对齐、三人被追上 CG 和 Carol／Terese 成功文案，保留先前八项 UI 修正；合入 main@58e3536。环境清理后已重新验证，结果、夹具、截图及未验范围见[交接](qa_evidence/d_recovered_memory_20261130/README.md)。尚未合并 main 或同步用户 Windows。
+
+
+## 2026-12-02 经理站姿与地址发布候选
+
+用户已授权push／合入main。运行候选0a78c9f整合远端main@1bd39b5，保留保安起步、Carol v7及存档界面等新交付；仅追加文档冲突，双方内容保留。独立无缓存worktree导入、foundation、219拍剧情／英文、经理18秒真实巡逻与左右停点专项、staff_core全部退出0。运行差异仍只限经理展示及短信地址；无新增阻断风险发现。原图形与旧美术总测15条尺寸失败保留各自证据；本候选未重复全路线／图形矩阵／真人／导出验收。[发布日志与审查](qa_evidence/manager_standing_20261202/publish/README.md)，[PR #105](https://github.com/sd5913/ae4pa/pull/105) 的CI与合并结果以GitHub记录为准。

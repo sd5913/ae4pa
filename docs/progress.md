@@ -1649,3 +1649,8 @@ Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、f
 ## 2026-12-02 开场手机短信改为街道地址（本地）
 
 在 `codex/manager-idle-frames-20261202`（基线 main@58e3536925932657853a1b919553265695562fc9）保留经理修改，将开场“三楼”“309号房”合并成一条“布莱克莫尔街23号”，英文“23 Blackmoor Street”；同步正式TSV、剧情JSON、翻译和旧测试计数／下标。Windows Godot4.7.2增量导入退出0（编辑器设置诊断保留），219拍剧情／英文检查及中英三尺寸真实main手机输入／衔接检查均退出0，60幅Compatibility截图，六张地址图已目视。初次漏同步正式TSV的失败日志保留，final复测已通过。不替代干净检出、完整路线、真人、导出或跨平台验收；未提交推送。下次入口：重启本机游戏检查开场新地址，旧进程短信不会热更新。[命令、日志、画面和限制](qa_evidence/phone_address_20261202/README.md)。
+
+
+## 2026-12-02 经理站姿与地址发布候选
+
+用户已授权push／合入main。运行候选0a78c9f整合远端main@1bd39b5，保留保安起步、Carol v7及存档界面等新交付；仅追加文档冲突，双方内容保留。独立无缓存worktree导入、foundation、219拍剧情／英文、经理18秒真实巡逻与左右停点专项、staff_core全部退出0。运行差异仍只限经理展示及短信地址；无新增阻断风险发现。原图形与旧美术总测15条尺寸失败保留各自证据；本候选未重复全路线／图形矩阵／真人／导出验收。[发布日志与审查](qa_evidence/manager_standing_20261202/publish/README.md)，[PR #105](https://github.com/sd5913/ae4pa/pull/105) 的CI与合并结果以GitHub记录为准。
