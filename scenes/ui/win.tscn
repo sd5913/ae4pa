@@ -61,7 +61,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
-text = "你和同伴成功逃出了旅馆。"
+text = "Carol 和 Terese 成功逃出了旅馆。"
 
 [node name="StatisticsNote" type="Label" parent="Center/Panel/Content"]
 unique_name_in_owner = true

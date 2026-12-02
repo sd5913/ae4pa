@@ -3077,3 +3077,27 @@ msgstr "Right here. Everyone drags a foot when they reach this spot. Dry it off,
 #. Existing main staff-workroom dialogue: missing English coverage found during CG release verification
 msgid "Carol 装上保洁证和保安证。她分别领取清洁工具和巡房记录，完成走廊清理后回 204 交付。"
 msgstr "Carol equips the cleaner and security IDs. She collects the cleaning tools and patrol record, cleans the corridor, and returns to 204 to report back."
+
+msgid "收藏"
+msgstr "Collected"
+
+msgid "装备"
+msgstr "Equipped"
+
+msgid "旧存档未附截图"
+msgstr "No screenshot in this older save"
+
+msgid "Carol 和 Terese 成功逃出了旅馆。"
+msgstr "Carol and Terese escaped the hotel."
+
+msgid "到此为止。两位，请跟我回前台。"
+msgstr "That's far enough. Both of you, back to the front desk."
+
+msgid "站我后面，Terese。"
+msgstr "Stay behind me, Terese."
+
+msgid "……我们明明就快到了。"
+msgstr "...We were so close."
+
+msgid "还没完。先别松手。"
+msgstr "It's not over. Don't let go."

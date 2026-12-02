@@ -25,12 +25,14 @@ var _slots: Array = []
 var _tabs: Dictionary = {}
 var _previous_focus: Control
 var _confirmed_action: Callable
+var _opening := false
+var _open_generation := 0
 
 static func open_page(mode: String) -> void:
 	if is_instance_valid(active): active.open(mode)
 
 static func is_open() -> bool:
-	return is_instance_valid(active) and active._root.visible
+	return is_instance_valid(active) and (active._root.visible or active._opening)
 
 func _ready() -> void:
 	active = self
@@ -74,7 +76,7 @@ func _ready() -> void:
 	for state in ["normal","hover","pressed","focus"]: close.add_theme_stylebox_override(state,StyleBoxEmpty.new())
 	heading.add_child(close)
 	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override("separation",8)
+	tabs.add_theme_constant_override("separation",10)
 	_content.add_child(tabs)
 	for mode: String in LABELS:
 		var button := Button.new()
@@ -84,7 +86,7 @@ func _ready() -> void:
 		button.add_theme_constant_override("icon_max_width",26)
 		button.add_theme_constant_override("h_separation",8)
 		button.add_theme_font_size_override("font_size",18)
-		button.custom_minimum_size.y = 44
+		button.custom_minimum_size = Vector2(300,44)
 		button.toggle_mode = true
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(open.bind(mode))
@@ -92,16 +94,20 @@ func _ready() -> void:
 		_tabs[mode] = button
 	_auto.custom_minimum_size.y = 40
 	_auto.pressed.connect(func() -> void: _automatic = not _automatic; _selected = -1 if _automatic else 0; refresh())
-	_content.add_child(_auto)
+	_auto.custom_minimum_size.x = 150
+	_auto.add_theme_font_size_override("font_size",16)
 	_filter.item_selected.connect(func(_value: int) -> void: _render_history())
 	_content.add_child(_filter)
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_content.add_child(_scroll)
 	_scroll.add_child(_grid)
 	_scroll.add_child(_history)
 	_grid.add_theme_constant_override("h_separation",10)
 	_grid.add_theme_constant_override("v_separation",10)
+	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_history.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_history.add_theme_constant_override("separation",12)
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation",12)
@@ -110,6 +116,7 @@ func _ready() -> void:
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.add_theme_font_size_override("font_size",14)
 	footer.add_child(_status)
+	footer.add_child(_auto)
 	var back := Button.new()
 	back.text = "返回"
 	back.custom_minimum_size = Vector2(110,44)
@@ -140,10 +147,25 @@ func has_loadable_memory() -> bool:
 	return slots.any(func(slot): return slot is Dictionary and slot.get("status") == "VALID")
 
 func open(mode: String) -> void:
-	if not LABELS.has(mode): return
+	if not LABELS.has(mode) or _opening: return
 	if not _root.visible:
 		_previous_focus = get_viewport().gui_get_focus_owner()
 		GameManager.set_modal_open(MODAL,true)
+		if is_instance_valid(backend) and backend.has_method("set_memory_preview"):
+			backend.set_memory_preview(null)
+			if DisplayServer.get_name() != "headless" and backend.can_save_memory().get("allowed",false):
+				_opening = true
+				_open_generation += 1
+				var generation := _open_generation
+				var host: Node = backend.get_parent()
+				var pause: Control = host.get_node_or_null("TaskLayer/PlayOverlay")
+				var restore_pause := pause != null and pause.visible
+				if restore_pause: pause.hide()
+				await RenderingServer.frame_post_draw
+				if restore_pause and is_instance_valid(pause) and pause.get("_modal_id") == "PAUSE": pause.show()
+				if generation != _open_generation: return
+				backend.set_memory_preview(get_viewport().get_texture().get_image())
+				_opening = false
 	_mode = mode
 	_automatic = false
 	_selected = 0
@@ -209,7 +231,8 @@ func _render_slots() -> void:
 		var id := -1 if _automatic else i
 		var slot := _slot(id)
 		var button := Button.new()
-		button.custom_minimum_size.y = 126
+		button.custom_minimum_size = Vector2(300,184)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.toggle_mode = true
 		button.button_group = group
 		button.button_pressed = id == _selected
@@ -222,7 +245,46 @@ func _render_slots() -> void:
 			detail = "%s\n%s\n%s · %s" % [slot.get("location",""), tr(str(slot.get("task_name",""))),slot.get("saved_at",""),slot.get("play_time","")]
 			detail += "\n" + tr("Terese已获救") if slot.get("has_friend",false) else "\n"+tr("Terese尚未获救")
 		elif slot.status not in ["VALID","EMPTY"]: detail = tr("记忆暂时无法读取")
-		button.text = heading + "\n" + detail
+		button.tooltip_text = heading + "\n" + detail
+		var preview := TextureRect.new()
+		preview.name = "Preview"
+		preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var preview_path: String = str(slot.get("preview_path",""))
+		if not preview_path.is_empty() and FileAccess.file_exists(preview_path):
+			var image := Image.new()
+			if image.load(preview_path) == OK: preview.texture = ImageTexture.create_from_image(image)
+		button.add_child(preview)
+		preview.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		preview.offset_left = 8
+		preview.offset_right = -8
+		preview.offset_top = 8
+		preview.offset_bottom = -58
+		var placeholder := Label.new()
+		placeholder.text = tr("旧存档未附截图") if slot.status == "VALID" else detail
+		placeholder.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		placeholder.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		placeholder.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		placeholder.add_theme_font_size_override("font_size",16)
+		placeholder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		preview.add_child(placeholder)
+		placeholder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		placeholder.visible = preview.texture == null
+		var caption := Label.new()
+		caption.name = "Caption"
+		caption.text = heading
+		if slot.status == "VALID":
+			caption.text += " · " + str(slot.get("saved_at","")).replace("T"," ").left(16) + "\n" + str(slot.get("location","")) + " · " + str(slot.get("play_time",""))
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		caption.add_theme_font_size_override("font_size",12)
+		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		button.add_child(caption)
+		caption.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		caption.offset_top = -48
+		caption.offset_bottom = -8
 		button.pressed.connect(func() -> void: _selected = id; _update_action(); button.grab_focus())
 		_grid.add_child(button)
 	_update_action()
@@ -285,18 +347,19 @@ func _execute_action() -> void:
 
 func _layout() -> void:
 	var viewport := _root.get_viewport_rect().size
-	var width := minf(1160, minf(viewport.x-32,(viewport.y-32)*1586.0/992.0))
-	_board.size = Vector2(width,width*992.0/1586.0)
-	_board.position = (viewport-_board.size)*0.5
-	_content.offset_left = width*0.105
-	_content.offset_right = -width*0.105
-	_content.offset_top = _board.size.y*0.13
-	_content.offset_bottom = -_board.size.y*0.14
-	var content_width := width*0.79
-	_grid.columns = 2 if viewport.x < 1000 else 3
-	_grid.custom_minimum_size.x = content_width-18
-	_history.custom_minimum_size.x = content_width-18
-	for child in _grid.get_children(): child.custom_minimum_size.x = (content_width-18-10*(_grid.columns-1))/_grid.columns
+	_board.size = Vector2(1160,1160.0*992.0/1586.0)
+	var ratio := minf((viewport.x-32.0)/_board.size.x,(viewport.y-32.0)/_board.size.y)
+	_board.scale = Vector2.ONE * ratio
+	_board.position = (viewport-_board.size*ratio)*0.5
+	_content.offset_left = 120
+	_content.offset_right = -120
+	_content.offset_top = 77
+	_content.offset_bottom = -97
+	_grid.columns = 1 if _automatic else 3
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if _mode == "history" else ScrollContainer.SCROLL_MODE_DISABLED
+	_grid.custom_minimum_size.x = 920
+	_history.custom_minimum_size.x = 920
+	for child in _grid.get_children(): child.custom_minimum_size.x = 920 if _automatic else 300
 
 func _input(event: InputEvent) -> void:
 	if not _root.visible: return
@@ -322,6 +385,9 @@ func _matches_action(event: InputEvent, action: StringName) -> bool:
 	return false
 
 func close_page(record_displayed_beat: bool = true) -> void:
+	_open_generation += 1
+	_opening = false
+	if is_instance_valid(backend) and backend.has_method("set_memory_preview"): backend.set_memory_preview(null)
 	_confirm.hide()
 	_root.hide()
 	GameManager.set_modal_open(MODAL,false)

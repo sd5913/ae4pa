@@ -1,0 +1,78 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS: page opens after capture
+PASS: three columns at every resolution
+PASS: rows align
+PASS: rows align
+PASS: rows align
+PASS: tabs and slots share outer edges
+PASS: Save Here persists PNG
+PASS: PNG equals original gameplay pixels
+PASS: thumbnail visible and caption within border
+PASS: capture save_zh_CN_960
+PASS: page opens after capture
+PASS: three columns at every resolution
+PASS: rows align
+PASS: rows align
+PASS: rows align
+PASS: tabs and slots share outer edges
+PASS: Save Here persists PNG
+PASS: PNG equals original gameplay pixels
+PASS: thumbnail visible and caption within border
+PASS: capture save_zh_CN_1280
+PASS: pause restored after capture
+PASS: page opens after capture
+PASS: three columns at every resolution
+PASS: rows align
+PASS: rows align
+PASS: rows align
+PASS: tabs and slots share outer edges
+PASS: Save Here persists PNG
+PASS: PNG equals original gameplay pixels
+PASS: thumbnail visible and caption within border
+PASS: capture save_zh_CN_1920
+PASS: page opens after capture
+PASS: three columns at every resolution
+PASS: rows align
+PASS: rows align
+PASS: rows align
+PASS: tabs and slots share outer edges
+PASS: Save Here persists PNG
+PASS: PNG equals original gameplay pixels
+PASS: thumbnail visible and caption within border
+PASS: capture save_en_960
+PASS: page opens after capture
+PASS: three columns at every resolution
+PASS: rows align
+PASS: rows align
+PASS: rows align
+PASS: tabs and slots share outer edges
+PASS: Save Here persists PNG
+PASS: PNG equals original gameplay pixels
+PASS: thumbnail visible and caption within border
+PASS: capture save_en_1280
+PASS: page opens after capture
+PASS: three columns at every resolution
+PASS: rows align
+PASS: rows align
+PASS: rows align
+PASS: tabs and slots share outer edges
+PASS: Save Here persists PNG
+PASS: PNG equals original gameplay pixels
+PASS: thumbnail visible and caption within border
+PASS: capture save_en_1920
+PASS: automatic screenshot persisted
+PASS: actual failure shows three-person CG
+PASS: duplicate CG blocked
+PASS: one input advances one line
+PASS: one input advances one line
+PASS: one input advances one line
+PASS: capture caught
+PASS: one input advances one line
+PASS: CG returns to retry menu
+PASS: retry restores 4F with Terese
+PASS: ending names both characters
+MEMORY_THUMBNAIL_REVIEW: PASS

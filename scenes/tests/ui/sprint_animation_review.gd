@@ -125,9 +125,34 @@ func run() -> void:
 		check(absf(float(run_head.size.x)/float(reference_head.size.x)-1.0) <= 0.05,"Carol run head width stays within five percent of the walking reference, frame %d" % frame)
 		var reference_top: float = (reference_bounds.position.y-reference_bounds.end.y)*world_ratio
 		var running_top: float = (run_head.position.y-art._sprint.data.run.ground)*world_ratio
-		check(absf(running_top-reference_top) <= 6.0,"Carol head height stays close to walk during transition, frame %d" % frame)
+		check(absf(running_top-reference_top) <= 16.0,"authored run head excursion stays within walking-model scale, frame %d" % frame)
 		print("CAROL_HEAD_REFERENCE: frame=%d walk_width=%d run_width=%d head_top_delta=%.2f" % [frame,reference_head.size.x,run_head.size.x,running_top-reference_top])
-	check(run_pose.texture.resource_path.ends_with("carol_run_right_8frames_v6.png") and run_pose.source.size == Vector2(384,512),"Carol uses the approved v6 preview atlas and its regular 4x2 frame grid")
+	var saved_gait_phase: float = art._sprint.phase
+	var head_tops: Array[float] = []
+	var fixed_pivot := INF
+	var fixed_ground := INF
+	for gait in range(8):
+		art._sprint.phase = float(gait)
+		var gait_pose: Dictionary = art._sprint.pose(190.0)
+		var head_top: float = gait_pose.destination.position.y + gait_pose.head_source.position.y*world_ratio
+		head_tops.append(head_top)
+		if gait == 0:
+			fixed_pivot = gait_pose.destination.position.x
+			fixed_ground = gait_pose.destination.position.y
+		check(is_equal_approx(gait_pose.destination.position.y,fixed_ground),"approved GIF frames receive no added vertical lift or foot re-alignment")
+		check(is_equal_approx(gait_pose.destination.position.x,fixed_pivot),"Carol uses one clip pivot instead of cancelling each head movement")
+		check(is_equal_approx(gait_pose.destination.size.x/gait_pose.source.size.x,world_ratio),"gait lift preserves head/body scale")
+	for gait in range(8):
+		var source_delta: float = (art._sprint.data.run.heads[gait].position.y-art._sprint.data.run.heads[0].position.y)*world_ratio
+		check(is_equal_approx(head_tops[gait]-head_tops[0],source_delta),"rendered head follows approved source trajectory without cancellation or added bounce")
+	var timing = load("res://scenes/sprint_motion.gd").new()
+	timing.setup("an")
+	timing.reset(1)
+	for tick in range(8):
+		timing.advance(0.08,true,true,1)
+		check(timing.pose(190.0).frame == (tick+1)%8,"Carol advances exactly one approved frame every 80ms")
+	art._sprint.phase = saved_gait_phase
+	check(run_pose.texture.resource_path.ends_with("carol_run_right_8frames_v7.png") and run_pose.source.size == Vector2(384,512),"Carol uses the approved v7 GIF source atlas and its regular 4x2 frame grid")
 	for bounds: Rect2i in art._sprint.data.run.bounds:
 		check(bounds.position.x > 1 and bounds.end.x < 383,"each Carol slice contains one complete figure and no neighbouring head")
 	check(absf(player.position.x-follower.position.x) >= 84.0 and absf(player.position.x-follower.position.x) <= 104.0,"running companion remains close while leaving face space")

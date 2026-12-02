@@ -147,7 +147,7 @@ func _check_win(failures: Array[String]) -> void:
 	_check(not _win.visible, "Win screen starts hidden", failures)
 	$UISlot/Controls/ShowWin.pressed.emit()
 	_check(_win.visible and _win.get_node("%Title").text == "ESCAPED"
-		and _win.get_node("%Ending").text.contains("同伴"), "Win screen displays the ending", failures)
+		and _win.get_node("%Ending").text.contains("Carol") and _win.get_node("%Ending").text.contains("Terese"), "Win screen displays the ending", failures)
 	_check(_win.get_node("%StatisticsNote").text.contains("待 A 接入"),
 		"Win screen does not fabricate statistics", failures)
 	var restart_button: Button = _win.get_node("%RestartButton")

@@ -3,9 +3,10 @@ extends RefCounted
 const Art = preload("res://scenes/ui/character_art_v2.gd")
 const ROOT := "res://assets/final/characters/sprint/"
 const FILES := {
-	"an":["carol_run_right_8frames_v6.png"],
+	"an":["carol_run_right_8frames_v7.png"],
 	"terese":["terese_jog_right_8frames_v2.png", "terese_jog_stop_turn_r2l_8frames_v1.png"],
 }
+const CAROL_RUN_FPS := 12.5 # Approved GIF: eight frames, 80 ms each.
 static var cache: Dictionary = {}
 var data: Dictionary
 var active := false
@@ -59,6 +60,10 @@ func setup(id: String) -> void:
 				var bounds := Art.solid_bounds(walk_image.get_region(Rect2i(Vector2i(frame%4,frame/4)*walk_cell,walk_cell)))
 				walk_height = maxf(walk_height,bounds.size.y)
 			clips["reference_height"] = walk_height
+			var head_center := 0.0
+			for head: Rect2i in clips.run.heads:
+				head_center += head.get_center().x / 8.0
+			clips["pivot_x"] = head_center
 		cache[id] = clips
 	data = cache[id]
 
@@ -81,7 +86,7 @@ func advance(delta: float, running: bool, moving: bool, direction: int) -> void:
 		active = true
 		state = "run"
 		facing = direction
-		phase = fmod(phase + delta*14.0,8.0)
+		phase = fmod(phase + delta*CAROL_RUN_FPS,8.0)
 		return
 	if not running:
 		if moving or not active:
@@ -116,6 +121,6 @@ func pose(height: float) -> Dictionary:
 	var ratio: float = height/data.get("reference_height",clip.height)
 	var head := Rect2(clip.heads[frame])
 	var coat := Rect2(bounds.position+Vector2(bounds.size.x*0.10,bounds.size.y*0.44),Vector2(bounds.size.x*0.76,bounds.size.y*0.40))
-	# Compensate source-sheet placement, keeping the head steady between phases.
-	var pivot_x: float = head.get_center().x if mirror_only else clip.cell.x*0.5
+	# A fixed clip pivot preserves the authored head/torso movement.
+	var pivot_x: float = data.pivot_x if mirror_only else clip.cell.x*0.5
 	return {"frame":frame,"animation":"sprint_"+state,"texture":clip.texture,"source":Rect2(clip.regions[frame]),"destination":Rect2(-Vector2(pivot_x,clip.ground)*ratio,Vector2(clip.cell)*ratio),"axis":facing if state=="run" else turn_from,"new_art":true,"head_source":head,"coat_source":coat}

@@ -7,6 +7,7 @@ var _previous_focus: Control
 var _tutorial_card_id := ""
 var _tutorial_slot_index := -1
 var _hovered_owned_index := -1
+var _owned_art: Array[TextureRect] = []
 
 @onready var _owned_cards: ItemList = %OwnedCards
 @onready var _owned_hit_regions: Array[Panel] = [
@@ -25,6 +26,32 @@ var _hovered_owned_index := -1
 
 
 func _ready() -> void:
+	# Retain ItemList keyboard/accessibility/selection and A's drag metadata.
+	# The actual artwork lives in its well so labels cannot consume its height.
+	_owned_cards.self_modulate.a = 0.0
+	for region: Panel in _owned_hit_regions:
+		var art := TextureRect.new()
+		art.name = "CardArtwork"
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		region.add_child(art)
+		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		art.offset_left = 4
+		art.offset_right = -4
+		art.offset_top = 4
+		art.offset_bottom = -4
+		_owned_art.append(art)
+	for button: Button in [_equip_slot_a, _equip_slot_b]:
+		for state: String in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+			var style := button.get_theme_stylebox(state).duplicate() as StyleBox
+			style.content_margin_left = 6
+			style.content_margin_right = 6
+			style.content_margin_top = 4
+			style.content_margin_bottom = 4
+			button.add_theme_stylebox_override(state, style)
+	resized.connect(_fit_case)
+	_fit_case()
 	visibility_changed.connect(_sync_modal_state)
 	CardManager.cards_changed.connect(_refresh_cards)
 	_owned_cards.item_selected.connect(_on_card_selected)
@@ -43,6 +70,18 @@ func _ready() -> void:
 	var flow := preload("res://scenes/ui/carol_ui_flow.gd").new()
 	flow.name = "CarolUIFlow"
 	add_child(flow)
+
+
+func _fit_case() -> void:
+	var design := Vector2(1128, 578)
+	# Reserve a separate 56px lane outside the case for its 40px circular close button.
+	var ratio := minf(1.0, minf((size.x - 48.0) / (design.x + 112.0), (size.y - 48.0) / design.y))
+	var origin := -design * ratio * 0.5
+	$Case.offset_left = origin.x
+	$Case.offset_top = origin.y
+	$Case.offset_right = origin.x + design.x
+	$Case.offset_bottom = origin.y + design.y
+	$Case.scale = Vector2.ONE * ratio
 
 
 func _notification(what: int) -> void:
@@ -101,16 +140,18 @@ func _refresh_cards() -> void:
 			_owned_cards.ensure_current_is_visible()
 
 	var equipped: Array[String] = CardManager.get_equipped_cards()
-	_owned_heading.text = tr("收藏  %d / %d") % [card_ids.size(), _empty_owned.size()]
+	_owned_heading.text = tr("收藏")
 	for index: int in range(_empty_owned.size()):
+		_owned_art[index].texture = CardDisplay.fitted_art_for(card_ids[index]) if index < card_ids.size() else null
+		_owned_hit_regions[index].tooltip_text = tr(CardDisplay.name_for(card_ids[index])) if index < card_ids.size() else ""
 		_empty_owned[index].visible = index >= card_ids.size()
 		_owned_hit_regions[index].mouse_filter = Control.MOUSE_FILTER_STOP if index < card_ids.size() else Control.MOUSE_FILTER_IGNORE
-	var equipped_count := 0
 	for index: int in range(_slot_art.size()):
-		_slot_art[index].texture = CardDisplay.art_for(equipped[index])
-		if equipped[index] != "NONE":
-			equipped_count += 1
-	_equipped_heading.text = tr("装备  %d / %d") % [equipped_count, _slot_art.size()]
+		_slot_art[index].texture = CardDisplay.fitted_art_for(equipped[index])
+		_slot_art[index].tooltip_text = _slot_text(equipped[index], index)
+	_slot_a.visible = equipped[0] == "NONE"
+	_slot_b.visible = equipped[1] == "NONE"
+	_equipped_heading.text = tr("装备")
 	_slot_a.text = _slot_text(equipped[0], 0)
 	_slot_b.text = _slot_text(equipped[1], 1)
 	if card_ids.is_empty():

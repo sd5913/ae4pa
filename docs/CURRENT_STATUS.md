@@ -213,6 +213,22 @@ macOS Apple M1 Pro，Godot4.7.2.stable.ed1daf0bf Compatibility：干净导入、
 
 基于main@be4af6e独立整合本聊天确认的Carol v6、Terese慢跑/90px跟随及185高度保安步行/追逐；按物理位移推进保安画面，避免渲染空隙插入站姿。共享绘制脚本保留main保洁新动作、慢节奏和斜侧警觉，表情/剧情/手机/报幕等原提交保留。全新缓存导入、底座/员工/检查点/体力/调度/修订ownership、完整新局实际EXIT均退出0；中英三尺寸147幅图形检查通过。旧ownership误引用已移除4F节点导致假PASS，已保留错误日志并按显式组件fixture保留原端点/停留覆盖。用户已授权推送合并，远端CI及merge以PR记录为准；未宣称真人、导出或跨机器验收。见[最终范围、指纹、命令、日志与画面](qa_evidence/character_motion_publish_20261129/README.md)。
 
+## 2026-11-30 保安步行单帧转向
+
+基于main@0f11503，按用户要求将步行完整转身改为对应方向一张半侧身（原图集0-based 2），等待原预警窗口后直接反向步行。保留跑步转身、185高度、位移时钟和员工业务。增量导入退出0；foundation/staff/clock及中英三尺寸60幅图形检查PASS，左右中文截图目视确认。仅本地分支work/security-quarter-turn-20261130，未提交推送；完整通关、导出和跨机器未复测。见[验证与截图](qa_evidence/security_quarter_turn_20261130/README.md)。
+
+2026-11-30 发布跟进：用户已授权推送GitHub。本次仅提交保安步行单帧转向、对应检查及证据，创建功能分支PR；不自动合入main。
+
+## 2026-11-30 保安开场动画时钟同步
+
+本地基于bfec796修正modal期间巡逻计时与画面转身时钟不同步造成的起步滑行；Staff起步时提交已完成的转身朝向。clock/staff及60幅图形检查退出0。未提交推送，需重启游戏加载。见[证据](qa_evidence/security_startup_sync_20261130/README.md)。
+
+## 2026-11-30 最终确认Carol跑步GIF接入v7
+
+已接入用户最终附件对应透明源v7，80ms每帧；移除人工弹跳，固定图集轴保持源帧起伏，走路参考倍率与镜像保留。增量导入/foundation及43幅Compatibility动画检查退出0。未切换被否定的调色候选；保留已有保安开场同步修正。仅本地替换，未提交推送。详见[指纹和验证](qa_evidence/carol_run_v7_20261130/README.md)。
+
+2026-11-30 发布跟进：用户已明确授权将保安修复及最终Carol v7推送并合入main。此前未发布的人工起伏候选不纳入；远端状态以本次PR为准。
+
 ### 2026-11-30 保洁单帧发布候选
 
 用户已授权推送并同步main。快进到main@bc5d608后，增量导入、headless单帧/实际巡逻专项和cleaner_v4再次退出0；差异仍仅保洁展示、既有专项与文档。完整图形检查仍保留120秒超时限制，不能标为通过。日志与审查范围见[发布复验](qa_evidence/cleaner_single_pose_20261130/README.md#同步main后的发布复验)，远端CI和合并状态以对应PR为准。
@@ -228,3 +244,6 @@ Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、f
 ## 2026-12-02 开场手机短信改为街道地址（本地）
 
 在 `codex/manager-idle-frames-20261202`（基线 main@58e3536925932657853a1b919553265695562fc9）保留经理修改，将开场“三楼”“309号房”合并成一条“布莱克莫尔街23号”，英文“23 Blackmoor Street”；同步正式TSV、剧情JSON、翻译和旧测试计数／下标。Windows Godot4.7.2增量导入退出0（编辑器设置诊断保留），219拍剧情／英文检查及中英三尺寸真实main手机输入／衔接检查均退出0，60幅Compatibility截图，六张地址图已目视。初次漏同步正式TSV的失败日志保留，final复测已通过。不替代干净检出、完整路线、真人、导出或跨平台验收；未提交推送。下次入口：重启本机游戏检查开场新地址，旧进程短信不会热更新。[命令、日志、画面和限制](qa_evidence/phone_address_20261202/README.md)。
+## D 存档截图与失败演出恢复（2026-11-30）
+
+功能分支 ffc4cfd（树 c510c63）已恢复真实截图存档、三列对齐、三人被追上 CG 和 Carol／Terese 成功文案，保留先前八项 UI 修正；合入 main@58e3536。环境清理后已重新验证，结果、夹具、截图及未验范围见[交接](qa_evidence/d_recovered_memory_20261130/README.md)。尚未合并 main 或同步用户 Windows。

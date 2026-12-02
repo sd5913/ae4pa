@@ -60,6 +60,13 @@ func run() -> void:
    await shot("expanded_"+suffix)
    for id in ["BagButton","NotebookButton","PauseButton","TaskButton"]: hud.get_node("%"+id).set_expanded(false,true)
  var bag_button: Button = hud.get_node("%BagButton")
+ # Focus origin matters: pointer clicks retain focus, but must not pin a drawer.
+ var keyboard := InputEventKey.new()
+ keyboard.physical_keycode = KEY_TAB
+ keyboard.pressed = true
+ root.push_input(keyboard,true)
+ keyboard.pressed = false
+ root.push_input(keyboard,true)
  bag_button.grab_focus()
  await create_timer(0.3).timeout
  check(bag_button.expanded and not main.bag.visible,"keyboard focus expands without activation")

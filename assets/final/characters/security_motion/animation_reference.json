@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "frame_size": [
     512,
     512
@@ -78,50 +78,24 @@
     "walk_turn_rtl": {
       "loop": false,
       "durations_ms": [
-        90,
-        110,
-        100,
-        100,
-        140,
-        100,
-        100,
-        80
+        820
       ],
       "atlas": "walk_turn_rtl.png",
       "frame_order": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ]
+        2
+      ],
+      "timing": "hold single three-quarter frame for supplied Staff turn_warning_time, otherwise 0.82s"
     },
     "walk_turn_ltr": {
       "loop": false,
       "durations_ms": [
-        90,
-        110,
-        100,
-        100,
-        140,
-        100,
-        100,
-        80
+        820
       ],
       "atlas": "walk_turn_ltr.png",
       "frame_order": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ]
+        2
+      ],
+      "timing": "hold single three-quarter frame for supplied Staff turn_warning_time, otherwise 0.82s"
     },
     "run_right": {
       "fps": 10,

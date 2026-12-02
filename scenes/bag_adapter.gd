@@ -10,8 +10,8 @@ func _ready() -> void:
 		var target := Panel.new()
 		target.name = "CardDrop" + ("A" if slot == 0 else "B")
 		target.mouse_filter = Control.MOUSE_FILTER_STOP
-		target.position = _slot_art[slot].position - Vector2(12,8)
-		target.size = Vector2(132,164)
+		target.position = _slot_art[slot].position - Vector2(4,4)
+		target.size = _slot_art[slot].size + Vector2(8,8)
 		var style := StyleBoxFlat.new()
 		style.bg_color = Color.TRANSPARENT
 		style.border_color = Color("e7c885",0.0)
