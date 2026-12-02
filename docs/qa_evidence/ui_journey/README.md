@@ -40,7 +40,7 @@ Windows，Godot4.7.2.stable.official.ed1daf0bf，Compatibility / NVIDIA RTX3070 
 |ui/pause_routes_review.gd --headless|退出0，pause_routes_review-final.log；保存/读取/历史→关闭→暂停→继续，Esc/菜单|
 |--headless res://scenes/tests/ui/ui_test.tscn -- --ui-smoke|退出0，ui-final.log；任务视图、楼层、真实计时与无私有Timer、模态和失败接口|
 |core/memory_cross_process_smoke.gd --headless，再独立进程 --load|退出0/0，restart-save/load.log；真实文件、截图描述、楼层/位置/任务/剩余时间/收藏佩戴生效身份/309后跟随/检查点恢复，预期坏数据警告保留|
-|ui/story_chrome_cg_review.gd --english 图形，再独立进程 core/memory_cross_process_smoke.gd --headless --english --load|退出0/0，cg-save/load.log；实际309的36拍后结算、隐藏HUD/无命中区，重启读取跟随。非人工从新局跑到309|
+|ui/story_chrome_cg_review.gd --english 图形，再独立进程 core/memory_cross_process_smoke.gd --headless --english --load|退出0/0，cg-save/load.log；实际309的当前12拍后结算、隐藏HUD/无命中区，重启读取跟随。非人工从新局跑到309|
 |git diff --check|通过|
 
 ## 保留的失败与修复
@@ -58,3 +58,14 @@ Windows，Godot4.7.2.stable.official.ed1daf0bf，Compatibility / NVIDIA RTX3070 
 本目录图片由Compatibility真实窗口输出，已目视检查代表中英各尺寸。hud_*.png是紧凑HUD，cover_*.png是主次入口，memory_*.png是两列照片/集中信息，bag_*.png与drag-*.png是状态/操作区，pause_*.png与destinations.png是弹窗；zh_CN_1280_page_0.png与en_960_page_0.png是按键阅读页，unlocked_*/unknown_zh.png是档案；turn_start/front/back/end.png与reverse_*为纸片开始/中间/结束。cg/en960_309.png是正式309隐藏HUD，cg/en960_save/saved.png是原存档流程。
 
 未进行真人完整通关、连续录屏、跨机器/非Windows字体、Windows/macOS/Web导出成品验收。网页试玩工作流为团队main新增，本轮不冒称重新验收。用户关机指令覆盖先前“保持窗口打开”；发布和同步成功后才执行，不强制关闭其他应用未保存内容。
+
+## 最新 main 合入后的复验
+
+实际测试代码提交 b0a9aaa7b8bd2072b2f1f7fbb801c0595d95f0ab，包含 main@2869bb48c53dea959d89238884016a74adb239a0。冲突仅 docs/progress.md 与 docs/qa.md，完整保留双方记录；经理站姿、短信地址、网页工作流未覆盖。Godot 4.7.2.stable.official.ed1daf0bf，Windows Compatibility；测试使用 outputs 下独立 APPDATA，保留玩家存档和全部 stash。
+
+- 资源导入、localization_smoke、pause_routes_review、help_refinement_smoke：均退出0，merge-import/localization/pause/help.log。
+- 正式 main 的中英六窗口操作路径与新旧存档披露：退出0，merge-journey.log；正反翻页中间帧：退出0，merge-frames.log。对应 postmerge-* 图片与最终生产代码一致。
+- 跨进程保存和读取：按 CI 原命令 --headless --script res://scenes/tests/core/memory_cross_process_smoke.gd -- --ui-smoke（独立第二进程再加 --load），均退出0，merge-save-correct/load-correct.log。当前 main 的309为12拍修订稿，保留该稿与完整结束后结算规则；加载恢复跟随、任务、计时、身份及检查点。
+- 初次误用该自动脚本时漏传 --ui-smoke，使真实309章节卡尚未关闭而脚本预期进入第一拍，后续断言连锁失败；merge-save/load.log保留失败。未修改CG、测试断言或任务规则。改用工作流规定的完整命令后通过。正常展示不带该测试参数。
+- 完整PR检查包含九张正式PNG、导入描述、helper/UID、英文翻译和历史三轮UI修改；不包含压缩包、原始素材目录、.godot、临时存档及无关导入文件。修改不进入任务/发卡管理器。
+- 未完成范围仍为真人完整通关、连续视频、跨机器字体和导出成品验收；不能用本轮自动图形夹具替代。

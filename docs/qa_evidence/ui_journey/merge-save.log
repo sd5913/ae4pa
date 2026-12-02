@@ -1,0 +1,128 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: MEMORY_CROSS_PROCESS: exactly one historical record per displayed beat
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:202)
+ERROR: MEMORY_CROSS_PROCESS: exactly one historical record per displayed beat
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:202)
+ERROR: MEMORY_CROSS_PROCESS: exactly one historical record per displayed beat
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:202)
+ERROR: MEMORY_CROSS_PROCESS: exactly one historical record per displayed beat
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:202)
+ERROR: MEMORY_CROSS_PROCESS: exactly one historical record per displayed beat
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:202)
+ERROR: MEMORY_CROSS_PROCESS: exactly one historical record per displayed beat
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:202)
+ERROR: MEMORY_CROSS_PROCESS: exactly one historical record per displayed beat
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:202)
+ERROR: MEMORY_CROSS_PROCESS: exactly one historical record per displayed beat
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:202)
+ERROR: MEMORY_CROSS_PROCESS: exactly one historical record per displayed beat
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:202)
+ERROR: MEMORY_CROSS_PROCESS: exactly one historical record per displayed beat
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:202)
+ERROR: MEMORY_CROSS_PROCESS: exactly one historical record per displayed beat
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:202)
+ERROR: MEMORY_CROSS_PROCESS: exactly one historical record per displayed beat
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:202)
+ERROR: MEMORY_CROSS_PROCESS: actual 309 CG completion settles rescue
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:205)
+ERROR: MEMORY_CROSS_PROCESS: new alarm remains a modal reading until complete
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:206)
+ERROR: MEMORY_CROSS_PROCESS: 309 rescue after settlement saved: { "ok": false, "error": "这段演出结束后可以保存" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _save_slot (res://scenes/tests/core/memory_cross_process_smoke.gd:36)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: post-rescue world has its follower
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:211)
+       [2] _save_slot (res://scenes/tests/core/memory_cross_process_smoke.gd:36)
+       [3] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [4] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+WARNING: MEMORY_VALIDATION: scenes/main.gd:validate_memory_document_state:112 if not GameManager.validate_memory_state(value.game) or not CardManager.validate_snapshot(value.cards)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scenes/main.gd:564)
+       [1] validate_memory_document_state (res://scenes/main.gd:149)
+       [2] _save_slot (res://scripts/memory_service.gd:63)
+       [3] save_memory (res://scripts/memory_service.gd:45)
+       [4] _save_slot (res://scenes/tests/core/memory_cross_process_smoke.gd:35)
+       [5] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [6] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+WARNING: MEMORY_SAVE_REJECTED: scenes/main.gd:validate_memory_document_state:112 if not GameManager.validate_memory_state(value.game) or not CardManager.validate_snapshot(value.cards)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _save_validation_failure (res://scripts/memory_service.gd:274)
+       [1] _save_slot (res://scripts/memory_service.gd:64)
+       [2] save_memory (res://scripts/memory_service.gd:45)
+       [3] _save_slot (res://scenes/tests/core/memory_cross_process_smoke.gd:35)
+       [4] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [5] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: 4F escape with one reported gate saved: { "ok": false, "error": "记忆数据暂时无法保存", "diagnostic": "scenes/main.gd:validate_memory_document_state:112 if not GameManager.validate_memory_state(value.game) or not CardManager.validate_snapshot(value.cards)" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _save_slot (res://scenes/tests/core/memory_cross_process_smoke.gd:36)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: Node not found: "Persica" (relative to "/root/Main/World/Floor5").
+   at: get_node (scene/main/node.cpp:1975)
+   GDScript backtrace (most recent call first):
+       [0] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:227)
+       [1] _move_floor (res://scenes/tests/core/memory_cross_process_smoke.gd:75)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+SCRIPT ERROR: Attempt to call function 'snap_to_player' in base 'null instance' on a null instance.
+   at: _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:227)
+   GDScript backtrace (most recent call first):
+       [0] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:227)
+       [1] _move_floor (res://scenes/tests/core/memory_cross_process_smoke.gd:75)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+MEMORY_CROSS_PROCESS_SAVE: FAIL
