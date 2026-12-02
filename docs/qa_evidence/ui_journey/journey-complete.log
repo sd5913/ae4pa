@@ -1,0 +1,133 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+PASS: cover without saves has no false continue
+PASS: objective has no empty-task status
+PASS: objective title is distinct from a task
+PASS: existing equipment API
+PASS: remove uses existing API and retains collection
+PASS: re-equip after removal
+PASS: actual save action succeeds
+PASS: manual saves use two large-photo columns
+PASS: autosave entry says what it opens
+PASS: compact objective remains readable: zh_CN_960
+PASS: saved screenshot is loaded from disk
+PASS: metadata fits: zh_CN_960
+PASS: metadata fits: zh_CN_960
+PASS: metadata fits: zh_CN_960
+PASS: metadata fits: zh_CN_960
+PASS: metadata fits: zh_CN_960
+PASS: metadata fits: zh_CN_960
+PASS: bag traps keyboard focus: zh_CN_960
+PASS: bag traps keyboard focus: zh_CN_960
+PASS: bag traps keyboard focus: zh_CN_960
+PASS: bag traps keyboard focus: zh_CN_960
+PASS: bag traps keyboard focus: zh_CN_960
+PASS: bag traps keyboard focus: zh_CN_960
+PASS: bag traps keyboard focus: zh_CN_960
+PASS: bag traps keyboard focus: zh_CN_960
+PASS: cover continue restores controls: zh_CN_960
+PASS: compact objective remains readable: zh_CN_1280
+PASS: saved screenshot is loaded from disk
+PASS: metadata fits: zh_CN_1280
+PASS: metadata fits: zh_CN_1280
+PASS: metadata fits: zh_CN_1280
+PASS: metadata fits: zh_CN_1280
+PASS: metadata fits: zh_CN_1280
+PASS: metadata fits: zh_CN_1280
+PASS: bag traps keyboard focus: zh_CN_1280
+PASS: bag traps keyboard focus: zh_CN_1280
+PASS: bag traps keyboard focus: zh_CN_1280
+PASS: bag traps keyboard focus: zh_CN_1280
+PASS: bag traps keyboard focus: zh_CN_1280
+PASS: bag traps keyboard focus: zh_CN_1280
+PASS: bag traps keyboard focus: zh_CN_1280
+PASS: bag traps keyboard focus: zh_CN_1280
+PASS: cover continue restores controls: zh_CN_1280
+PASS: compact objective remains readable: zh_CN_1920
+PASS: saved screenshot is loaded from disk
+PASS: metadata fits: zh_CN_1920
+PASS: metadata fits: zh_CN_1920
+PASS: metadata fits: zh_CN_1920
+PASS: metadata fits: zh_CN_1920
+PASS: metadata fits: zh_CN_1920
+PASS: metadata fits: zh_CN_1920
+PASS: bag traps keyboard focus: zh_CN_1920
+PASS: bag traps keyboard focus: zh_CN_1920
+PASS: bag traps keyboard focus: zh_CN_1920
+PASS: bag traps keyboard focus: zh_CN_1920
+PASS: bag traps keyboard focus: zh_CN_1920
+PASS: bag traps keyboard focus: zh_CN_1920
+PASS: bag traps keyboard focus: zh_CN_1920
+PASS: bag traps keyboard focus: zh_CN_1920
+PASS: cover continue restores controls: zh_CN_1920
+PASS: compact objective remains readable: en_960
+PASS: saved screenshot is loaded from disk
+PASS: metadata fits: en_960
+PASS: metadata fits: en_960
+PASS: metadata fits: en_960
+PASS: metadata fits: en_960
+PASS: metadata fits: en_960
+PASS: metadata fits: en_960
+PASS: bag traps keyboard focus: en_960
+PASS: bag traps keyboard focus: en_960
+PASS: bag traps keyboard focus: en_960
+PASS: bag traps keyboard focus: en_960
+PASS: bag traps keyboard focus: en_960
+PASS: bag traps keyboard focus: en_960
+PASS: bag traps keyboard focus: en_960
+PASS: bag traps keyboard focus: en_960
+PASS: cover continue restores controls: en_960
+PASS: compact objective remains readable: en_1280
+PASS: saved screenshot is loaded from disk
+PASS: metadata fits: en_1280
+PASS: metadata fits: en_1280
+PASS: metadata fits: en_1280
+PASS: metadata fits: en_1280
+PASS: metadata fits: en_1280
+PASS: metadata fits: en_1280
+PASS: bag traps keyboard focus: en_1280
+PASS: bag traps keyboard focus: en_1280
+PASS: bag traps keyboard focus: en_1280
+PASS: bag traps keyboard focus: en_1280
+PASS: bag traps keyboard focus: en_1280
+PASS: bag traps keyboard focus: en_1280
+PASS: bag traps keyboard focus: en_1280
+PASS: bag traps keyboard focus: en_1280
+PASS: cover continue restores controls: en_1280
+PASS: compact objective remains readable: en_1920
+PASS: saved screenshot is loaded from disk
+PASS: metadata fits: en_1920
+PASS: metadata fits: en_1920
+PASS: metadata fits: en_1920
+PASS: metadata fits: en_1920
+PASS: metadata fits: en_1920
+PASS: metadata fits: en_1920
+PASS: bag traps keyboard focus: en_1920
+PASS: bag traps keyboard focus: en_1920
+PASS: bag traps keyboard focus: en_1920
+PASS: bag traps keyboard focus: en_1920
+PASS: bag traps keyboard focus: en_1920
+PASS: bag traps keyboard focus: en_1920
+PASS: bag traps keyboard focus: en_1920
+PASS: bag traps keyboard focus: en_1920
+PASS: cover continue restores controls: en_1920
+PASS: cover offers continue for a valid save
+PASS: language is a separate corner control
+PASS: new game asks before abandoning existing progress
+PASS: cancel leaves the real save intact
+PASS: continue restores through the existing service
+PASS: guest category jumps to generic archive without a spoiler
+PASS: controls category returns to key groups
+PASS: keyboard turns exactly one paper
+PASS: keyboard echo does not turn another paper
+PASS: closing notes returns to exploration
+PASS: destination has a player-facing title
+PASS: cancel is secondary to destinations
+PASS: destination cancel restores input
+PASS: stair offers real available destinations
+PASS: destination uses existing floor-travel request
+PASS: worn ID enables existing workroom route
+PASS: destination enters real staff workroom
+PASS: existing workroom return remains functional
+UI_JOURNEY: PASS

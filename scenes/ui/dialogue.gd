@@ -108,7 +108,7 @@ func _ready() -> void:
 	add_child(_chapter_card)
 	_chapter_card.closed.connect(func():
 		if is_instance_valid(_memory_rail): _memory_rail.show()
-		_skip_button.visible = not _world_story and _can_skip_current_dialogue()
+		_skip_button.visible = _dialogue_id == V4_INTRO_ID and not _world_story and _can_skip_current_dialogue()
 		_show_story_beat()
 	)
 	if presentation_only:
@@ -251,7 +251,7 @@ func show_dialogue(dialogue_id: String) -> void:
 		_:
 			_dialogue_id = ""
 			return
-	_skip_button.visible = _can_skip_current_dialogue() and not _chapter_card.active
+	_skip_button.visible = _dialogue_id == V4_INTRO_ID and _can_skip_current_dialogue() and not _chapter_card.active
 	if dialogue_id == V4_INTRO_ID:
 		_skip_button.text = "跳过已读序章"
 	elif dialogue_id == V4_MANAGER_ID:
@@ -870,26 +870,8 @@ func _on_skip_pressed() -> void:
 	_finish()
 
 func _build_memory_rail() -> void:
-	_memory_rail = VBoxContainer.new()
-	_memory_rail.name = "MemoryRail"
-	_memory_rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_memory_rail)
-	_memory_rail.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	_memory_rail.offset_left = -248
-	_memory_rail.offset_right = -24
-	_memory_rail.offset_top = 112
-	_memory_rail.add_theme_constant_override("separation",8)
-	for mode: String in ["load","save","history"]:
-		var button := Button.new()
-		button.text = {"save":"保存记忆","load":"读取记忆","history":"历史回忆"}[mode]
-		button.custom_minimum_size = Vector2(224,44)
-		button.add_theme_font_size_override("font_size",17)
-		button.icon = load("res://assets/final/ui/memory/icons/%s.svg" % {"save":"save_memory","load":"load_memory","history":"history_memory"}[mode])
-		button.expand_icon = true
-		button.add_theme_constant_override("icon_max_width",26)
-		button.add_theme_constant_override("h_separation",8)
-		button.pressed.connect(func() -> void: preload("res://scenes/ui/memory_ui.gd").open_page(mode))
-		_memory_rail.add_child(button)
+	# Story surfaces deliberately have no memory controls or hidden focus targets.
+	pass
 
 func _record_history(index: int, serial: int) -> void:
 	if _chapter_card.active: return

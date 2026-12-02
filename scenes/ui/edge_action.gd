@@ -12,7 +12,7 @@ func configure(value: String) -> void:
  caption = value
  # HUD installs this script after the Button has already entered the tree.
  set_process_input(true)
- custom_minimum_size = Vector2(COLLAPSED,48)
+ custom_minimum_size = Vector2(COLLAPSED,56)
  size_flags_horizontal = Control.SIZE_SHRINK_END
  var artwork := icon
  icon = null
@@ -29,8 +29,8 @@ func configure(value: String) -> void:
  _picture.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
  _picture.offset_left = -40
  _picture.offset_right = -12
- _picture.offset_top = 10
- _picture.offset_bottom = 38
+ _picture.offset_top = 14
+ _picture.offset_bottom = 42
  _label = Label.new()
  _label.mouse_filter = Control.MOUSE_FILTER_IGNORE
  _label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -40,17 +40,7 @@ func configure(value: String) -> void:
  _label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  _label.offset_left = 8
  _label.offset_right = -52
- for state in ["normal","hover","pressed","focus","disabled"]:
-  var style := StyleBoxFlat.new()
-  style.bg_color = Color("293d37") if state in ["hover","focus"] else Color("162522")
-  style.border_color = Color("e4bc70")
-  style.set_border_width_all(2)
-  style.set_corner_radius_all(5)
-  style.content_margin_left = 10
-  style.content_margin_right = 10
-  style.content_margin_top = 0
-  style.content_margin_bottom = 0
-  add_theme_stylebox_override(state,style)
+ preload("res://scenes/ui/brass_assets.gd").tab_button(self)
  mouse_entered.connect(func() -> void: set_expanded(true))
  mouse_exited.connect(func() -> void: set_expanded(_keyboard_focus and has_focus()))
  focus_entered.connect(_sync_expansion)
@@ -68,7 +58,8 @@ func configure(value: String) -> void:
  set_expanded(false,true)
 func _input(event: InputEvent) -> void:
  if not is_visible_in_tree() or disabled: return
- if event is InputEventKey and event.pressed:
+ if event is InputEventKey and event.pressed and not event.echo:
+  if not (event.physical_keycode in [KEY_TAB,KEY_UP,KEY_DOWN,KEY_LEFT,KEY_RIGHT,KEY_ENTER,KEY_SPACE] or event.is_action_pressed("ui_focus_next") or event.is_action_pressed("ui_focus_prev") or event.is_action_pressed("ui_accept")): return
   _keyboard_focus = true
  elif event is InputEventMouse or event is InputEventScreenTouch or event is InputEventScreenDrag:
   _keyboard_focus = false

@@ -1,0 +1,209 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: MEMORY_VALIDATION: scripts/game_manager.gd:_validate_memory_tasks:405 if not id is String or not ENABLED_TASKS.has(id) or seen.has(id)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scripts/game_manager.gd:1235)
+       [1] _validate_memory_tasks (res://scripts/game_manager.gd:481)
+       [2] _validate_encoded_task_checkpoint (res://scripts/game_manager.gd:529)
+       [3] validate_memory_state (res://scripts/game_manager.gd:408)
+       [4] validate_memory_document_state (res://scenes/main.gd:149)
+       [5] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:250)
+       [6] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [7] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+WARNING: MEMORY_VALIDATION: scripts/game_manager.gd:_validate_encoded_task_checkpoint:453 if not _validate_memory_tasks(value.get("completed"), value.get("world_flags")) or value.completed.has(value.task_id)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scripts/game_manager.gd:1235)
+       [1] _validate_encoded_task_checkpoint (res://scripts/game_manager.gd:529)
+       [2] validate_memory_state (res://scripts/game_manager.gd:408)
+       [3] validate_memory_document_state (res://scenes/main.gd:149)
+       [4] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:250)
+       [5] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [6] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+WARNING: MEMORY_VALIDATION: scenes/main.gd:validate_memory_document_state:112 if not GameManager.validate_memory_state(value.game) or not CardManager.validate_snapshot(value.cards)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scenes/main.gd:564)
+       [1] validate_memory_document_state (res://scenes/main.gd:149)
+       [2] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:250)
+       [3] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [4] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+WARNING: MEMORY_VALIDATION: scripts/game_manager.gd: if not (item is int or item is float) or not is_finite(float(item)) or float(item) != floorf(float(item)) or item < 1 or item > 5:
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scripts/game_manager.gd:1235)
+       [1] _validate_memory_visits (res://scripts/game_manager.gd:496)
+       [2] _validate_encoded_task_checkpoint (res://scripts/game_manager.gd:532)
+       [3] validate_memory_state (res://scripts/game_manager.gd:408)
+       [4] validate_memory_document_state (res://scenes/main.gd:149)
+       [5] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:253)
+       [6] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [7] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+WARNING: MEMORY_VALIDATION: scripts/game_manager.gd:_validate_encoded_task_checkpoint:456 if not _validate_memory_visits(value.get("visited"), floor_number)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scripts/game_manager.gd:1235)
+       [1] _validate_encoded_task_checkpoint (res://scripts/game_manager.gd:532)
+       [2] validate_memory_state (res://scripts/game_manager.gd:408)
+       [3] validate_memory_document_state (res://scenes/main.gd:149)
+       [4] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:253)
+       [5] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [6] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+WARNING: MEMORY_VALIDATION: scenes/main.gd:validate_memory_document_state:112 if not GameManager.validate_memory_state(value.game) or not CardManager.validate_snapshot(value.cards)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scenes/main.gd:564)
+       [1] validate_memory_document_state (res://scenes/main.gd:149)
+       [2] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:253)
+       [3] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [4] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+WARNING: MEMORY_VALIDATION: scripts/game_manager.gd:_validate_encoded_task_checkpoint:463 _matches_checkpoint_marker(value.task_id, floor_number, position)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scripts/game_manager.gd:1235)
+       [1] _memory_validation_check (res://scripts/game_manager.gd:1239)
+       [2] _validate_encoded_task_checkpoint (res://scripts/game_manager.gd:539)
+       [3] validate_memory_state (res://scripts/game_manager.gd:408)
+       [4] validate_memory_document_state (res://scenes/main.gd:149)
+       [5] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:256)
+       [6] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [7] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+WARNING: MEMORY_VALIDATION: scenes/main.gd:validate_memory_document_state:112 if not GameManager.validate_memory_state(value.game) or not CardManager.validate_snapshot(value.cards)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scenes/main.gd:564)
+       [1] validate_memory_document_state (res://scenes/main.gd:149)
+       [2] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:256)
+       [3] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [4] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+WARNING: MEMORY_VALIDATION: scenes/levels/floor.gd:validate_memory_state:402 if not expected.has(door_state.room_id) or room_ids.has(door_state.room_id)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scenes/levels/floor.gd:923)
+       [1] validate_memory_state (res://scenes/levels/floor.gd:418)
+       [2] validate_memory_state (res://scripts/game_manager.gd:396)
+       [3] validate_memory_document_state (res://scenes/main.gd:149)
+       [4] restore_memory_document (res://scenes/main.gd:160)
+       [5] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:263)
+       [6] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [7] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+WARNING: MEMORY_VALIDATION: invalid floor snapshot
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scripts/game_manager.gd:1235)
+       [1] validate_memory_state (res://scripts/game_manager.gd:397)
+       [2] validate_memory_document_state (res://scenes/main.gd:149)
+       [3] restore_memory_document (res://scenes/main.gd:160)
+       [4] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:263)
+       [5] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [6] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+WARNING: MEMORY_VALIDATION: scenes/main.gd:validate_memory_document_state:112 if not GameManager.validate_memory_state(value.game) or not CardManager.validate_snapshot(value.cards)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _memory_validation_reject (res://scenes/main.gd:564)
+       [1] validate_memory_document_state (res://scenes/main.gd:149)
+       [2] restore_memory_document (res://scenes/main.gd:160)
+       [3] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:263)
+       [4] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [5] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: 309 rescue after settlement loaded: { "ok": false, "error": "记忆暂时无法读取" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _load_slot (res://scenes/tests/core/memory_cross_process_smoke.gd:40)
+       [2] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:283)
+       [3] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [4] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: saved position source is readable
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _check_loaded_position (res://scenes/tests/core/memory_cross_process_smoke.gd:45)
+       [2] _load_slot (res://scenes/tests/core/memory_cross_process_smoke.gd:41)
+       [3] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:283)
+       [4] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [5] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: post-rescue load creates exactly one follower
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:284)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: all twelve revised CG reading records restored from disk
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:285)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: reviewing history leaves the world unchanged
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:290)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: 4F escape with one reported gate loaded: { "ok": false, "error": "记忆暂时无法读取" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _load_slot (res://scenes/tests/core/memory_cross_process_smoke.gd:40)
+       [2] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:291)
+       [3] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [4] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: saved position source is readable
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _check_loaded_position (res://scenes/tests/core/memory_cross_process_smoke.gd:45)
+       [2] _load_slot (res://scenes/tests/core/memory_cross_process_smoke.gd:41)
+       [3] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:291)
+       [4] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [5] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: 4F restores timer and reports
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:293)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: 5F escape chase at real EXIT loaded: { "ok": false, "error": "记忆暂时无法读取" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _load_slot (res://scenes/tests/core/memory_cross_process_smoke.gd:40)
+       [2] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:295)
+       [3] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [4] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: saved position source is readable
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _check_loaded_position (res://scenes/tests/core/memory_cross_process_smoke.gd:45)
+       [2] _load_slot (res://scenes/tests/core/memory_cross_process_smoke.gd:41)
+       [3] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:295)
+       [4] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [5] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: 5F restores chase, form and unchanged room assignments
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:297)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: EXIT permits a successful escape with new progress
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:298)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+SCRIPT ERROR: Invalid access to property or key 'passed' on a base object of type 'Dictionary'.
+   at: _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:301)
+   GDScript backtrace (most recent call first):
+       [0] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:301)
+       [1] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [2] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+MEMORY_CROSS_PROCESS_LOAD: FAIL

@@ -1,26 +1,9 @@
-[gd_scene load_steps=5 format=3]
-
-[ext_resource type="Script" path="res://scenes/ui/help.gd" id="1_script"]
-[ext_resource type="Theme" path="res://scenes/ui/staff_ui_theme.tres" id="2_theme"]
-
-[ext_resource type="Texture2D" path="res://assets/final/ui/handbook_spread.png" id="3_book"]
-
-[sub_resource type="StyleBoxFlat" id="BookPanel"]
-bg_color = Color(0.96, 0.9, 0.77, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.65, 0.45, 0.22, 1)
-content_margin_left = 32.0
-content_margin_right = 32.0
-content_margin_top = 20.0
-content_margin_bottom = 20.0
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
-
+[gd_scene load_steps=6 format=3]
+[ext_resource type="Script" path="res://scenes/ui/help.gd" id="1"]
+[ext_resource type="Theme" path="res://scenes/ui/staff_ui_theme.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/final/ui/memory/icons/close.svg" id="4"]
+[ext_resource type="Texture2D" path="res://scenes/ui/notebook_marks.svg" id="5"]
+[ext_resource type="Script" path="res://scenes/ui/notebook_cover.gd" id="6"]
 [node name="Help" type="Control"]
 visible = false
 process_mode = 3
@@ -28,94 +11,116 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_theme")
-script = ExtResource("1_script")
-
+theme = ExtResource("2")
+script = ExtResource("1")
 [node name="Shade" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.025, 0.045, 0.054, 0.93)
-
-[node name="BookBackdrop" type="TextureRect" parent="."]
-modulate = Color(0.58, 0.52, 0.43, 0.82)
-layout_mode = 1
-anchors_preset = 15
+color = Color(0.02,0.03,0.025,0.78)
+[node name="Book" type="Control" parent="."]
+offset_right = 1120.0
+offset_bottom = 658.0
+[node name="Art" type="Control" parent="Book"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+script = ExtResource("6")
 mouse_filter = 2
-texture = ExtResource("3_book")
+[node name="PageTitle" type="Label" parent="Book"]
+unique_name_in_owner = true
+offset_left = 104.0
+offset_top = 72.0
+offset_right = 514.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0.32,0.23,0.12,1)
+theme_override_font_sizes/font_size = 28
+[node name="PageContents" type="Control" parent="Book"]
+unique_name_in_owner = true
+offset_left = 104.0
+offset_top = 128.0
+offset_right = 1016.0
+offset_bottom = 548.0
+mouse_filter = 2
+[node name="WorkCardPage" type="GridContainer" parent="Book/PageContents"]
+unique_name_in_owner = true
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 408.0
+offset_bottom = 420.0
+theme_override_constants/v_separation = 16
+[node name="MonsterPage" type="VBoxContainer" parent="Book/PageContents"]
+unique_name_in_owner = true
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 408.0
+offset_bottom = 420.0
+theme_override_constants/separation = 12
+[node name="RightPage" type="VBoxContainer" parent="Book/PageContents"]
+unique_name_in_owner = true
+offset_left = 512.0
+offset_top = -56.0
+offset_right = 912.0
+offset_bottom = 420.0
+theme_override_constants/separation = 18
+[node name="LeftNumber" type="Label" parent="Book"]
+unique_name_in_owner = true
+offset_left = 220.0
+offset_top = 510.0
+offset_right = 268.0
+offset_bottom = 540.0
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.35,0.25,0.14,1)
+[node name="RightNumber" type="Label" parent="Book"]
+unique_name_in_owner = true
+offset_left = 850.0
+offset_top = 510.0
+offset_right = 898.0
+offset_bottom = 540.0
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.35,0.25,0.14,1)
+[node name="PaperNote" type="TextureRect" parent="Book"]
+unique_name_in_owner = true
+offset_left = 320.0
+offset_top = 514.0
+offset_right = 490.0
+offset_bottom = 558.0
+texture = ExtResource("5")
 expand_mode = 1
 stretch_mode = 5
-
-[node name="Center" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
-
-[node name="Panel" type="PanelContainer" parent="Center"]
-layout_mode = 2
-custom_minimum_size = Vector2(900, 0)
-theme_override_styles/panel = SubResource("BookPanel")
-[node name="Content" type="VBoxContainer" parent="Center/Panel"]
-layout_mode = 2
-theme_override_constants/separation = 12
-[node name="PageTitle" type="Label" parent="Center/Panel/Content"]
+[node name="PageIndicator" type="Label" parent="Book"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.28, 0.18, 0.08, 1)
-theme_override_font_sizes/font_size = 26
-[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Content"]
-layout_mode = 2
-custom_minimum_size = Vector2(0, 350)
-horizontal_scroll_mode = 0
-[node name="Pages" type="VBoxContainer" parent="Center/Panel/Content/Scroll"]
-layout_mode = 2
-size_flags_horizontal = 3
-[node name="WorkCardPage" type="GridContainer" parent="Center/Panel/Content/Scroll/Pages"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-columns = 1
-theme_override_constants/v_separation = 16
-[node name="MonsterPage" type="VBoxContainer" parent="Center/Panel/Content/Scroll/Pages"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 12
-[node name="PageActions" type="HBoxContainer" parent="Center/Panel/Content"]
-layout_mode = 2
-theme_override_constants/separation = 12
-[node name="PreviousButton" type="Button" parent="Center/Panel/Content/PageActions"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "上一页"
-[node name="PageIndicator" type="Label" parent="Center/Panel/Content/PageActions"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
+offset_left = 500.0
+offset_top = 576.0
+offset_right = 620.0
+offset_bottom = 606.0
 horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.28, 0.18, 0.08, 1)
-[node name="NextButton" type="Button" parent="Center/Panel/Content/PageActions"]
+theme_override_colors/font_color = Color(0.35,0.25,0.14,1)
+[node name="PreviousButton" type="Button" parent="Book"]
 unique_name_in_owner = true
-layout_mode = 2
+offset_left = 145.0
+offset_top = 572.0
+offset_right = 275.0
+offset_bottom = 610.0
+text = "上一页"
+theme_override_font_sizes/font_size = 18
+[node name="NextButton" type="Button" parent="Book"]
+unique_name_in_owner = true
+offset_left = 845.0
+offset_top = 572.0
+offset_right = 975.0
+offset_bottom = 610.0
 text = "下一页"
-[node name="CloseButton" type="Button" parent="Center/Panel/Content"]
+theme_override_font_sizes/font_size = 18
+[node name="CloseButton" type="Button" parent="Book"]
 unique_name_in_owner = true
-layout_mode = 2
-text = "关闭说明"
-[connection signal="pressed" from="Center/Panel/Content/PageActions/PreviousButton" to="." method="previous_page"]
-[connection signal="pressed" from="Center/Panel/Content/PageActions/NextButton" to="." method="next_page"]
-[connection signal="pressed" from="Center/Panel/Content/CloseButton" to="." method="close_help"]
+offset_left = 1130.0
+offset_top = 0.0
+offset_right = 1170.0
+offset_bottom = 40.0
+icon = ExtResource("4")
+expand_icon = true
+theme_override_constants/icon_max_width = 28
+tooltip_text = "关闭"
+[connection signal="pressed" from="Book/PreviousButton" to="." method="previous_page"]
+[connection signal="pressed" from="Book/NextButton" to="." method="next_page"]
+[connection signal="pressed" from="Book/CloseButton" to="." method="close_help"]

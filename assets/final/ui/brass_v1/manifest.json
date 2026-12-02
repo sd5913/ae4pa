@@ -1,0 +1,164 @@
+[
+  {
+    "file": "png/01_pause_door_hanger.png",
+    "width": 887,
+    "height": 1774,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "visible_bbox_alpha_gt_16": [
+      105,
+      12,
+      775,
+      1765
+    ],
+    "center_alpha": 253,
+    "sha256": "35e610d1ee19fc109b297bd6ec58c7b40b67c2fc3a51a76c8e858bd7584d0ba1"
+  },
+  {
+    "file": "png/02_notebook_open.png",
+    "width": 1586,
+    "height": 992,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visible_bbox_alpha_gt_16": [
+      36,
+      49,
+      1550,
+      938
+    ],
+    "center_alpha": 253,
+    "sha256": "9e10985af4058c47e62730fdeb64d572bebb062f03ba330002fab809783a692a"
+  },
+  {
+    "file": "png/03_notebook_cover.png",
+    "width": 1064,
+    "height": 1478,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "visible_bbox_alpha_gt_16": [
+      50,
+      49,
+      1013,
+      1423
+    ],
+    "center_alpha": 253,
+    "sha256": "866825a95564501f76b95880f830eeed36f85793921cfb9905240cc41a3ee9e1"
+  },
+  {
+    "file": "png/04_turning_page.png",
+    "width": 1168,
+    "height": 1346,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visible_bbox_alpha_gt_16": [
+      70,
+      48,
+      1101,
+      1270
+    ],
+    "center_alpha": 253,
+    "sha256": "a4d9df73e8107e512321daf142aca0e4db31648246a05d2b59113c8db2cf46d2"
+  },
+  {
+    "file": "png/05_memory_photo_frame.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visible_bbox_alpha_gt_16": [
+      48,
+      60,
+      1487,
+      964
+    ],
+    "center_alpha": 0,
+    "sha256": "0bfee05cfb33d8418d542fb2b7f2c91181807082784a42ca5975b19fe9e61995"
+  },
+  {
+    "file": "png/06_task_receipt.png",
+    "width": 2172,
+    "height": 724,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "visible_bbox_alpha_gt_16": [
+      45,
+      16,
+      2128,
+      684
+    ],
+    "center_alpha": 253,
+    "sha256": "702eae1f0f1689a7339739648f5953386e8e449bfbfcdc3303a93f5fe3ca3922"
+  },
+  {
+    "file": "png/07_credential_clip_frame.png",
+    "width": 1049,
+    "height": 1499,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "visible_bbox_alpha_gt_16": [
+      98,
+      18,
+      951,
+      1412
+    ],
+    "center_alpha": 0,
+    "sha256": "447533de3c18af806a6da883b820943783461ecc48bd7cda1d66ab46ad9803a0"
+  },
+  {
+    "file": "png/08_navigation_tab.png",
+    "width": 1610,
+    "height": 977,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "visible_bbox_alpha_gt_16": [
+      129,
+      203,
+      1537,
+      819
+    ],
+    "center_alpha": 253,
+    "sha256": "9ce6e0bcbccd7f2a3a6c7b54c2c7f9924eaeaa960c28795cdec4764ab55a7afe"
+  },
+  {
+    "file": "png/09_button_paper_strip.png",
+    "width": 2172,
+    "height": 724,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "visible_bbox_alpha_gt_16": [
+      71,
+      180,
+      2102,
+      527
+    ],
+    "center_alpha": 253,
+    "sha256": "0d58843351f60160f86547f3eb5a43d6b9450836b314fae3f0c62fec3bea84b9"
+  }
+]

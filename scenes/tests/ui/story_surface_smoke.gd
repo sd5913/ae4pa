@@ -25,7 +25,7 @@ func shot(id: String) -> void:
 	await RenderingServer.frame_post_draw
 	check(root.get_texture().get_image().save_png(evidence.path_join(id + ".png")) == OK, "capture " + id)
 func run() -> void:
-	root.get_node("Localization").set_language("zh_CN")
+	root.get_node("Localization").set_language("en" if "--english" in OS.get_cmdline_user_args() else "zh_CN")
 	main = load("res://scenes/main.tscn").instantiate()
 	dialogue = main.get_node("StoryLayer/Dialogue")
 	dialogue.set_progress_file_path_for_test(OS.get_environment("TEMP").path_join("ae4pa-story-surface-%d.cfg" % OS.get_process_id()))
@@ -96,6 +96,12 @@ func run() -> void:
 	check(dialogue.get("_line_index") == first_sms + 2, "touch and emulated mouse advance once together")
 	dialogue.set_skip_transitions_for_test(true)
 	while dialogue.get("_line_index") < 9: dialogue._advance()
+	for dimensions in [Vector2i(960,540),Vector2i(1280,720),Vector2i(1920,1080)]:
+		root.size=dimensions
+		DisplayServer.window_set_size(dimensions)
+		await settle()
+		check(not dialogue.has_node("MemoryRail"),"SMS has no memory controls at "+str(dimensions))
+		await shot("phone-%d"%dimensions.x)
 	await shot("phone")
 	for viewport_size in [Vector2i(1280,720), Vector2i(1920,1080), Vector2i(960,540)]:
 		root.size = viewport_size
@@ -142,6 +148,11 @@ func run() -> void:
 	dialogue.show_dialogue("V4_INTRO")
 	while dialogue.get("_beats")[dialogue.get("_line_index")].mode != "narration": dialogue._advance()
 	var cue_index: int = dialogue.get("_line_index")
+	for dimensions in [Vector2i(960,540),Vector2i(1280,720),Vector2i(1920,1080)]:
+		root.size=dimensions
+		DisplayServer.window_set_size(dimensions)
+		await settle()
+		await shot("narration-%d"%dimensions.x)
 	await shot("narration")
 	check(dialogue.get_node("%StageCue").visible and not dialogue.get_node("%DialogueFrame").visible, "cafe narration appears on its background")
 	click(dialogue.get_node("%StageCue").get_global_rect().get_center())

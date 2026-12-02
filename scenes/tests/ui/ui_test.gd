@@ -77,7 +77,7 @@ func _run_smoke() -> void:
 	_check(_hud.get_node("%FloorValue").text == "%dF" % GameManager.current_floor,
 		"HUD reads the current floor from GameManager", failures)
 	var task_name := str(task_view.get("name", ""))
-	_check(_hud.get_node("%TaskTitle").text.contains(task_name if not task_name.is_empty() else "当前无任务"),
+	_check(_hud.get_node("%TaskTitle").text.contains(task_name if not task_name.is_empty() else "当前目标"),
 		"HUD displays the task name from the live task view", failures)
 	var remaining_seconds := maxi(0, ceili(float(task_view.get("remaining_time", 0.0))))
 	var expected_time := "%02d:%02d" % [remaining_seconds / 60, remaining_seconds % 60]

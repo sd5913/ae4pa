@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: pause registers timer/input lock
+PASS: pause opens real memory route 0
+PASS: memory close preserves pause lock
+PASS: pause opens real memory route 1
+PASS: memory close preserves pause lock
+PASS: pause opens real memory route 2
+PASS: memory close preserves pause lock
+PASS: primary resume restores controls
+PASS: Escape closes pause
+PASS: return menu keeps the existing request path
+PAUSE_ROUTES: PASS

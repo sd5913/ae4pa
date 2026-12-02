@@ -7,6 +7,9 @@ static func step_for_view(task_view: Dictionary) -> String:
 	var task_id := str(task_view.get("task_id", ""))
 	var status := str(task_view.get("status", ""))
 	var room := "403" if task_id == TASK_04_ID else "501" if task_id == TASK_05_ID else ""
+	if not room.is_empty() and status=="AVAILABLE":
+		var limit:=maxi(0,ceili(float(task_view.get("time_limit",0))))
+		return ("Accept at Room %s. Time limit: %d seconds." if TranslationServer.get_locale().begins_with("en") else "在 %s 接受任务，限时 %d 秒。")%[room,limit]
 	var key := ""
 	var format_room := false
 	if task_id == TASK_04_ID:

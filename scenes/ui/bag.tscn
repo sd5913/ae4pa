@@ -213,9 +213,9 @@ text = "空位"
 [node name="SlotAArt" type="TextureRect" parent="Case"]
 layout_mode = 0
 offset_left = 718.0
-offset_top = 215.0
+offset_top = 222.0
 offset_right = 854.0
-offset_bottom = 393.0
+offset_bottom = 349.0
 unique_name_in_owner = true
 mouse_filter = 2
 expand_mode = 1
@@ -224,9 +224,9 @@ stretch_mode = 5
 [node name="SlotAValue" type="Label" parent="Case"]
 layout_mode = 0
 offset_left = 711.0
-offset_top = 270.0
+offset_top = 352.0
 offset_right = 861.0
-offset_bottom = 330.0
+offset_bottom = 374.0
 autowrap_mode = 2
 vertical_alignment = 1
 mouse_filter = 2
@@ -238,22 +238,22 @@ unique_name_in_owner = true
 
 [node name="EquipSlotA" type="Button" parent="Case"]
 layout_mode = 0
-offset_left = 724.0
-offset_top = 399.0
-offset_right = 848.0
-offset_bottom = 429.0
+offset_left = 738.0
+offset_top = 377.0
+offset_right = 834.0
+offset_bottom = 409.0
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 13
 focus_next = NodePath("../EquipSlotB")
 focus_previous = NodePath("../OwnedCards")
-text = "装备到槽 A"
+text = "装备到 A"
 
 [node name="SlotBArt" type="TextureRect" parent="Case"]
 layout_mode = 0
 offset_left = 889.0
-offset_top = 215.0
+offset_top = 222.0
 offset_right = 1025.0
-offset_bottom = 393.0
+offset_bottom = 349.0
 unique_name_in_owner = true
 mouse_filter = 2
 expand_mode = 1
@@ -262,9 +262,9 @@ stretch_mode = 5
 [node name="SlotBValue" type="Label" parent="Case"]
 layout_mode = 0
 offset_left = 882.0
-offset_top = 270.0
+offset_top = 352.0
 offset_right = 1032.0
-offset_bottom = 330.0
+offset_bottom = 374.0
 autowrap_mode = 2
 vertical_alignment = 1
 mouse_filter = 2
@@ -276,15 +276,15 @@ unique_name_in_owner = true
 
 [node name="EquipSlotB" type="Button" parent="Case"]
 layout_mode = 0
-offset_left = 895.0
-offset_top = 399.0
-offset_right = 1019.0
-offset_bottom = 429.0
+offset_left = 909.0
+offset_top = 377.0
+offset_right = 1005.0
+offset_bottom = 409.0
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 13
 focus_next = NodePath("../CloseButton")
 focus_previous = NodePath("../EquipSlotA")
-text = "装备到槽 B"
+text = "装备到 B"
 
 [node name="Status" type="Label" parent="Case"]
 layout_mode = 0
