@@ -14,6 +14,8 @@ var _staff_button: Button
 var _close: Button
 var _menu: Button
 var _memory_buttons: Array[Button] = []
+var _memory_row: HBoxContainer
+var _content: VBoxContainer
 
 
 
@@ -29,17 +31,20 @@ func _ready() -> void:
 	add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size.x = 420
+	panel.custom_minimum_size.x = 520
 	center.add_child(panel)
 	var content := VBoxContainer.new()
+	_content = content
 	content.add_theme_constant_override("separation", 10)
 	panel.add_child(content)
-	content.add_theme_constant_override("separation", 16)
+	content.add_theme_constant_override("separation", 14)
 	_title = Label.new()
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.add_theme_font_size_override("font_size",26)
 	content.add_child(_title)
 	_message = Label.new()
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_message.add_theme_font_size_override("font_size",16)
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(_message)
 	_auxiliary=Label.new()
@@ -69,6 +74,19 @@ func _ready() -> void:
 	_close.theme_type_variation = &"PrimaryButton"
 	content.add_child(_close)
 	_close.pressed.connect(close_page)
+	_close.custom_minimum_size.y=46
+	_close.add_theme_font_size_override("font_size",20)
+	_memory_row=HBoxContainer.new()
+	_memory_row.add_theme_constant_override("separation",12)
+	content.add_child(_memory_row)
+	for button in [_memory_buttons[0],_memory_buttons[1]]:
+		button.reparent(_memory_row)
+		button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		button.add_theme_font_size_override("font_size",18)
+	_memory_buttons[2].add_theme_font_size_override("font_size",18)
+	_menu.custom_minimum_size.y=40
+	_menu.add_theme_font_size_override("font_size",16)
+	for state in ["normal","hover","pressed"]: _menu.add_theme_stylebox_override(state,StyleBoxEmpty.new())
 	hide()
 
 
@@ -140,6 +158,19 @@ func toggle_pause() -> void:
 
 func _open_page(modal_id: String, title: String, close_text: String) -> void:
 	_modal_id = modal_id
+	_memory_row.visible=modal_id==PAUSE_MODAL
+	if modal_id==PAUSE_MODAL:
+		_content.move_child(_close,3)
+		_content.move_child(_memory_row,4)
+		_content.move_child(_memory_buttons[2],5)
+		_content.move_child(_menu,_content.get_child_count()-1)
+		var order: Array[Button]=[_close,_memory_buttons[0],_memory_buttons[1],_memory_buttons[2],_menu]
+		for i in order.size():
+			order[i].focus_next=order[i].get_path_to(order[(i+1)%order.size()])
+			order[i].focus_previous=order[i].get_path_to(order[(i+order.size()-1)%order.size()])
+	else:
+		_content.move_child(_close,_content.get_child_count()-1)
+		_close.focus_next=NodePath("");_close.focus_previous=NodePath("")
 	_title.text = title
 	_close.text = close_text
 	for button in _memory_buttons: button.visible = modal_id == PAUSE_MODAL

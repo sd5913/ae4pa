@@ -24,4 +24,4 @@ func _refresh_notebook() -> void:
 		_monster_page.add_child(clue)
 	var status: String = str(entry.get("status","UNKNOWN"))
 	var status_label: String = {"UNKNOWN":"待观察","HINT":"线索","KNOWN":"已确认"}.get(status,"待观察")
-	clue.text=tr(status_label)+" · "+tr(str(entry.get("text","尚未取得线索。")))
+	clue.hide() # Profile fields already carry observed information; avoid contradictory legacy annotations.

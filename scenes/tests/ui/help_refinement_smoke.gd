@@ -31,8 +31,8 @@ func _run() -> void:
 	_check(manual.get_node("%PageTitle").text == "佩戴与任务", "Equipment page explains two slots, Q and task delivery")
 	manual.call("_show_page", 6)
 	var monster_page: VBoxContainer = manual.get_node("%MonsterPage")
-	_check(manual.get_node("%PageTitle").text == "未知住客"
-		and monster_page.get_child(1).text.begins_with("尚未遇见")
+	_check(manual.get_node("%PageTitle").text == "观察札记"
+		and manual.get_node("%RightPage").get_child(0).get_children().filter(func(node): return node.text=="？？？").size()==6
 		and monster_page.get_child(0).texture.resource_path == "res://scenes/ui/notebook_unknown.svg",
 		"Unencountered monster uses a silhouette and hides its name and rule")
 	manual.close_help()
@@ -41,9 +41,9 @@ func _run() -> void:
 	manual.open_help()
 	await create_timer(0.6).timeout
 	manual.call("_show_page", 6)
-	_check(manual.get_node("%PageTitle").text == "长鼻客"
+	_check(manual.get_node("%RightPage").get_child(0).get_child(1).text == "长鼻客"
 		and manual.get_node("%RightPage").get_child(0).get_children().any(func(node): return node.text.contains("保洁"))
-		and monster_page.get_child(0).texture.atlas.resource_path == "res://assets/final/monster_dialogue_portraits_v1/nose_halfbody.png",
+		and monster_page.get_child(0).texture.atlas.resource_path == "res://assets/final/monster_idle/nose_idle_sheet.png",
 		"First real encounter reveals its actual identity and rule")
 	var saved := ConfigFile.new()
 	_check(saved.load(codex_path) == OK and bool(saved.get_value("seen", "NOSE", false)),
@@ -55,7 +55,7 @@ func _run() -> void:
 	manual.open_help()
 	await create_timer(0.6).timeout
 	manual.call("_show_page", 6)
-	_check(manual.get_node("%PageTitle").text == "长鼻客", "Encountered monster remains unlocked in a later run")
+	_check(manual.get_node("%RightPage").get_child(0).get_child(1).text == "长鼻客", "Encountered monster remains unlocked in a later run")
 	_check(not game.is_world_input_allowed(), "Open manual registers the GameManager modal")
 	manual.close_help()
 	await create_timer(0.4).timeout

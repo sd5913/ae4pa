@@ -215,7 +215,7 @@ layout_mode = 0
 offset_left = 718.0
 offset_top = 215.0
 offset_right = 854.0
-offset_bottom = 373.0
+offset_bottom = 369.0
 unique_name_in_owner = true
 mouse_filter = 2
 expand_mode = 1
@@ -238,10 +238,10 @@ unique_name_in_owner = true
 
 [node name="EquipSlotA" type="Button" parent="Case"]
 layout_mode = 0
-offset_left = 736.0
-offset_top = 381.0
-offset_right = 836.0
-offset_bottom = 413.0
+offset_left = 738.0
+offset_top = 377.0
+offset_right = 834.0
+offset_bottom = 409.0
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 13
 focus_next = NodePath("../EquipSlotB")
@@ -253,7 +253,7 @@ layout_mode = 0
 offset_left = 889.0
 offset_top = 215.0
 offset_right = 1025.0
-offset_bottom = 373.0
+offset_bottom = 369.0
 unique_name_in_owner = true
 mouse_filter = 2
 expand_mode = 1
@@ -276,10 +276,10 @@ unique_name_in_owner = true
 
 [node name="EquipSlotB" type="Button" parent="Case"]
 layout_mode = 0
-offset_left = 907.0
-offset_top = 381.0
-offset_right = 1007.0
-offset_bottom = 413.0
+offset_left = 909.0
+offset_top = 377.0
+offset_right = 1005.0
+offset_bottom = 409.0
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 13
 focus_next = NodePath("../CloseButton")

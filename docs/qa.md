@@ -707,3 +707,7 @@ cleaner_v4退出0；更新后的cleaner_animation_review在独立APPDATA、fixed
 ### 2026-12-02 D 剧情按钮与双页笔记
 
 基线1bd39b5，分支codex/story-notebook-polish。十跨页中英文三窗口、开合/翻页/键盘/拖放、遇怪档案与原存读档回归通过；自动化与图形夹具证据、测试迁移和未验范围见[本轮记录](qa_evidence/notebook_polish_20261202/README.md)。未人工完整通关或验收导出包。
+
+## 2026-12-02 D 笔记第二轮实测
+
+详见 [notebook_v2](qa_evidence/notebook_v2/README.md)：本轮实际 Godot4.7.2 导入、10页中英三尺寸图形、原解锁/持久化、正反翻页中间帧、暂停全部记忆入口、背包装备六组和两个独立进程存读档均通过。保留初次失败与预期损坏档拒绝警告；没有将脚本夹具记作真人通关或连续录屏。未改任务、证件、309结算或存档结构。

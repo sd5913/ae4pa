@@ -1641,3 +1641,7 @@ cleaner_v4退出0；更新后的cleaner_animation_review在独立APPDATA、fixed
 ### 2026-12-02 D 剧情按钮与双页笔记
 
 基线1bd39b5，分支codex/story-notebook-polish。十跨页中英文三窗口、开合/翻页/键盘/拖放、遇怪档案与原存读档回归通过；自动化与图形夹具证据、测试迁移和未验范围见[本轮记录](qa_evidence/notebook_polish_20261202/README.md)。未人工完整通关或验收导出包。
+
+### 2026-12-02 D 笔记纸页与暂停布局复验
+
+在 codex/story-notebook-polish / 3f5ef72 基础上修复旧底图彩条/页签与双重页码、档案字段扩张、全身图、真正正反向纸页动画、暂停双列入口和装备按钮。中英三尺寸图形、10页/五怪解锁、暂停全部入口、最终背包六组与跨进程存档检查通过；首次失败及未录连续视频/未人工全流程/未导出明确保留。完整结果、命令、素材映射与 A 入口见 [证据](qa_evidence/notebook_v2/README.md)。无任务或存档规则变更，stash/无关未跟踪资源保留；不合并 main。

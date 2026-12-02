@@ -14,6 +14,7 @@ var _codex_path := DEFAULT_CODEX_PATH
 var _busy := false
 var _closing := false
 var _reopen_requested := false
+var _turner: Control
 var _motion: Tween
 var _ratio := 1.0
 var _data: Dictionary
@@ -45,6 +46,10 @@ func _ready() -> void:
 	glyph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	close.add_child(glyph)
 	glyph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for button in [_previous_button,_next_button]:
+		for state in ["normal","hover","pressed","disabled"]: button.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+		for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]: button.add_theme_color_override(state,Color("58452f"))
+		button.add_theme_color_override("font_disabled_color",Color("9b8b72"))
 	visibility_changed.connect(_sync_modal_state)
 	resized.connect(_layout_book)
 	GameManager.monster_encounter_requested.connect(_on_monster_encounter)
@@ -104,7 +109,6 @@ func open_help() -> void:
 	_refresh_encounter_records()
 	%PageContents.scale = Vector2.ONE
 	_right.scale = Vector2.ONE
-	%TurningPaper.hide()
 	for item in [_work_card_page,_monster_page,_page_title]: item.modulate.a = 1.0
 	_show_page(0)
 	show()
@@ -124,6 +128,7 @@ func open_help() -> void:
 func close_help() -> void:
 	if not visible or _closing: return
 	if is_instance_valid(_motion): _motion.kill()
+	if is_instance_valid(_turner): _turner.cancel()
 	_busy = true
 	_closing = true
 	_motion = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
@@ -143,23 +148,10 @@ func close_help() -> void:
 
 func _turn(index: int) -> void:
 	if _busy or index == _page_index: return
-	_busy = true
-	var spread: Control = _right
-	spread.pivot_offset = Vector2(0,210)
-	%TurningPaper.show()
-	%TurningPaper.scale.x = 1.0
-	_motion = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	_motion.parallel().tween_property(%TurningPaper,"scale:x",0.04,0.14)
-	_motion.parallel().tween_property(spread,"scale:x",0.04,0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	for item in [_work_card_page,_monster_page,_page_title]: _motion.parallel().tween_property(item,"modulate:a",0.0,0.14)
-	_motion.tween_callback(func(): _show_page(index))
-	_motion.parallel().tween_property(%TurningPaper,"scale:x",1.0,0.16)
-	_motion.parallel().tween_property(spread,"scale:x",1.0,0.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	for item in [_work_card_page,_monster_page,_page_title]: _motion.parallel().tween_property(item,"modulate:a",1.0,0.16)
-	_motion.tween_callback(func():
-		%TurningPaper.hide()
-		_busy = false
-	)
+	_busy=true
+	_turner=preload("res://scenes/ui/notebook_turn.gd").new()
+	_book.add_child(_turner)
+	_turner.start(_book,index>_page_index,_show_page.bind(index),func(): _busy=false)
 
 func set_codex_path_for_test(path: String) -> void:
 	_codex_path = path
@@ -266,10 +258,10 @@ func _show_page(index: int) -> void:
 	else:
 		_show_monster_page(_data.monsters[_page_index-5])
 	_page_indicator.text = "%d / %d"%[_page_index+1,PAGE_COUNT]
-	%LeftNumber.text = str(_page_index*2+1)
-	%RightNumber.text = str(_page_index*2+2)
-	_previous_button.text = _word("上一页","Back")
-	_next_button.text = _word("下一页","Next")
+	%LeftNumber.hide()
+	%RightNumber.hide()
+	_previous_button.text = _word("‹ 上一页","‹ Back")
+	_next_button.text = _word("下一页 ›","Next ›")
 	_previous_button.disabled = _page_index==0
 	_next_button.disabled = _page_index==PAGE_COUNT-1
 
@@ -290,23 +282,26 @@ func _art(texture: Texture2D, minimum: Vector2) -> TextureRect:
 
 func _show_monster_page(monster: Dictionary) -> void:
 	var seen := _is_seen(monster.id)
-	_page_title.text = Roles.display_name(monster.id) if seen else _word("未知住客","Unknown guest")
-	_monster_page.add_child(_art(Roles.portrait(monster.id) if seen else preload("res://scenes/ui/notebook_unknown.svg"),Vector2(260,240)))
-	_monster_page.add_child(_label(_word("观察札记 · Carol","Field notes · Carol") if seen else _word("尚未遇见。先把这一页留空。","Not met yet. Leave this page blank.")))
+	_page_title.text = _word("观察札记","Field notes")
+	_monster_page.add_child(_art(_full_body(monster.id) if seen else preload("res://scenes/ui/notebook_unknown.svg"),Vector2(260,340)))
+
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override("h_separation",12)
+	grid.add_theme_constant_override("h_separation",10)
 	grid.add_theme_constant_override("v_separation",9)
 	_right.add_child(grid)
 	var fields := [_word("姓名：","Name:"),_word("种族：","Species:"),_word("性格：","Temperament:"),_word("爱好：","Likes:"),_word("观察记录：","Observation:"),_word("应对提示：","Approach:")]
 	var values := [Roles.display_name(monster.id),_word("待观察","To observe"),_text(monster.personality),_word("待观察","To observe"),_text(monster.observation),_text(monster.tip)]
 	for i in fields.size():
 		var field := _label(fields[i])
-		field.custom_minimum_size.x = 108 if _en() else 100
+		field.size_flags_horizontal = Control.SIZE_FILL
+		field.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		field.autowrap_mode = TextServer.AUTOWRAP_OFF
+		field.custom_minimum_size.x = _ink.get_string_size(fields[i],HORIZONTAL_ALIGNMENT_LEFT,-1,18).x
 		field.add_theme_font_size_override("font_size",18)
 		var value := _label(str(values[i]) if seen else "？？？")
-		value.custom_minimum_size.x = 240
+		value.custom_minimum_size.x = 0
 		value.add_theme_font_size_override("font_size",18)
 		grid.add_child(field)
 		grid.add_child(value)
@@ -320,3 +315,8 @@ func _on_world_modal_reset() -> void:
 func _exit_tree() -> void:
 	if is_instance_valid(_motion): _motion.kill()
 	if is_instance_valid(GameManager): GameManager.set_modal_open(MODAL_ID,false)
+
+func _full_body(id: String) -> Texture2D:
+	var sheet: Texture2D=load("res://assets/final/monster_idle/%s_idle_sheet.png"%id.to_lower())
+	var frame:=AtlasTexture.new();frame.atlas=sheet;frame.region=Rect2(0,0,sheet.get_width()/4.0,sheet.get_height()/2.0)
+	return frame

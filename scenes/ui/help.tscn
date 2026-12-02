@@ -1,15 +1,9 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=6 format=3]
 [ext_resource type="Script" path="res://scenes/ui/help.gd" id="1"]
 [ext_resource type="Theme" path="res://scenes/ui/staff_ui_theme.tres" id="2"]
-[ext_resource type="Texture2D" path="res://assets/final/ui/handbook_spread.png" id="3"]
 [ext_resource type="Texture2D" path="res://assets/final/ui/memory/icons/close.svg" id="4"]
 [ext_resource type="Texture2D" path="res://scenes/ui/notebook_marks.svg" id="5"]
-[sub_resource type="AtlasTexture" id="BookArt"]
-atlas = ExtResource("3")
-region = Rect2(38,242,1462,748)
-[sub_resource type="AtlasTexture" id="LeafArt"]
-atlas = ExtResource("3")
-region = Rect2(840,330,500,540)
+[ext_resource type="Script" path="res://scenes/ui/notebook_cover.gd" id="6"]
 [node name="Help" type="Control"]
 visible = false
 process_mode = 3
@@ -26,24 +20,11 @@ color = Color(0.02,0.03,0.025,0.78)
 [node name="Book" type="Control" parent="."]
 offset_right = 1120.0
 offset_bottom = 574.0
-[node name="Art" type="TextureRect" parent="Book"]
+[node name="Art" type="Control" parent="Book"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-texture = SubResource("BookArt")
-expand_mode = 1
-stretch_mode = 5
+script = ExtResource("6")
 mouse_filter = 2
-[node name="TurningPaper" type="TextureRect" parent="Book"]
-unique_name_in_owner = true
-visible = false
-offset_left = 604.0
-offset_top = 58.0
-offset_right = 1022.0
-offset_bottom = 498.0
-texture = SubResource("LeafArt")
-expand_mode = 1
-mouse_filter = 2
-pivot_offset = Vector2(0,220)
 [node name="PageTitle" type="Label" parent="Book"]
 unique_name_in_owner = true
 offset_left = 104.0
@@ -116,18 +97,18 @@ horizontal_alignment = 1
 theme_override_colors/font_color = Color(0.35,0.25,0.14,1)
 [node name="PreviousButton" type="Button" parent="Book"]
 unique_name_in_owner = true
-offset_left = 90.0
-offset_top = 506.0
-offset_right = 190.0
-offset_bottom = 546.0
+offset_left = 145.0
+offset_top = 496.0
+offset_right = 245.0
+offset_bottom = 538.0
 text = "上一页"
 theme_override_font_sizes/font_size = 18
 [node name="NextButton" type="Button" parent="Book"]
 unique_name_in_owner = true
-offset_left = 930.0
-offset_top = 506.0
-offset_right = 1030.0
-offset_bottom = 546.0
+offset_left = 875.0
+offset_top = 496.0
+offset_right = 975.0
+offset_bottom = 538.0
 text = "下一页"
 theme_override_font_sizes/font_size = 18
 [node name="CloseButton" type="Button" parent="Book"]

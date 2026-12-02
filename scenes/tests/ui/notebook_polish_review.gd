@@ -48,6 +48,22 @@ func run() -> void:
 	book.open_help()
 	await create_timer(0.6).timeout
 	check(not book._busy and not root.get_node("GameManager").is_world_input_allowed(),"opening finishes while keeping modal")
+	if "--turn-only" in OS.get_cmdline_user_args():
+		root.size=Vector2i(1280,720);DisplayServer.window_set_size(root.size)
+		book._show_page(0);await settle()
+		for forward in [true,false]:
+			if forward: book.next_page()
+			else: book.previous_page()
+			while book.get_node("Book/PageTurn").fraction<0.24: await process_frame
+			await shot("turn_front" if forward else "reverse_front")
+			while book.get_node("Book/PageTurn").fraction<0.73: await process_frame
+			await shot("turn_back" if forward else "reverse_back")
+			while book._busy: await process_frame
+			await settle()
+		book.close_help();await create_timer(0.4).timeout
+		print("PAPER_TURN_FRAMES: PASS")
+		quit();return
+
 	book._show_page(5)
 	await settle()
 	var grid := book.get_node("%RightPage").get_child(0)
@@ -67,8 +83,23 @@ func run() -> void:
 			book._show_page(0)
 			book.next_page()
 			book.next_page()
-			await create_timer(0.4).timeout
+			var deadline := Time.get_ticks_msec()+2500
+			while book._busy and Time.get_ticks_msec()<deadline: await process_frame
 			check(book._page_index==1 and not book._busy,"rapid next clicks turn just one spread")
+	book._show_page(0)
+	book.next_page()
+	while book.get_node("Book/PageTurn").fraction<0.24: await process_frame
+	check(book.get_node("Book/PageTurn").front.scale.x>0.0 and book.get_node("Book/PageTurn").front.scale.x<1.0,"paper front folds toward spine")
+	await shot("turn_front")
+	while book.get_node("Book/PageTurn").fraction<0.73: await process_frame
+	await shot("turn_back")
+	await create_timer(0.4).timeout
+	book.previous_page()
+	await create_timer(0.18).timeout
+	await shot("reverse_front")
+	while book.get_node("Book/PageTurn").fraction<0.73: await process_frame
+	await shot("reverse_back")
+	await create_timer(0.4).timeout
 	book.close_help()
 	book.open_help()
 	await create_timer(0.95).timeout
@@ -121,12 +152,12 @@ func run() -> void:
 		for page in range(5,10):
 			book._show_page(page)
 			await settle()
-			check(book.get_node("%PageTitle").text not in ["Unknown guest","未知住客"],"real encounters unlock archive %d"%page)
+			check(book.get_node("%RightPage").get_child(0).get_child(1).text != "？？？","real encounters unlock archive %d"%page)
 			fit_labels(page)
 			await shot("unlocked_%s_%d"%[locale,page])
 	book.close_help()
 	await create_timer(0.4).timeout
-	check(not book.get_node("Book/TurningPaper").visible,"page leaf cleans up after closing")
+	check(not book.get_node("Book").has_node("PageTurn"),"page leaf cleans up after closing")
 	var bag: Control = main.bag
 	var cards := root.get_node("CardManager")
 	for id in ["CLEANER","SECURITY","MANAGER"]: cards.collect_card(id)
@@ -141,10 +172,23 @@ func run() -> void:
 			await settle()
 			for id in ["EquipSlotA","EquipSlotB"]:
 				var button: Button = bag.get_node("%"+id)
-				check(button.position.y==381 and button.size.x<=101,"equipment button raised and narrowed")
+				check(button.position.y==377 and button.size.x<=97,"equipment button raised and narrowed")
 				check(button.get_minimum_size().x<=button.size.x,"equipment label fits its button")
 			await shot("bag_%s_%d"%[locale,dimensions.x])
 	bag.close_bag()
+	await settle()
+	main.get_node("MenuLayer/Bag/CarolUIFlow")._close(false)
+	main.get_node("MenuLayer/Bag/CarolUIFlow").restore_memory_ui_state({"version":1,"tutorial_seen":true})
+	for locale in ["zh_CN","en"]:
+		root.get_node("Localization").set_language(locale)
+		for dimensions in [Vector2i(960,540),Vector2i(1280,720),Vector2i(1920,1080)]:
+			root.size=dimensions;DisplayServer.window_set_size(dimensions)
+			var pause: Control=main.get_node("TaskLayer").play_overlay
+			pause.toggle_pause()
+			await settle()
+			check(pause.visible,"pause opens")
+			await shot("pause_%s_%d"%[locale,dimensions.x])
+			pause.close_page()
 
 	print("NOTEBOOK_POLISH: ","PASS" if failures.is_empty() else "FAIL")
 	quit(0 if failures.is_empty() else 1)
