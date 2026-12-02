@@ -256,3 +256,5 @@ Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、f
 ## 2026-12-03 浏览器试玩候选
 
 [PR #106](https://github.com/sd5913/ae4pa/pull/106) 增加单线程 Web 导出预设与 GitHub Pages 工作流。由有权限的组员从 `main` 手动发布，版本通过部署产物中的 `commit.txt` 识别。候选资源包和桌面自动回归已通过，[浏览器部署与验证](qa.md#2026-12-03-浏览器试玩候选)单独记录。
+
+[浏览器试玩版](https://sd5913.github.io/ae4pa/)已部署到 GitHub Pages，版本为 `main@56874a8`。完整浏览器路线待验收，见 [QA 记录](qa.md#2026-12-03-浏览器试玩候选)。

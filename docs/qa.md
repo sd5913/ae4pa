@@ -724,3 +724,5 @@ Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、f
 以远端 `main@26b201f` 为基线，验证 `d102a79` 的 Godot 4.7.2 单线程 Web 导出预设。在 macOS 独立工作区导入退出 0，保留本机系统字体、证书读取和编辑器设置写入诊断。底座、本地化、从正常新局到实际 EXIT 的主线自动回归均退出 0。完整主线退出报告两项对象和一项资源仍在使用。
 
 `--export-pack Web` 生成约 373 MiB 的 PCK，内容核验通过，确认正式入口、英文翻译和四份运行时对白文件。线上构建与实际浏览器复测见 [PR #106](https://github.com/sd5913/ae4pa/pull/106) 的后续记录。
+
+首版从 `main@56874a8` 构建。[Actions #46933617148](https://github.com/sd5913/ae4pa/actions/runs/46933617148) 的 Web 导出、PCK 内容核验和 Pages 发布完成，线上 `commit.txt` 返回同一提交。macOS Chrome 在本机和公开地址均从主菜单开始游戏并按 E 进入手机消息画面。线上 JS、WASM、PCK 均返回 HTTP 200，PCK 约 373 MiB。序章右侧的记忆按钮存在中文字形缺失，控制台记录 WebGL 缓冲区警告。完整浏览器路线、Safari／手机和真人试玩仍待验收。

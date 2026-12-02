@@ -2,6 +2,8 @@
 
 四人协作开发的单人 2D 潜行解谜游戏。Carol 潜入五层怪物旅馆，利用员工身份完成住客委托，到 309 救出 Terese，再从五楼逃离。
 
+**[打开浏览器试玩](https://sd5913.github.io/ae4pa/)** · 请使用带键盘的电脑，首次加载需要下载游戏资源。
+
 **[下载《游戏测试.xlsx》](https://github.com/sd5913/ae4pa/raw/refs/heads/main/outputs/game-test-20261121/%E6%B8%B8%E6%88%8F%E6%B5%8B%E8%AF%95.xlsx)** · [在 GitHub 查看文件](outputs/game-test-20261121/游戏测试.xlsx) · [文档目录](docs/README.md)
 
 工作簿收录 23 条试玩反馈和验收事项，可筛选问题分类、BUG 状态、人工验收、负责人及后续动作。填写测试结果时请一并注明本次试玩的提交和平台。见[测试记录说明](docs/qa.md)。

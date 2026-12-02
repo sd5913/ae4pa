@@ -1660,3 +1660,7 @@ Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、f
 在独立工作区从 `main@26b201f` 新增 `export_presets.cfg` 的 Web 预设和 `.github/workflows/godot-web.yml`，复用固定版本的 Godot 安装脚本和 PCK 检查脚本。Pages 已设为 GitHub Actions 发布，手动触发只从本仓库的 `main` 部署。
 
 本机资源包、底座、本地化和完整主线检查见 [QA 记录](qa.md#2026-12-03-浏览器试玩候选)。接力入口为 [PR #106](https://github.com/sd5913/ae4pa/pull/106)，待 Actions 构建、部署和线上试玩核对后补上首页链接。
+
+## 2026-12-03 A：浏览器试玩发布
+
+[首版 Actions 运行](https://github.com/sd5913/ae4pa/actions/runs/46933617148)已将 `main@56874a8` 发布到 GitHub Pages。在线入口放在仓库首页 README。之后从 [Godot Web playtest](https://github.com/sd5913/ae4pa/actions/workflows/godot-web.yml) 选择 `main`，点击 **Run workflow** 更新同址版本。线上验证与后续验收范围见 [QA 记录](qa.md#2026-12-03-浏览器试玩候选)。
