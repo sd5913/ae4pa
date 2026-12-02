@@ -1638,6 +1638,33 @@ cleaner_v4退出0；更新后的cleaner_animation_review在独立APPDATA、fixed
 
 用户已授权推送并同步main。快进到main@bc5d608后，增量导入、headless单帧/实际巡逻专项和cleaner_v4再次退出0；差异仍仅保洁展示、既有专项与文档。完整图形检查仍保留120秒超时限制，不能标为通过。日志与审查范围见[发布复验](qa_evidence/cleaner_single_pose_20261130/README.md#同步main后的发布复验)，远端CI和合并状态以对应PR为准。
 
+
+## 2026-12-02 经理左右停点固定站姿（本地）
+
+基于 main@58e3536925932657853a1b919553265695562fc9，分支 `codex/manager-idle-frames-20261202`，未提交、推送或合并。旧版残留来自经理停步转身／警觉／抓获回退 approved_actions 图集。按用户最后指示，左停点固定图1（新版转身图集第4格，从0计），右停点固定图2（第2格）；按位置选格，整个停顿保持同一格，保留原图朝向、190高度和脚底基线。沿用现有透明图集，无重新绘制；巡逻、取证、警觉业务不变。
+
+Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、foundation、独立 staff_core、正式 main 经理专项均退出0。专项覆盖左右停点各六种静止状态及18秒实际巡逻全部六状态，每帧检测无旧图和每停点单帧；12张中文1280×720截图，已目视左右停点两张。旧 character_art_v2 总测退出1：Carol／Terese共15条固定画布断言失败；经理相关断言通过，不放宽其他失败断言。导入保留编辑器设置空路径诊断；首次 foundation 有 user:// 日志写入提示。非干净检出、非全主线、非真人／跨机器／导出验收；其他语言及尺寸未测。详见[证据与命令](qa_evidence/manager_standing_20261202/README.md)。下次入口：本分支左右停点试玩，发布须另获当前授权。
+
+
+## 2026-12-02 开场手机短信改为街道地址（本地）
+
+在 `codex/manager-idle-frames-20261202`（基线 main@58e3536925932657853a1b919553265695562fc9）保留经理修改，将开场“三楼”“309号房”合并成一条“布莱克莫尔街23号”，英文“23 Blackmoor Street”；同步正式TSV、剧情JSON、翻译和旧测试计数／下标。Windows Godot4.7.2增量导入退出0（编辑器设置诊断保留），219拍剧情／英文检查及中英三尺寸真实main手机输入／衔接检查均退出0，60幅Compatibility截图，六张地址图已目视。初次漏同步正式TSV的失败日志保留，final复测已通过。不替代干净检出、完整路线、真人、导出或跨平台验收；未提交推送。下次入口：重启本机游戏检查开场新地址，旧进程短信不会热更新。[命令、日志、画面和限制](qa_evidence/phone_address_20261202/README.md)。
+
+
+## 2026-12-02 经理站姿与地址发布候选
+
+用户已授权push／合入main。运行候选0a78c9f整合远端main@1bd39b5，保留保安起步、Carol v7及存档界面等新交付；仅追加文档冲突，双方内容保留。独立无缓存worktree导入、foundation、219拍剧情／英文、经理18秒真实巡逻与左右停点专项、staff_core全部退出0。运行差异仍只限经理展示及短信地址；无新增阻断风险发现。原图形与旧美术总测15条尺寸失败保留各自证据；本候选未重复全路线／图形矩阵／真人／导出验收。[发布日志与审查](qa_evidence/manager_standing_20261202/publish/README.md)，[PR #105](https://github.com/sd5913/ae4pa/pull/105) 的CI与合并结果以GitHub记录为准。
+
+## 2026-12-03 A：浏览器试玩候选
+
+在独立工作区从 `main@26b201f` 新增 `export_presets.cfg` 的 Web 预设和 `.github/workflows/godot-web.yml`，复用固定版本的 Godot 安装脚本和 PCK 检查脚本。Pages 已设为 GitHub Actions 发布，手动触发只从本仓库的 `main` 部署。
+
+本机资源包、底座、本地化和完整主线检查见 [QA 记录](qa.md#2026-12-03-浏览器试玩候选)。接力入口为 [PR #106](https://github.com/sd5913/ae4pa/pull/106)，待 Actions 构建、部署和线上试玩核对后补上首页链接。
+
+## 2026-12-03 A：浏览器试玩发布
+
+[首版 Actions 运行](https://github.com/sd5913/ae4pa/actions/runs/46933617148)已将 `main@56874a8` 发布到 GitHub Pages。在线入口放在仓库首页 README。之后从 [Godot Web playtest](https://github.com/sd5913/ae4pa/actions/workflows/godot-web.yml) 选择 `main`，点击 **Run workflow** 更新同址版本。线上验证与后续验收范围见 [QA 记录](qa.md#2026-12-03-浏览器试玩候选)。
+
 ### 2026-12-02 D 剧情按钮与双页笔记
 
 基线1bd39b5，分支codex/story-notebook-polish。十跨页中英文三窗口、开合/翻页/键盘/拖放、遇怪档案与原存读档回归通过；自动化与图形夹具证据、测试迁移和未验范围见[本轮记录](qa_evidence/notebook_polish_20261202/README.md)。未人工完整通关或验收导出包。

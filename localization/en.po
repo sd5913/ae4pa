@@ -875,11 +875,8 @@ msgstr "Who are “they”?"
 msgid "你先把地址发给我。"
 msgstr "Send me the address first."
 
-msgid "三楼"
-msgstr "Third floor"
-
-msgid "309号房"
-msgstr "Room 309"
+msgid "布莱克莫尔街23号"
+msgstr "23 Blackmoor Street"
 
 msgid "你报警了吗？"
 msgstr "Did you call the police?"

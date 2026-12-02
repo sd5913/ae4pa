@@ -700,9 +700,32 @@ cleaner_v4退出0；更新后的cleaner_animation_review在独立APPDATA、fixed
 用户已授权推送并同步main。快进到main@bc5d608后，增量导入、headless单帧/实际巡逻专项和cleaner_v4再次退出0；差异仍仅保洁展示、既有专项与文档。完整图形检查仍保留120秒超时限制，不能标为通过。日志与审查范围见[发布复验](qa_evidence/cleaner_single_pose_20261130/README.md#同步main后的发布复验)，远端CI和合并状态以对应PR为准。
 
 
+## 2026-12-02 经理左右停点固定站姿（本地）
+
+基于 main@58e3536925932657853a1b919553265695562fc9，分支 `codex/manager-idle-frames-20261202`，未提交、推送或合并。旧版残留来自经理停步转身／警觉／抓获回退 approved_actions 图集。按用户最后指示，左停点固定图1（新版转身图集第4格，从0计），右停点固定图2（第2格）；按位置选格，整个停顿保持同一格，保留原图朝向、190高度和脚底基线。沿用现有透明图集，无重新绘制；巡逻、取证、警觉业务不变。
+
+Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、foundation、独立 staff_core、正式 main 经理专项均退出0。专项覆盖左右停点各六种静止状态及18秒实际巡逻全部六状态，每帧检测无旧图和每停点单帧；12张中文1280×720截图，已目视左右停点两张。旧 character_art_v2 总测退出1：Carol／Terese共15条固定画布断言失败；经理相关断言通过，不放宽其他失败断言。导入保留编辑器设置空路径诊断；首次 foundation 有 user:// 日志写入提示。非干净检出、非全主线、非真人／跨机器／导出验收；其他语言及尺寸未测。详见[证据与命令](qa_evidence/manager_standing_20261202/README.md)。下次入口：本分支左右停点试玩，发布须另获当前授权。
+
+
+## 2026-12-02 开场手机短信改为街道地址（本地）
+
+在 `codex/manager-idle-frames-20261202`（基线 main@58e3536925932657853a1b919553265695562fc9）保留经理修改，将开场“三楼”“309号房”合并成一条“布莱克莫尔街23号”，英文“23 Blackmoor Street”；同步正式TSV、剧情JSON、翻译和旧测试计数／下标。Windows Godot4.7.2增量导入退出0（编辑器设置诊断保留），219拍剧情／英文检查及中英三尺寸真实main手机输入／衔接检查均退出0，60幅Compatibility截图，六张地址图已目视。初次漏同步正式TSV的失败日志保留，final复测已通过。不替代干净检出、完整路线、真人、导出或跨平台验收；未提交推送。下次入口：重启本机游戏检查开场新地址，旧进程短信不会热更新。[命令、日志、画面和限制](qa_evidence/phone_address_20261202/README.md)。
 ## D 存档截图与失败演出恢复（2026-11-30）
 
 功能分支 ffc4cfd（树 c510c63）已恢复真实截图存档、三列对齐、三人被追上 CG 和 Carol／Terese 成功文案，保留先前八项 UI 修正；合入 main@58e3536。环境清理后已重新验证，结果、夹具、截图及未验范围见[交接](qa_evidence/d_recovered_memory_20261130/README.md)。尚未合并 main 或同步用户 Windows。
+
+
+## 2026-12-02 经理站姿与地址发布候选
+
+用户已授权push／合入main。运行候选0a78c9f整合远端main@1bd39b5，保留保安起步、Carol v7及存档界面等新交付；仅追加文档冲突，双方内容保留。独立无缓存worktree导入、foundation、219拍剧情／英文、经理18秒真实巡逻与左右停点专项、staff_core全部退出0。运行差异仍只限经理展示及短信地址；无新增阻断风险发现。原图形与旧美术总测15条尺寸失败保留各自证据；本候选未重复全路线／图形矩阵／真人／导出验收。[发布日志与审查](qa_evidence/manager_standing_20261202/publish/README.md)，[PR #105](https://github.com/sd5913/ae4pa/pull/105) 的CI与合并结果以GitHub记录为准。
+
+## 2026-12-03 浏览器试玩候选
+
+以远端 `main@26b201f` 为基线，验证 `d102a79` 的 Godot 4.7.2 单线程 Web 导出预设。在 macOS 独立工作区导入退出 0，保留本机系统字体、证书读取和编辑器设置写入诊断。底座、本地化、从正常新局到实际 EXIT 的主线自动回归均退出 0。完整主线退出报告两项对象和一项资源仍在使用。
+
+`--export-pack Web` 生成约 373 MiB 的 PCK，内容核验通过，确认正式入口、英文翻译和四份运行时对白文件。线上构建与实际浏览器复测见 [PR #106](https://github.com/sd5913/ae4pa/pull/106) 的后续记录。
+
+首版从 `main@56874a8` 构建。[Actions #46933617148](https://github.com/sd5913/ae4pa/actions/runs/46933617148) 的 Web 导出、PCK 内容核验和 Pages 发布完成，线上 `commit.txt` 返回同一提交。macOS Chrome 在本机和公开地址均从主菜单开始游戏并按 E 进入手机消息画面。线上 JS、WASM、PCK 均返回 HTTP 200，PCK 约 373 MiB。序章右侧的记忆按钮存在中文字形缺失，控制台记录 WebGL 缓冲区警告。完整浏览器路线、Safari／手机和真人试玩仍待验收。
 
 ### 2026-12-02 D 剧情按钮与双页笔记
 

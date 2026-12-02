@@ -30,8 +30,13 @@ download_verified "$templates" f298490b8d44d934be425a5a65a51bf15f422428b229a06a6
 
 unzip -oq "$editor.zip" -d "$tools"
 install -m 0755 "$tools/$editor" "$tools/godot"
-unzip -oj "$templates" templates/version.txt templates/linux_release.x86_64 \
-  templates/macos.zip templates/icudt_godot.dat -d "$template_dir"
+case "${1:-desktop}" in
+  desktop) platform_templates=(templates/linux_release.x86_64 templates/macos.zip) ;;
+  web) platform_templates=(templates/web_nothreads_release.zip) ;;
+  *) printf 'Unknown Godot template group: %s\n' "$1" >&2; exit 1 ;;
+esac
+unzip -oj "$templates" templates/version.txt templates/icudt_godot.dat \
+  "${platform_templates[@]}" -d "$template_dir"
 test "$(cat "$template_dir/version.txt")" = "$version.stable"
 test "$("$tools/godot" --headless --version)" = "$version.stable.official.ed1daf0bf"
 printf '%s\n' "$tools" >> "$GITHUB_PATH"

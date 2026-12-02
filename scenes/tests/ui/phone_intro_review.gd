@@ -3,7 +3,7 @@ extends SceneTree
 const ORIGINAL_TEXT: Array[String] = [
 	"你睡了吗？", "能来接我吗", "现在？", "你终于舍得回消息了。你这几天去哪了？",
 	"我还在之前说过的那家旅馆", "他们不让我离开", "“他们”是谁？", "你先把地址发给我。",
-	"三楼", "309号房", "你报警了吗？", "我现在给你打电话。", "电话只响一声便挂断。",
+	"布莱克莫尔街23号", "你报警了吗？", "我现在给你打电话。", "电话只响一声便挂断。",
 	"不要打", "他们会听见", "谁会听见？", "你房间里有人？", "“对方正在输入”出现又消失。",
 	"别相信这里的工作人员", "他们看起来和正常人一样", "什么意思？", "我现在不能继续发消息了", "快一点",
 	"Carol又拨了一次，电话里依然只有“对方暂时无法接听”的提示。她退出通话，翻出几天前收到的兼职录取通知。",
@@ -70,6 +70,7 @@ func run() -> void:
 	check(dialogue._dialogue_id == "V4_INTRO" and not game.is_world_input_allowed(), "real Start enters modal prologue")
 	for locale: String in ["zh_CN", "en"]:
 		root.get_node("Localization").set_language(locale)
+		check(tr("布莱克莫尔街23号") == ("23 Blackmoor Street" if locale == "en" else "布莱克莫尔街23号"), "address translation matches requested wording")
 		for viewport: Vector2i in [Vector2i(960,540), Vector2i(1280,720), Vector2i(1920,1080)]:
 			root.size = viewport
 			if DisplayServer.get_name() != "headless": DisplayServer.window_set_size(viewport)
@@ -78,8 +79,8 @@ func run() -> void:
 			var prefix := "%s_%dx%d_" % [locale, viewport.x, viewport.y]
 			print("CASE " + prefix)
 			check(dialogue._chapter_card.active and dialogue._line_index == 0 and not dialogue.get_node("%SMSPanel").visible, "chapter one fully precedes phone " + prefix)
-			check(dialogue._beats.size() == 61, "original chat plus all current prologue beats")
-			for i in range(24): check(dialogue._beats[i].text == ORIGINAL_TEXT[i], "original phone/cue wording and order %d" % i)
+			check(dialogue._beats.size() == 60, "original chat plus all current prologue beats")
+			for i in range(23): check(dialogue._beats[i].text == ORIGINAL_TEXT[i], "original phone/cue wording and order %d" % i)
 			press_e()
 			check(dialogue._chapter_card.active and dialogue._line_index == 0 and dialogue._phone_tween == null, "early chapter input cannot start or skip phone")
 			await create_timer(2.95).timeout
@@ -110,7 +111,7 @@ func run() -> void:
 			check(dialogue._line_index == 0 and dialogue.get_node("%PhoneChat").visible and dialogue.get_node("%SMSHistory").get_child_count() == 1, "opening reveals first original bubble without consuming it")
 			await shot(prefix + "chat_first")
 			var sms_count := 1
-			for i in range(1,24):
+			for i in range(1,23):
 				press_e()
 				await settle()
 				check(dialogue._line_index == i and dialogue._phone_tween == null, "each input advances once without repeating shake %s expected=%d actual=%d tween=%s transition=%s" % [prefix, i, dialogue._line_index, dialogue._phone_tween != null, dialogue._transition_in_progress])
@@ -123,10 +124,10 @@ func run() -> void:
 					check(body.get_global_rect().size.x < dialogue.get_node("%SMSScroll").size.x, "bubble fits phone width")
 				else:
 					check(dialogue.get_node("%StageCue").visible and not dialogue.get_node("%SMSPanel").visible, "original call/typing stage cue retained")
-				if i in [3,18,23]: await shot(prefix + "beat_%02d" % i)
-			check(sms_count == 21 and dialogue.get_node("%SMSHistory").get_child_count() == 21, "all 21 original bubbles plus three cues restored exactly once")
+				if i in [3,8,17,22]: await shot(prefix + "beat_%02d" % i)
+			check(sms_count == 20 and dialogue.get_node("%SMSHistory").get_child_count() == 20, "all 20 current bubbles plus three cues restored exactly once")
 			press_e()
-			check(dialogue._line_index == 24 and dialogue.get_node("%Line").text == "那家旅馆……" and dialogue.get_node("%Portrait").visible and not dialogue.get_node("%SMSPanel").visible, "phone returns to current Carol dialogue without an extra chapter")
+			check(dialogue._line_index == 23 and dialogue.get_node("%Line").text == "那家旅馆……" and dialogue.get_node("%Portrait").visible and not dialogue.get_node("%SMSPanel").visible, "phone returns to current Carol dialogue without an extra chapter")
 			await shot(prefix + "carol_after_phone")
 			press_e()
 			press_e()

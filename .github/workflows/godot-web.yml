@@ -1,0 +1,82 @@
+name: Godot Web playtest
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/scripts/check_desktop_pack.gd'
+      - '.github/scripts/install_desktop_godot.sh'
+      - '.github/workflows/godot-web.yml'
+      - 'export_presets.cfg'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Export and check the Web build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+          persist-credentials: false
+
+      - name: Install pinned Godot editor and Web template
+        run: bash .github/scripts/install_desktop_godot.sh web
+
+      - name: Export Web and verify the resource pack
+        run: |
+          site="$RUNNER_TEMP/web"
+          verifier="$RUNNER_TEMP/pack-check"
+          mkdir -p "$site" "$verifier"
+          printf 'config_version=5\n' > "$verifier/project.godot"
+          cp .github/scripts/check_desktop_pack.gd "$verifier/"
+
+          run_godot() {
+            local log="$1"
+            shift
+            if ! godot --headless "$@" > "$log" 2>&1 || grep -E '^(SCRIPT )?ERROR:' "$log"; then
+              tail -n 80 "$log"
+              return 1
+            fi
+          }
+
+          run_godot "$RUNNER_TEMP/web-import.log" --path . --editor --import --quit
+          run_godot "$RUNNER_TEMP/web-export.log" --path . --export-release Web "$site/index.html"
+          for file in index.html index.js index.wasm index.pck; do
+            test -s "$site/$file"
+          done
+          run_godot "$RUNNER_TEMP/web-pack-check.log" --path "$verifier" \
+            --script res://check_desktop_pack.gd -- "$site/index.pck" "$PWD"
+          cat "$RUNNER_TEMP/web-pack-check.log"
+          printf '%s\n' "$GITHUB_SHA" > "$site/commit.txt"
+          du -h "$site"/*
+
+      - name: Upload Pages artifact
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'sd5913/ae4pa'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: ${{ runner.temp }}/web
+
+  deploy:
+    name: Publish to GitHub Pages
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'sd5913/ae4pa'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: pages
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
