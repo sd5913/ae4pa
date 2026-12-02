@@ -62,8 +62,7 @@ func set_character(id: String) -> void:
 		_owner_node = get_parent().get_parent() if get_parent().name == "Visual" else get_parent()
 		_previous_x = _owner_node.global_position.x
 		queue_redraw()
-		if id == "an": return
-		# The refreshed manager has idle and walk art. Keep the approved reaction atlas.
+		return
 	if _refreshed == null:
 		var master := (load("res://assets/final/characters/approved_static/%s.png" % id) as Texture2D).get_image()
 		var side := master.get_region(Rect2i(master.get_width()/2,0,master.get_width()/2,master.get_height()))
@@ -143,6 +142,9 @@ func get_render_pose() -> Dictionary:
 	if _security != null: return _security.pose(visible_height)
 	if _sprint != null and _sprint.active and not cleaning_active: return _sprint.pose(visible_height)
 	var frame := -1 if _walking else _stationary_staff_frame()
+	if character_id == "manager" and not _walking:
+		var midpoint: float = _owner_node._cleaner_home_position.x + _owner_node.cleaner_walk_distance * 0.5
+		return _refreshed.standing_pose(frame, visible_height, _owner_node.position.x < midpoint)
 	if _refreshed != null and frame < 9:
 		return _refreshed.pose(_walking, _phase, visible_height, cleaning_active)
 	if _atlas == null:
@@ -182,6 +184,9 @@ func _draw() -> void:
 	elif cleaning_active and character_id=="an":
 		_draw_cleaning_mesh(pose)
 	else:
+		if character_id == "manager" and not _walking:
+			# Endpoint poses keep the exact orientation of the two user references.
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2(scale.x, 1.0))
 		if _security != null and pose.get("axis",1) < 0:
 			draw_set_transform(Vector2.ZERO,0.0,Vector2(-1,1))
 		draw_texture_rect_region(pose["texture"],pose["destination"],pose["source"])

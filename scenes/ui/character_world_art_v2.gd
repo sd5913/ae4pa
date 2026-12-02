@@ -35,10 +35,19 @@ func setup(id: String) -> void:
 		if id == "an":
 			data["cleaning"] = load(Art.ROOT + "actions/carol_cleaning.png") as Texture2D
 			data["cleaning_bounds"] = Art.solid_bounds(data.cleaning.get_image())
+		if id == "manager":
+			data["standing"] = load(ROOT + "manager_walk_stop_turn_r2l_8frames_v1.png") as Texture2D
+			var standing_image: Image = data.standing.get_image()
+			data["standing_cell"] = Vector2i(standing_image.get_width() / 4, standing_image.get_height() / 2)
+			data["standing_bounds"] = {}
+			for index in [2, 4]:
+				data.standing_bounds[index] = Art.solid_bounds(standing_image.get_region(Rect2i(Vector2i(index % 4, index / 4) * data.standing_cell, data.standing_cell)))
 		_cache[id] = data
 	_data = _cache[id]
 
 func pose(walking: bool, phase: float, height: float, cleaning: bool = false) -> Dictionary:
+	if character_id == "manager" and not walking:
+		return standing_pose(-1, height)
 	var frame := int(phase * 8.0) % 8 if walking else -1
 	var texture: Texture2D = _data.walk if walking else _data.idle
 	var source := Rect2(Vector2.ZERO, texture.get_size())
@@ -60,3 +69,15 @@ func pose(walking: bool, phase: float, height: float, cleaning: bool = false) ->
 		head.size.x *= 0.64
 	var coat := Rect2(bounds.position + Vector2(bounds.size.x * 0.10, bounds.size.y * 0.44), Vector2(bounds.size.x * 0.76, bounds.size.y * 0.40))
 	return {"frame":frame, "texture":texture, "source":source, "destination":destination, "new_art":true, "head_source":head, "coat_source":coat}
+
+func standing_pose(state_frame: int, height: float, left_stop: bool = false) -> Dictionary:
+	# User references: top-row third cel (side), bottom-row first cel (three-quarter).
+	# Each patrol endpoint holds one cel throughout idle, turn and alert states.
+	var index := 4 if left_stop else 2
+	var cell: Vector2 = _data.standing_cell
+	var bounds: Rect2 = _data.standing_bounds[index]
+	var ratio := height / bounds.size.y
+	return {"frame":state_frame, "texture":_data.standing,
+		"source":Rect2(Vector2(index % 4, index / 4) * cell, cell),
+		"destination":Rect2(-Vector2(bounds.get_center().x, bounds.end.y) * ratio, cell * ratio),
+		"new_art":true}

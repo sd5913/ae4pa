@@ -90,7 +90,7 @@
     },
     {
       "speaker": "闺蜜",
-      "text": "三楼",
+      "text": "布莱克莫尔街23号",
       "mode": "sms",
       "expression": "afraid",
       "portrait": false,
@@ -98,17 +98,6 @@
       "source_file": "4d58c71^:scenes/ui/intro_script.tsv",
       "source_line": 10,
       "beat_id": "phone_009"
-    },
-    {
-      "speaker": "闺蜜",
-      "text": "309号房",
-      "mode": "sms",
-      "expression": "afraid",
-      "portrait": false,
-      "scene": "bedroom",
-      "source_file": "4d58c71^:scenes/ui/intro_script.tsv",
-      "source_line": 11,
-      "beat_id": "phone_010"
     },
     {
       "speaker": "女主",
