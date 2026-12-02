@@ -15,6 +15,8 @@ var _close: Button
 var _menu: Button
 var _memory_buttons: Array[Button] = []
 var _memory_row: HBoxContainer
+var _pause_surface: Control
+var _floor_panel: PanelContainer
 var _content: VBoxContainer
 
 
@@ -31,6 +33,7 @@ func _ready() -> void:
 	add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var panel := PanelContainer.new()
+	_floor_panel=panel
 	panel.custom_minimum_size.x = 520
 	center.add_child(panel)
 	var content := VBoxContainer.new()
@@ -87,8 +90,24 @@ func _ready() -> void:
 	_menu.custom_minimum_size.y=40
 	_menu.add_theme_font_size_override("font_size",16)
 	for state in ["normal","hover","pressed"]: _menu.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+	_pause_surface=Control.new()
+	add_child(_pause_surface)
+	_pause_surface.size=Vector2(268,701.2)
+	var hanger := preload("res://scenes/ui/brass_assets.gd").picture(1)
+	_pause_surface.add_child(hanger)
+	hanger.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	resized.connect(_layout_pause)
+	_layout_pause()
 	hide()
 
+func _layout_pause() -> void:
+	if not is_instance_valid(_pause_surface): return
+	var ratio := minf(1.0,(size.y-24)/701.2)
+	_pause_surface.scale=Vector2.ONE*ratio
+	_pause_surface.position=(size-Vector2(268,701.2)*ratio)*0.5
+	if _content.get_parent()==_pause_surface:
+		_content.position=Vector2(26,247)
+		_content.size=Vector2(216,348)
 
 func open_floor_selection() -> void:
 	if not GameManager.is_world_input_allowed():
@@ -97,31 +116,34 @@ func open_floor_selection() -> void:
 
 
 func _show_floors(message: String) -> void:
-	_open_page(FLOOR_MODAL, "楼层选择", "关闭")
+	_open_page(FLOOR_MODAL, _word("前往哪里？","Where to?"), _word("取消","Cancel"))
 	for child in _choices.get_children():
 		_choices.remove_child(child)
 		child.queue_free()
 	_staff_button=null
 	for floor_number: int in GameManager.get_stair_destinations():
 		var button := Button.new()
-		button.text = "%dF" % floor_number
+		button.text = _word("前往 %d 楼","Go to floor %d") % floor_number
 		button.pressed.connect(_request_floor.bind(floor_number))
 		_choices.add_child(button)
 	var floor_node = GameManager._floor_host.get_child(0)
 	if floor_node.has_method("is_at_service_stair") and floor_node.is_at_service_stair():
 		var staff_button := Button.new()
 		_staff_button=staff_button
-		staff_button.text = "员工工作间（STAFF）"
-		staff_button.tooltip_text="A/B任意槽装备员工证即可进入；仅收藏不算。"
+		staff_button.text = _word("员工工作间","Staff workroom")
+		staff_button.disabled=not floor_node.has_equipped_staff_card()
+		if staff_button.disabled:staff_button.text+=_word(" · 需佩戴工作证"," · ID required")
+		staff_button.tooltip_text=_word("需要佩戴工作证。收藏在背包里还不够。","Wear a staff ID to enter. Keeping it in the bag is not enough.")
 		staff_button.pressed.connect(_request_service_hub)
 		_choices.add_child(staff_button)
 	_choices.show()
 	_menu.hide()
 	if message.is_empty():
-		message = "请选择楼层。" if _choices.get_child_count() else "目前没有可前往的楼层。"
+		message = (_word("当前位置：%d 楼","You are on floor %d") % GameManager.current_floor)+"\n"+(_word("请选择目的地。","Choose a destination.") if _choices.get_child_count() else _word("目前没有可前往的区域。","No destinations are available here."))
 	_message.text = message
 	_auxiliary.text="尚未装备员工工作证，请打开背包装备" if message=="身份不符，禁止进入" else ""
 	_auxiliary.visible=not _auxiliary.text.is_empty()
+	preload("res://scenes/ui/ui_focus_cycle.gd").bind(_choices.get_children()+[_close])
 	if _choices.get_child_count():
 		_choices.get_child(0).grab_focus()
 
@@ -158,6 +180,41 @@ func toggle_pause() -> void:
 
 func _open_page(modal_id: String, title: String, close_text: String) -> void:
 	_modal_id = modal_id
+	var is_pause := modal_id==PAUSE_MODAL
+	_floor_panel.visible=not is_pause
+	_pause_surface.visible=is_pause
+	if is_pause:
+		_close.theme_type_variation=&"PrimaryButton"
+		for state in ["normal","hover","pressed","focus","disabled"]: _close.remove_theme_stylebox_override(state)
+		_content.reparent(_pause_surface)
+		_content.position=Vector2(26,247)
+		_content.size=Vector2(216,348)
+		_content.add_theme_constant_override("separation",8)
+		_title.add_theme_font_size_override("font_size",22)
+		_message.add_theme_font_size_override("font_size",14)
+		for label in [_title,_message]:
+			label.add_theme_color_override("font_color",Color("493b2b"))
+			label.add_theme_color_override("font_shadow_color",Color.TRANSPARENT)
+		for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]: _menu.add_theme_color_override(state,Color("493b2b"))
+		for button in [_close,_menu,_memory_buttons[0],_memory_buttons[1],_memory_buttons[2]]:
+			button.add_theme_font_size_override("font_size",16)
+			button.custom_minimum_size.y=38
+			button.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+			for state in ["normal","hover","pressed","focus","disabled"]:
+				var style: StyleBox=button.get_theme_stylebox(state).duplicate()
+				style.content_margin_left=8;style.content_margin_right=8
+				style.content_margin_top=5;style.content_margin_bottom=5
+				button.add_theme_stylebox_override(state,style)
+		_close.custom_minimum_size.y=40
+		_menu.custom_minimum_size.y=32
+		for button in [_memory_buttons[0],_memory_buttons[1]]: button.custom_minimum_size.y=48
+	else:
+		_content.reparent(_floor_panel)
+		_content.add_theme_constant_override("separation",14)
+		_title.add_theme_font_size_override("font_size",26)
+		_message.add_theme_font_size_override("font_size",16)
+		for label in [_title,_message]: label.remove_theme_color_override("font_color")
+	_layout_pause()
 	_memory_row.visible=modal_id==PAUSE_MODAL
 	if modal_id==PAUSE_MODAL:
 		_content.move_child(_close,3)
@@ -171,6 +228,9 @@ func _open_page(modal_id: String, title: String, close_text: String) -> void:
 	else:
 		_content.move_child(_close,_content.get_child_count()-1)
 		_close.focus_next=NodePath("");_close.focus_previous=NodePath("")
+		_close.theme_type_variation=&"Button"
+		for state in ["normal","hover","pressed"]: _close.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+	_layout_pause.call_deferred()
 	_title.text = title
 	_close.text = close_text
 	for button in _memory_buttons: button.visible = modal_id == PAUSE_MODAL
@@ -213,3 +273,6 @@ func _input(event: InputEvent) -> void:
 
 func _exit_tree() -> void:
 	close_page()
+
+func _word(zh: String,en: String) -> String:
+	return en if TranslationServer.get_locale().begins_with("en") else zh

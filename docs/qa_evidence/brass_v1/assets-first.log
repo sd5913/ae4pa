@@ -1,0 +1,137 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+PASS: asset 1 uses manifest crop
+PASS: asset 2 uses manifest crop
+PASS: asset 3 uses manifest crop
+PASS: asset 4 uses manifest crop
+PASS: asset 5 uses manifest crop
+PASS: asset 6 uses manifest crop
+PASS: asset 7 uses manifest crop
+PASS: asset 8 uses manifest crop
+PASS: asset 9 uses manifest crop
+PASS: photo aperture is actually transparent
+PASS: credential aperture is actually transparent
+PASS: real exploration saves through MemoryService
+PASS: receipt click opens existing task details
+PASS: receipt click does not accept or complete a task
+PASS: pause opens: zh_CN_960
+FAIL: pause content inside hanger safe area: zh_CN_960
+PASS: pause label fits: zh_CN_960
+PASS: pause label fits: zh_CN_960
+PASS: pause label fits: zh_CN_960
+PASS: pause label fits: zh_CN_960
+PASS: pause label fits: zh_CN_960
+PASS: photo frame keeps aspect: zh_CN_960
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_960
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_960
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_960
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_960
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_960
+PASS: preview fits its slot
+PASS: pause opens: zh_CN_1280
+PASS: pause content inside hanger safe area: zh_CN_1280
+PASS: pause label fits: zh_CN_1280
+PASS: pause label fits: zh_CN_1280
+PASS: pause label fits: zh_CN_1280
+PASS: pause label fits: zh_CN_1280
+PASS: pause label fits: zh_CN_1280
+PASS: photo frame keeps aspect: zh_CN_1280
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_1280
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_1280
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_1280
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_1280
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_1280
+PASS: preview fits its slot
+PASS: pause opens: zh_CN_1920
+PASS: pause content inside hanger safe area: zh_CN_1920
+PASS: pause label fits: zh_CN_1920
+PASS: pause label fits: zh_CN_1920
+PASS: pause label fits: zh_CN_1920
+PASS: pause label fits: zh_CN_1920
+PASS: pause label fits: zh_CN_1920
+PASS: photo frame keeps aspect: zh_CN_1920
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_1920
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_1920
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_1920
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_1920
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: zh_CN_1920
+PASS: preview fits its slot
+PASS: pause opens: en_960
+PASS: pause content inside hanger safe area: en_960
+PASS: pause label fits: en_960
+PASS: pause label fits: en_960
+PASS: pause label fits: en_960
+PASS: pause label fits: en_960
+PASS: pause label fits: en_960
+PASS: photo frame keeps aspect: en_960
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_960
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_960
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_960
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_960
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_960
+PASS: preview fits its slot
+PASS: pause opens: en_1280
+PASS: pause content inside hanger safe area: en_1280
+PASS: pause label fits: en_1280
+PASS: pause label fits: en_1280
+PASS: pause label fits: en_1280
+PASS: pause label fits: en_1280
+PASS: pause label fits: en_1280
+PASS: photo frame keeps aspect: en_1280
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_1280
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_1280
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_1280
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_1280
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_1280
+PASS: preview fits its slot
+PASS: pause opens: en_1920
+PASS: pause content inside hanger safe area: en_1920
+PASS: pause label fits: en_1920
+PASS: pause label fits: en_1920
+PASS: pause label fits: en_1920
+PASS: pause label fits: en_1920
+PASS: pause label fits: en_1920
+PASS: photo frame keeps aspect: en_1920
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_1920
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_1920
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_1920
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_1920
+PASS: preview fits its slot
+PASS: photo frame keeps aspect: en_1920
+PASS: preview fits its slot
+PASS: opening uses the actual front cover
+PASS: opening finishes on the double-page asset
+PASS: turning leaf uses paper mask shader
+PASS: close during paper turn releases notebook modal
+PASS: reopening resets cover and leaf
+BRASS_ASSETS: FAIL

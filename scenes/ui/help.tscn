@@ -19,7 +19,7 @@ anchor_bottom = 1.0
 color = Color(0.02,0.03,0.025,0.78)
 [node name="Book" type="Control" parent="."]
 offset_right = 1120.0
-offset_bottom = 574.0
+offset_bottom = 658.0
 [node name="Art" type="Control" parent="Book"]
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -28,38 +28,38 @@ mouse_filter = 2
 [node name="PageTitle" type="Label" parent="Book"]
 unique_name_in_owner = true
 offset_left = 104.0
-offset_top = 56.0
+offset_top = 72.0
 offset_right = 514.0
-offset_bottom = 98.0
+offset_bottom = 114.0
 theme_override_colors/font_color = Color(0.32,0.23,0.12,1)
 theme_override_font_sizes/font_size = 28
 [node name="PageContents" type="Control" parent="Book"]
 unique_name_in_owner = true
 offset_left = 104.0
-offset_top = 118.0
+offset_top = 128.0
 offset_right = 1016.0
-offset_bottom = 494.0
+offset_bottom = 548.0
 mouse_filter = 2
 [node name="WorkCardPage" type="GridContainer" parent="Book/PageContents"]
 unique_name_in_owner = true
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 408.0
-offset_bottom = 376.0
+offset_bottom = 420.0
 theme_override_constants/v_separation = 16
 [node name="MonsterPage" type="VBoxContainer" parent="Book/PageContents"]
 unique_name_in_owner = true
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 408.0
-offset_bottom = 376.0
+offset_bottom = 420.0
 theme_override_constants/separation = 12
 [node name="RightPage" type="VBoxContainer" parent="Book/PageContents"]
 unique_name_in_owner = true
 offset_left = 512.0
-offset_top = -52.0
+offset_top = -56.0
 offset_right = 912.0
-offset_bottom = 376.0
+offset_bottom = 420.0
 theme_override_constants/separation = 18
 [node name="LeftNumber" type="Label" parent="Book"]
 unique_name_in_owner = true
@@ -80,9 +80,9 @@ theme_override_colors/font_color = Color(0.35,0.25,0.14,1)
 [node name="PaperNote" type="TextureRect" parent="Book"]
 unique_name_in_owner = true
 offset_left = 320.0
-offset_top = 455.0
+offset_top = 514.0
 offset_right = 490.0
-offset_bottom = 500.0
+offset_bottom = 558.0
 texture = ExtResource("5")
 expand_mode = 1
 stretch_mode = 5
@@ -90,25 +90,25 @@ mouse_filter = 2
 [node name="PageIndicator" type="Label" parent="Book"]
 unique_name_in_owner = true
 offset_left = 500.0
-offset_top = 514.0
+offset_top = 576.0
 offset_right = 620.0
-offset_bottom = 544.0
+offset_bottom = 606.0
 horizontal_alignment = 1
 theme_override_colors/font_color = Color(0.35,0.25,0.14,1)
 [node name="PreviousButton" type="Button" parent="Book"]
 unique_name_in_owner = true
 offset_left = 145.0
-offset_top = 496.0
-offset_right = 245.0
-offset_bottom = 538.0
+offset_top = 572.0
+offset_right = 275.0
+offset_bottom = 610.0
 text = "上一页"
 theme_override_font_sizes/font_size = 18
 [node name="NextButton" type="Button" parent="Book"]
 unique_name_in_owner = true
-offset_left = 875.0
-offset_top = 496.0
+offset_left = 845.0
+offset_top = 572.0
 offset_right = 975.0
-offset_bottom = 538.0
+offset_bottom = 610.0
 text = "下一页"
 theme_override_font_sizes/font_size = 18
 [node name="CloseButton" type="Button" parent="Book"]

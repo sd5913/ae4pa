@@ -16,8 +16,11 @@ var _closing := false
 var _reopen_requested := false
 var _turner: Control
 var _motion: Tween
+var _open_fraction := 1.0
 var _ratio := 1.0
 var _data: Dictionary
+var _body: SystemFont
+var _categories: HBoxContainer
 var _ink: SystemFont
 @onready var _book: Control = $Book
 @onready var _page_title: Label = %PageTitle
@@ -31,9 +34,12 @@ var _ink: SystemFont
 func _ready() -> void:
 	_data = NotebookContent.DATA.duplicate(true)
 	_ink = SystemFont.new()
+	_body=SystemFont.new()
+	_body.font_names=PackedStringArray(["Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC"])
+	_body.fallbacks=[preload("res://assets/final/fonts/hotel_staff_cjk.otf")]
 	_ink.fallbacks = [preload("res://assets/final/fonts/hotel_staff_cjk.otf")]
 	var note_theme: Theme = theme.duplicate()
-	note_theme.default_font = _ink
+	note_theme.default_font = _body
 	theme = note_theme
 	_page_title.add_theme_font_override("font",_ink)
 	var close: Button = %CloseButton
@@ -47,9 +53,19 @@ func _ready() -> void:
 	close.add_child(glyph)
 	glyph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for button in [_previous_button,_next_button]:
-		for state in ["normal","hover","pressed","disabled"]: button.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+		preload("res://scenes/ui/brass_assets.gd").paper_button(button)
 		for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]: button.add_theme_color_override(state,Color("58452f"))
 		button.add_theme_color_override("font_disabled_color",Color("9b8b72"))
+	_categories=HBoxContainer.new()
+	_categories.add_theme_constant_override("separation",8)
+	add_child(_categories)
+	for index in 3:
+		var tab:=Button.new()
+		tab.custom_minimum_size=Vector2(112,32)
+		tab.add_theme_font_size_override("font_size",16)
+		preload("res://scenes/ui/brass_assets.gd").paper_button(tab)
+		tab.pressed.connect(func(): _turn([0,1,5][index]))
+		_categories.add_child(tab)
 	visibility_changed.connect(_sync_modal_state)
 	resized.connect(_layout_book)
 	GameManager.monster_encounter_requested.connect(_on_monster_encounter)
@@ -60,11 +76,13 @@ func _ready() -> void:
 
 func _layout_book() -> void:
 	if not is_node_ready(): return
-	_ratio = minf(1.0,minf((size.x-128.0)/1120.0,(size.y-80.0)/574.0))
+	_ratio = minf(1.0,minf((size.x-128.0)/1120.0,(size.y-96.0)/658.0))
 	_ratio = maxf(0.1,_ratio)
-	_book.position = (size-Vector2(1120,574))*0.5
+	_book.position = (size-Vector2(1120,658))*0.5
 	_book.scale = Vector2.ONE*_ratio
-	_book.pivot_offset = Vector2(560,287)
+	_book.pivot_offset = Vector2(560,329)
+	_categories.position=Vector2((size.x-352)/2,12)
+	_categories.size=Vector2(352,32)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready(): _show_page(_page_index)
@@ -85,6 +103,11 @@ func _mapped_press(event: InputEvent, action: StringName) -> bool:
 	return false
 
 func _input(event: InputEvent) -> void:
+	if visible and not _busy and event.is_pressed() and not event.is_echo():
+		if event.is_action_pressed("ui_right") or event is InputEventKey and event.physical_keycode==KEY_PAGEDOWN:
+			next_page();get_viewport().set_input_as_handled();return
+		if event.is_action_pressed("ui_left") or event is InputEventKey and event.physical_keycode==KEY_PAGEUP:
+			previous_page();get_viewport().set_input_as_handled();return
 	var help_pressed := _mapped_press(event,&"open_help")
 	if visible and (_mapped_press(event,&"pause") or help_pressed):
 		close_help()
@@ -112,16 +135,16 @@ func open_help() -> void:
 	for item in [_work_card_page,_monster_page,_page_title]: item.modulate.a = 1.0
 	_show_page(0)
 	show()
+	for node in [%PageIndicator,%PreviousButton,%NextButton]: node.show()
 	_layout_book()
 	_busy = true
-	_book.scale.x = _ratio*0.06
-	_book.modulate.a = 0.0
-	_motion = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
-	_motion.tween_property(_book,"scale:x",_ratio,0.48).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_motion.tween_property(_book,"modulate:a",1.0,0.25)
+	_binding_progress(0.0)
+	_motion = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_motion.tween_method(_binding_progress,0.0,1.0,0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_motion.chain().tween_callback(func():
 		_busy = false
 		_layout_book()
+		_bind_focus()
 		%CloseButton.grab_focus()
 	)
 
@@ -131,9 +154,8 @@ func close_help() -> void:
 	if is_instance_valid(_turner): _turner.cancel()
 	_busy = true
 	_closing = true
-	_motion = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
-	_motion.tween_property(_book,"scale:x",_ratio*0.06,0.30).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	_motion.tween_property(_book,"modulate:a",0.0,0.30)
+	_motion = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_motion.tween_method(_binding_progress,_open_fraction,0.0,0.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_motion.chain().tween_callback(func():
 		var reopen := _reopen_requested
 		_reopen_requested = false
@@ -149,9 +171,14 @@ func close_help() -> void:
 func _turn(index: int) -> void:
 	if _busy or index == _page_index: return
 	_busy=true
+	for node in [%PageIndicator,%PreviousButton,%NextButton]: node.hide()
 	_turner=preload("res://scenes/ui/notebook_turn.gd").new()
 	_book.add_child(_turner)
-	_turner.start(_book,index>_page_index,_show_page.bind(index),func(): _busy=false)
+	_turner.start(_book,index>_page_index,_show_page.bind(index),func():
+		_busy=false
+		for node in [%PageIndicator,%PreviousButton,%NextButton]: node.show()
+		_bind_focus()
+	)
 
 func set_codex_path_for_test(path: String) -> void:
 	_codex_path = path
@@ -206,7 +233,7 @@ func _record_seen(monster_id: String) -> void:
 
 
 func _is_seen(monster_id: String) -> bool:
-	return bool(_seen_in_run.get(monster_id, false)) or GameManager.has_met_monster(monster_id)
+	return GameManager.has_met_monster(monster_id) # Current save owns disclosure; legacy journal cache is not authority.
 
 
 
@@ -215,7 +242,7 @@ func _label(text_value: String, heading: bool = false) -> Label:
 	label.text = text_value
 	label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	label.size_flags_vertical = Control.SIZE_FILL
-	label.add_theme_font_override("font",_ink)
+	label.add_theme_font_override("font",_ink if heading else _body)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.add_theme_font_size_override("font_size",24 if heading else 20)
@@ -239,7 +266,10 @@ func _show_page(index: int) -> void:
 	_work_card_page.visible = _page_index<5
 	_monster_page.visible = _page_index>=5
 	_work_card_page.columns = 1
-	if _page_index in [0,4]:
+	for category_index in 3: _categories.get_child(category_index).text=[_word("操作","Controls"),_word("证件","IDs"),_word("怪物","Guests")][category_index]
+	if _page_index==0:
+		_show_controls()
+	elif _page_index==4:
 		var page: Dictionary = _data.controls if _page_index==0 else _data.equipment
 		_page_title.text = _text(page.title)
 		for i in page.left.size(): _work_card_page.add_child(_label(_text(page.left[i]),i==0))
@@ -264,6 +294,7 @@ func _show_page(index: int) -> void:
 	_next_button.text = _word("下一页 ›","Next ›")
 	_previous_button.disabled = _page_index==0
 	_next_button.disabled = _page_index==PAGE_COUNT-1
+	_bind_focus()
 
 func _key(action: String) -> String:
 	for event in InputMap.action_get_events(action):
@@ -298,7 +329,7 @@ func _show_monster_page(monster: Dictionary) -> void:
 		field.size_flags_horizontal = Control.SIZE_FILL
 		field.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		field.autowrap_mode = TextServer.AUTOWRAP_OFF
-		field.custom_minimum_size.x = _ink.get_string_size(fields[i],HORIZONTAL_ALIGNMENT_LEFT,-1,18).x
+		field.custom_minimum_size.x = _body.get_string_size(fields[i],HORIZONTAL_ALIGNMENT_LEFT,-1,18).x
 		field.add_theme_font_size_override("font_size",18)
 		var value := _label(str(values[i]) if seen else "？？？")
 		value.custom_minimum_size.x = 0
@@ -320,3 +351,28 @@ func _full_body(id: String) -> Texture2D:
 	var sheet: Texture2D=load("res://assets/final/monster_idle/%s_idle_sheet.png"%id.to_lower())
 	var frame:=AtlasTexture.new();frame.atlas=sheet;frame.region=Rect2(0,0,sheet.get_width()/4.0,sheet.get_height()/2.0)
 	return frame
+
+func _binding_progress(value: float) -> void:
+	_open_fraction=value
+	$Book/Art.set_open_fraction(value)
+	for node in [%PageTitle,%PageContents,%PaperNote,%PageIndicator,%PreviousButton,%NextButton]:
+		node.modulate.a=clampf((value-0.65)/0.35,0.0,1.0)
+
+func _show_controls() -> void:
+	_page_title.text=_word("夜班操作","Night-shift controls")
+	var rows: Array=[[_key("move_left")+" / "+_key("move_right"),_word("移动","Move")],[_key("toggle_run"),_word("切换跑步","Toggle running")],[_key("interact"),_word("互动","Interact")],[_word("长按 ","Hold ")+_key("interact"),_word("持续工作","Complete a timed job")],[_key("switch_id"),_word("切换生效身份","Switch active identity")]]
+	for row in rows:
+		var line:=HBoxContainer.new()
+		line.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		line.add_theme_constant_override("separation",12)
+		var key:=_label(row[0]);key.custom_minimum_size.x=114;key.size_flags_horizontal=Control.SIZE_FILL
+		line.add_child(key);line.add_child(_label(row[1]));_work_card_page.add_child(line)
+	_right.add_child(_label(_word("随身工具","At hand"),true))
+	_right.add_child(_label(_word("移动也可使用左右方向键。","The Left and Right arrows also move.")))
+	for pair in [["open_bag",_word("背包与装备","Bag and equipment")],["open_help",_word("打开或合上笔记","Open or close notes")],["pause",_word("暂停／返回","Pause / go back")]]:
+		_right.add_child(_label(_key(pair[0])+"  ·  "+pair[1]))
+	_right.add_child(_label(_word("佩戴最多两张证，亮着的才是当前身份。工作做完后，记得回去交付。","Wear up to two IDs. The highlighted one is active. Finish the work, then return to hand it in.")))
+
+func _bind_focus() -> void:
+	if not is_instance_valid(_categories):return
+	preload("res://scenes/ui/ui_focus_cycle.gd").bind(_categories.get_children()+[%PreviousButton,%NextButton,%CloseButton])

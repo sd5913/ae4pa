@@ -18,6 +18,8 @@ func run() -> void:
  var main: Node = load("res://scenes/main.tscn").instantiate()
  root.add_child(main)
  current_scene = main
+ main.get_node("MemoryService").storage_root="user://edge_%d"%Time.get_ticks_usec()
+ main.menu.refresh_memory_entry()
  main.menu._finish_opening()
  main.get_node("MenuLayer/MainMenu/%StartButton").pressed.emit()
  main.dialogue.hide()
@@ -27,6 +29,7 @@ func run() -> void:
  root.get_node("CardManager").collect_card("CLEANER")
  root.get_node("CardManager").equip_card("CLEANER",0)
  var hud: Node = main.get_node("TaskLayer/HUD")
+ check(not hud.get_node("%TaskButton").is_visible_in_tree(),"task entry moved to receipt")
  for locale in ["zh_CN","en"]:
   root.get_node("Localization").set_language(locale)
   for dimensions in [Vector2i(960,540),Vector2i(1280,720),Vector2i(1920,1080)]:
@@ -40,12 +43,12 @@ func run() -> void:
     check(not node.get_node("Letter").visible,"no visible slot letter "+suffix)
     var image: Control = node.get_node("Image")
     check(absf(image.global_position.y-plate.global_position.y)<1,"visible top aligned "+suffix)
-   for id in ["BagButton","NotebookButton","PauseButton","TaskButton"]:
+   for id in ["BagButton","NotebookButton","PauseButton"]:
     var button: Button = hud.get_node("%"+id)
     button.release_focus()
     button.set_expanded(false,true)
    await shot("collapsed_"+suffix)
-   for id in ["BagButton","NotebookButton","PauseButton","TaskButton"]:
+   for id in ["BagButton","NotebookButton","PauseButton"]:
     var button: Button = hud.get_node("%"+id)
     check(absf(button.size.x-52)<1,"collapsed width")
     check(button._picture.get_rect().get_center().is_equal_approx(button.size/2),"collapsed icon centered")
@@ -58,7 +61,7 @@ func run() -> void:
     check(button._label.get_minimum_size().x<=76,"localized label fits without compression")
     check(absf(button._picture.get_rect().get_center().x-(button.size.x-26))<0.5,"fixed icon lane: %s / %s"%[button._picture.get_rect().get_center().x,button.size.x-26])
    await shot("expanded_"+suffix)
-   for id in ["BagButton","NotebookButton","PauseButton","TaskButton"]: hud.get_node("%"+id).set_expanded(false,true)
+   for id in ["BagButton","NotebookButton","PauseButton"]: hud.get_node("%"+id).set_expanded(false,true)
  var bag_button: Button = hud.get_node("%BagButton")
  # Focus origin matters: pointer clicks retain focus, but must not pin a drawer.
  var keyboard := InputEventKey.new()

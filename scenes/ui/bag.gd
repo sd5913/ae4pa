@@ -8,6 +8,7 @@ var _tutorial_card_id := ""
 var _tutorial_slot_index := -1
 var _hovered_owned_index := -1
 var _owned_art: Array[TextureRect] = []
+var _remove_buttons: Array[Button]=[]
 
 @onready var _owned_cards: ItemList = %OwnedCards
 @onready var _owned_hit_regions: Array[Panel] = [
@@ -50,6 +51,16 @@ func _ready() -> void:
 			style.content_margin_top = 4
 			style.content_margin_bottom = 4
 			button.add_theme_stylebox_override(state, style)
+	for index in 2:
+		var remove:=Button.new()
+		remove.name="RemoveSlotA" if index==0 else "RemoveSlotB"
+		remove.icon=preload("res://assets/final/ui/memory/icons/close.svg")
+		remove.expand_icon=true;remove.add_theme_constant_override("icon_max_width",16)
+		for state in ["normal","hover","pressed","focus","disabled"]:remove.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+		$Case.add_child(remove);remove.position=Vector2(832 if index==0 else 1003,218);remove.size=Vector2(24,24)
+		var focus:=StyleBoxFlat.new();focus.draw_center=false;focus.border_color=Color("e6c480");focus.set_border_width_all(1);focus.set_corner_radius_all(12)
+		remove.add_theme_stylebox_override("focus",focus)
+		remove.pressed.connect(_remove_card.bind(index));_remove_buttons.append(remove)
 	resized.connect(_fit_case)
 	_fit_case()
 	visibility_changed.connect(_sync_modal_state)
@@ -116,6 +127,7 @@ func open_bag() -> void:
 	_previous_focus = get_viewport().gui_get_focus_owner()
 	_refresh_cards()
 	show()
+	_bind_focus()
 	_close_button.grab_focus()
 
 
@@ -140,7 +152,7 @@ func _refresh_cards() -> void:
 			_owned_cards.ensure_current_is_visible()
 
 	var equipped: Array[String] = CardManager.get_equipped_cards()
-	_owned_heading.text = tr("收藏")
+	_owned_heading.text = "Collected IDs" if TranslationServer.get_locale().begins_with("en") else "已收藏"
 	for index: int in range(_empty_owned.size()):
 		_owned_art[index].texture = CardDisplay.fitted_art_for(card_ids[index]) if index < card_ids.size() else null
 		_owned_hit_regions[index].tooltip_text = tr(CardDisplay.name_for(card_ids[index])) if index < card_ids.size() else ""
@@ -149,11 +161,14 @@ func _refresh_cards() -> void:
 	for index: int in range(_slot_art.size()):
 		_slot_art[index].texture = CardDisplay.fitted_art_for(equipped[index])
 		_slot_art[index].tooltip_text = _slot_text(equipped[index], index)
-	_slot_a.visible = equipped[0] == "NONE"
-	_slot_b.visible = equipped[1] == "NONE"
-	_equipped_heading.text = tr("装备")
-	_slot_a.text = _slot_text(equipped[0], 0)
-	_slot_b.text = _slot_text(equipped[1], 1)
+		if index<_remove_buttons.size():
+			_remove_buttons[index].visible=equipped[index]!="NONE"
+			_remove_buttons[index].tooltip_text=("Remove this ID" if TranslationServer.get_locale().begins_with("en") else "卸下这张工作证")
+	_slot_a.show()
+	_slot_b.show()
+	_equipped_heading.text = "Worn IDs" if TranslationServer.get_locale().begins_with("en") else "已佩戴"
+	_slot_a.text = _slot_summary(equipped[0],0)
+	_slot_b.text = _slot_summary(equipped[1],1)
 	if card_ids.is_empty():
 		_status.text = "尚未获得工作证"
 	elif previously_selected.is_empty():
@@ -162,6 +177,7 @@ func _refresh_cards() -> void:
 	_equip_slot_b.disabled = _selected_card_id().is_empty()
 	_apply_tutorial_highlight()
 	_refresh_owned_highlights()
+	if visible:_bind_focus()
 
 
 func set_tutorial_focus(card_id: String, slot_index: int) -> void:
@@ -186,6 +202,7 @@ func _on_card_selected(_index: int) -> void:
 	_equip_slot_b.disabled = false
 	_status.text = "选择佩戴槽后装备工作证"
 	_refresh_owned_highlights()
+	_bind_focus()
 
 
 func _on_owned_slot_input(event: InputEvent, index: int) -> void:
@@ -260,3 +277,20 @@ func _slot_text(card_id: String, slot_index: int) -> String:
 	if CardManager.active_card == card_id and CardManager.active_slot == slot_index:
 		return tr("%s · 生效", "bag slot") % tr(card_name)
 	return card_name
+
+func _slot_summary(card_id: String,index: int) -> String:
+	var en:=TranslationServer.get_locale().begins_with("en")
+	var status: String=("Empty" if en else "空槽") if card_id=="NONE" else ("Worn" if en else "已佩戴")
+	if card_id!="NONE" and CardManager.active_slot==index:status+=" · "+("Active" if en else "生效")
+	return ("A" if index==0 else "B")+" · "+status
+
+func _remove_card(index: int) -> void:
+	if CardManager.equip_card("NONE",index):
+		_owned_cards.grab_focus()
+		_status.text=("Removed ID from slot %s" if TranslationServer.get_locale().begins_with("en") else "已卸下槽 %s 的工作证")% ("A" if index==0 else "B")
+	else:
+		_status.text=tr("有人正在看着你，不能在这里更换身份。先离开对方视线。") if CardManager.last_identity_change_block_reason=="NPC_OBSERVATION" else tr("核验区内不能调整证件。先退到安全工作台，再按I换证。") if CardManager.last_identity_change_block_reason=="CHECKER_RESTRICTION" else ("Cannot adjust this ID right now." if TranslationServer.get_locale().begins_with("en") else "当前无法调整这张工作证。")
+
+func _bind_focus() -> void:
+	if _remove_buttons.size()<2:return
+	preload("res://scenes/ui/ui_focus_cycle.gd").bind([_owned_cards,_equip_slot_a,_remove_buttons[0],_equip_slot_b,_remove_buttons[1],_close_button])

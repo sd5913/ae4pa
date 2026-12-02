@@ -50,12 +50,14 @@ func _run() -> void:
 		"Only a GameManager encounter is persisted as an unlocked monster")
 	manual.close_help()
 	await create_timer(0.4).timeout
+	_check(game.resolve_monster_encounter("201"),"Encounter request resolves before snapshot")
 	game.start_game()
 	manual.set_codex_path_for_test(codex_path)
 	manual.open_help()
 	await create_timer(0.6).timeout
 	manual.call("_show_page", 6)
-	_check(manual.get_node("%RightPage").get_child(0).get_child(1).text == "长鼻客", "Encountered monster remains unlocked in a later run")
+	_check(manual.get_node("%RightPage").get_child(0).get_child(1).text == "？？？", "Legacy cache does not reveal a monster in a fresh game")
+
 	_check(not game.is_world_input_allowed(), "Open manual registers the GameManager modal")
 	manual.close_help()
 	await create_timer(0.4).timeout

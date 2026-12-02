@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+PASS: intro hides game chrome
+PASS: story has no memory rail or focus targets
+PASS: normal exploration restores HUD
+PASS: read non-prologue dialogue does not offer the prologue skip
+PASS: world dialogue hides toolbar
+PASS: opening finishes while keeping modal
+PASS: binding remains fixed while the leaf moves
+PASS: only a single paper and its contents are rendered
+PASS: binding remains fixed while the leaf moves
+PASS: only a single paper and its contents are rendered
+PAPER_TURN_FRAMES: PASS

@@ -18,7 +18,7 @@ func fit_labels(page: int) -> void:
 	for side in [book.get_node("%WorkCardPage"),book.get_node("%MonsterPage"),book.get_node("%RightPage")]:
 		if not side.visible: continue
 		for label in side.find_children("*","Label",true,false):
-			var area: Rect2 = book.get_node("Book").get_global_transform() * (Rect2(616,66,400,428) if side == book.get_node("%RightPage") else Rect2(104,118,408,376))
+			var area: Rect2 = book.get_node("Book").get_global_transform() * (Rect2(616,72,400,476) if side == book.get_node("%RightPage") else Rect2(104,128,408,420))
 			area = area.grow(2)
 			check(area.encloses(label.get_global_rect()),"page %d label stays on its paper: %s"%[page,label.text.left(26)])
 func run() -> void:
@@ -52,17 +52,22 @@ func run() -> void:
 		root.size=Vector2i(1280,720);DisplayServer.window_set_size(root.size)
 		book._show_page(0);await settle()
 		for forward in [true,false]:
+			await shot("turn_start" if forward else "reverse_start")
+			var binding: Transform2D=book.get_node("Book").get_global_transform()
 			if forward: book.next_page()
 			else: book.previous_page()
 			while book.get_node("Book/PageTurn").fraction<0.24: await process_frame
+			check(book.get_node("Book").get_global_transform()==binding and book.get_node("Book/Art").fraction==1.0,"binding remains fixed while the leaf moves")
+			check(book.get_node("Book/PageTurn").front.texture.get_size()==Vector2(520,616),"only a single paper and its contents are rendered")
 			await shot("turn_front" if forward else "reverse_front")
 			while book.get_node("Book/PageTurn").fraction<0.73: await process_frame
 			await shot("turn_back" if forward else "reverse_back")
 			while book._busy: await process_frame
 			await settle()
+			await shot("turn_end" if forward else "reverse_end")
 		book.close_help();await create_timer(0.4).timeout
-		print("PAPER_TURN_FRAMES: PASS")
-		quit();return
+		print("PAPER_TURN_FRAMES: ","PASS" if failures.is_empty() else "FAIL")
+		quit(0 if failures.is_empty() else 1);return
 
 	book._show_page(5)
 	await settle()

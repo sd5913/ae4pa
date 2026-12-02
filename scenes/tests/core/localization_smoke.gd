@@ -125,7 +125,7 @@ func _run() -> void:
 		"Pause holds the world and a real checkpoint exists")
 	_choose(selector, 1)
 	await process_frame
-	_check(task_layer.get_node("HUD").get_node("%RemainingTime").text.contains("Time left"),
+	_check(task_layer.get_node("HUD").get_node("%RemainingTime").tooltip_text.contains("Time left") and task_layer.get_node("HUD").get_node("%RemainingTime").text.contains(":" ),
 		"Already visible HUD updates behind the pause menu")
 	_check(main.notice_label.text == "Collected the Housekeeper's ID",
 		"The current formatted notice updates in English")

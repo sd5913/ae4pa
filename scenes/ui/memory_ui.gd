@@ -94,7 +94,7 @@ func _ready() -> void:
 		_tabs[mode] = button
 	_auto.custom_minimum_size.y = 40
 	_auto.pressed.connect(func() -> void: _automatic = not _automatic; _selected = -1 if _automatic else 0; refresh())
-	_auto.custom_minimum_size.x = 150
+	_auto.custom_minimum_size.x = 190
 	_auto.add_theme_font_size_override("font_size",16)
 	_filter.item_selected.connect(func(_value: int) -> void: _render_history())
 	_content.add_child(_filter)
@@ -122,8 +122,12 @@ func _ready() -> void:
 	back.custom_minimum_size = Vector2(110,44)
 	back.pressed.connect(close_page)
 	footer.add_child(back)
-	_action.custom_minimum_size = Vector2(170,44)
+	_action.custom_minimum_size = Vector2(230,44)
 	_action.add_theme_font_size_override("font_size",18)
+	_action.theme_type_variation=&"PrimaryButton"
+	_action.expand_icon=true
+	_action.add_theme_constant_override("icon_max_width",22)
+	_action.add_theme_constant_override("h_separation",8)
 	_action.pressed.connect(_request_action)
 	footer.add_child(_action)
 	_root.add_child(_confirm)
@@ -179,7 +183,7 @@ func refresh() -> void:
 	for mode: String in _tabs: _tabs[mode].button_pressed = mode == _mode
 	_slots = backend.list_memory_slots() if is_instance_valid(backend) else []
 	_auto.visible = _mode != "history"
-	_auto.text = tr("手动记忆") if _automatic else tr("自动记忆")
+	_auto.text = _word("返回手动存档","Manual saves") if _automatic else _word("查看自动存档","View autosave")
 	_filter.visible = _mode == "history"
 	_grid.visible = _mode != "history"
 	_history.visible = _mode == "history"
@@ -225,72 +229,80 @@ func _slot(id: int) -> Dictionary:
 	return {"slot_id":id,"status":"EMPTY"}
 
 func _render_slots() -> void:
-	for child in _grid.get_children(): _grid.remove_child(child); child.queue_free()
-	var group := ButtonGroup.new()
+	for child in _grid.get_children(): _grid.remove_child(child);child.queue_free()
+	var group:=ButtonGroup.new()
 	for i in range(1 if _automatic else 6):
-		var id := -1 if _automatic else i
-		var slot := _slot(id)
-		var button := Button.new()
-		button.custom_minimum_size = Vector2(300,184)
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.toggle_mode = true
-		button.button_group = group
-		button.button_pressed = id == _selected
-		button.add_theme_font_size_override("font_size",17)
-		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		var heading := tr("自动记忆") if id == -1 else tr("记忆 %02d") % (i+1)
-		var detail := tr("完整存档接口待 A 接入") if not is_instance_valid(backend) else tr("尚未留下记忆")
-		if slot.status == "VALID":
-			detail = "%s\n%s\n%s · %s" % [slot.get("location",""), tr(str(slot.get("task_name",""))),slot.get("saved_at",""),slot.get("play_time","")]
-			detail += "\n" + tr("Terese已获救") if slot.get("has_friend",false) else "\n"+tr("Terese尚未获救")
-		elif slot.status not in ["VALID","EMPTY"]: detail = tr("记忆暂时无法读取")
-		button.tooltip_text = heading + "\n" + detail
-		var preview := TextureRect.new()
-		preview.name = "Preview"
-		preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var preview_path: String = str(slot.get("preview_path",""))
-		if not preview_path.is_empty() and FileAccess.file_exists(preview_path):
-			var image := Image.new()
-			if image.load(preview_path) == OK: preview.texture = ImageTexture.create_from_image(image)
+		var id: int=-1 if _automatic else i
+		var slot:=_slot(id)
+		var button:=Button.new()
+		button.custom_minimum_size=Vector2(450,300)
+		button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		button.toggle_mode=true;button.button_group=group;button.button_pressed=id==_selected
+		for state in ["normal","hover","pressed","hover_pressed","focus","disabled"]:
+			var style:=StyleBoxFlat.new()
+			style.draw_center=false
+			style.border_color=Color("e3bc79") if state in ["pressed","hover_pressed","focus"] else Color("8a7961")
+			style.set_border_width_all(2 if state in ["pressed","hover_pressed","focus"] else 0)
+			style.set_corner_radius_all(8)
+			button.add_theme_stylebox_override(state,style)
+		var preview:=TextureRect.new()
+		preview.name="Preview";preview.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		preview.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		preview.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		var path: String=str(slot.get("preview_path",""))
+		if not path.is_empty() and FileAccess.file_exists(path):
+			var image:=Image.new()
+			if image.load(path)==OK: preview.texture=ImageTexture.create_from_image(image)
 		button.add_child(preview)
-		preview.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		preview.offset_left = 8
-		preview.offset_right = -8
-		preview.offset_top = 8
-		preview.offset_bottom = -58
-		var placeholder := Label.new()
-		placeholder.text = tr("旧存档未附截图") if slot.status == "VALID" else detail
-		placeholder.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		placeholder.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		placeholder.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		placeholder.add_theme_font_size_override("font_size",16)
-		placeholder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		preview.add_child(placeholder)
-		placeholder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		placeholder.visible = preview.texture == null
-		var caption := Label.new()
-		caption.name = "Caption"
-		caption.text = heading
-		if slot.status == "VALID":
-			caption.text += " · " + str(slot.get("saved_at","")).replace("T"," ").left(16) + "\n" + str(slot.get("location","")) + " · " + str(slot.get("play_time",""))
-		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		caption.add_theme_font_size_override("font_size",12)
-		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var empty:=Label.new()
+		empty.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		empty.text=_word("旧存档没有截图","This older save has no screenshot") if slot.status=="VALID" else _word("空白记忆","Empty save") if slot.status=="EMPTY" else _word("存档无法读取","Save unavailable")
+		empty.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;empty.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		empty.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		empty.add_theme_font_size_override("font_size",18)
+		preview.add_child(empty);empty.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		empty.visible=preview.texture==null
+		var photo:=preload("res://scenes/ui/brass_assets.gd").picture(5)
+		photo.name="PhotoFrame";button.add_child(photo)
+		var caption:=Label.new()
+		caption.name="Caption";caption.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		caption.add_theme_font_size_override("font_size",16)
+		caption.add_theme_constant_override("line_spacing",3)
+		caption.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;caption.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		var heading:=_word("自动存档","Autosave") if id==-1 else _word("记忆 %02d","Save %02d")%(id+1)
+		caption.text=heading+" · "+_word("空槽","Empty") if slot.status=="EMPTY" else heading
+		if slot.status=="VALID": caption.text+="\n"+_local_time(slot)+" · "+str(slot.get("location",""))+" · "+str(slot.get("play_time",""))
+		button.tooltip_text=caption.text+"\n"+tr(str(slot.get("task_name","")))
 		button.add_child(caption)
-		caption.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-		caption.offset_top = -48
-		caption.offset_bottom = -8
-		button.pressed.connect(func() -> void: _selected = id; _update_action(); button.grab_focus())
+		var fit:=func():
+			var width:=minf(button.size.x-16,(button.size.y-60)*1439.0/904.0)
+			var height:=width*904.0/1439.0
+			var origin:=Vector2((button.size.x-width)/2,4)
+			photo.position=origin;photo.size=Vector2(width,height)
+			preview.position=origin+Vector2(width*52/1439,height*60/904)
+			preview.size=Vector2(width*1330/1439,height*650/904)
+			caption.position=Vector2(8,button.size.y-56);caption.size=Vector2(button.size.x-16,52)
+		button.resized.connect(fit)
+		button.pressed.connect(func(): _selected=id;_update_action())
+		button.focus_entered.connect(func(): _scroll.ensure_control_visible(button))
 		_grid.add_child(button)
 	_update_action()
 
+func _word(zh: String,en: String) -> String:
+	return en if TranslationServer.get_locale().begins_with("en") else zh
+
+func _local_time(slot: Dictionary) -> String:
+	var stamp: int=int(slot.get("saved_at_unix",0))
+	if stamp==0:
+		var legacy: String=str(slot.get("saved_at",""))
+		if legacy.length()<19: return _word("时间未知","Unknown time")
+		stamp=Time.get_unix_time_from_datetime_string(legacy)
+	return Time.get_datetime_string_from_unix_time(stamp+int(Time.get_time_zone_from_system().bias)*60).replace("T"," ").left(16)
+
 func _update_action() -> void:
 	var slot := _slot(_selected)
+	_action.icon=load("res://assets/final/ui/memory/icons/%s.svg"% ("save_memory" if _mode=="save" else "load_memory"))
+	_action.text=_word("覆盖所选存档","Overwrite save") if _mode=="save" and slot.status=="VALID" else _word("保存到此空槽","Save in empty slot") if _mode=="save" else _word("读取所选存档","Load selected save")
 	_action.disabled = not is_instance_valid(backend)
 	if not _action.disabled:
 		if _mode == "save":
@@ -301,7 +313,9 @@ func _update_action() -> void:
 				if surface.is_visible_in_tree():
 					_action.disabled = true
 					_status.text = tr("这段演出结束后可以保存")
-		else: _action.disabled = slot.status != "VALID"
+		else:
+			_action.disabled = slot.status != "VALID"
+			_status.text=_word("此槽没有存档，请选择其他记忆。","This slot is empty. Choose another save.") if slot.status=="EMPTY" else tr(str(slot.get("error",_word("此存档无法读取，请选择其他记忆。","This save cannot be read. Choose another save.")))) if slot.status!="VALID" else ""
 	if _automatic and _mode == "save": _status.text = tr("自动记忆只由系统写入")
 
 func _render_history() -> void:
@@ -354,12 +368,12 @@ func _layout() -> void:
 	_content.offset_left = 120
 	_content.offset_right = -120
 	_content.offset_top = 77
-	_content.offset_bottom = -97
-	_grid.columns = 1 if _automatic else 3
-	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if _mode == "history" else ScrollContainer.SCROLL_MODE_DISABLED
+	_content.offset_bottom = -120
+	_grid.columns = 1 if _automatic else 2
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_grid.custom_minimum_size.x = 920
 	_history.custom_minimum_size.x = 920
-	for child in _grid.get_children(): child.custom_minimum_size.x = 920 if _automatic else 300
+	for child in _grid.get_children(): child.custom_minimum_size.x = 920 if _automatic else 450
 
 func _input(event: InputEvent) -> void:
 	if not _root.visible: return

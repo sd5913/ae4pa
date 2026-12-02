@@ -88,6 +88,13 @@ custom_minimum_size = Vector2(280, 0)
 theme_override_constants/separation = 14
 mouse_filter = 2
 
+[node name="ContinueGame" type="Button" parent="Center/Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280,56)
+layout_mode = 2
+text = "继续游戏"
+theme_type_variation = &"PrimaryButton"
+
 [node name="StartButton" type="Button" parent="Center/Content/Actions"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(280, 56)
