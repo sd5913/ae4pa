@@ -109,7 +109,7 @@ func _sync_modal_state() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("open_bag"):
+	if not _mapped_press(event,"open_bag"):
 		return
 	if visible:
 		close_bag()
@@ -119,7 +119,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if visible and not event.is_echo() and event.is_action_pressed("pause"):
+	if visible and not event.is_echo() and _mapped_press(event,"pause"):
 		close_bag()
 		get_viewport().set_input_as_handled()
 
@@ -333,3 +333,14 @@ func _remove_card(index: int) -> void:
 func _bind_focus() -> void:
 	if _remove_buttons.size()<2:return
 	preload("res://scenes/ui/ui_focus_cycle.gd").bind([_owned_cards,_equip_slot_a,_remove_buttons[0],_equip_slot_b,_remove_buttons[1],_close_button])
+
+func _mapped_press(event: InputEvent, action: StringName) -> bool:
+	if not event.is_pressed() or event.is_echo():return false
+	if event.is_action_pressed(action):return true
+	if event is InputEventKey:
+		for binding in InputMap.action_get_events(action):
+			if binding is InputEventKey:
+				var expected: int=binding.physical_keycode if binding.physical_keycode!=0 else binding.keycode
+				var actual: int=event.physical_keycode if event.physical_keycode!=0 else event.keycode
+				if actual==expected and event.ctrl_pressed==binding.ctrl_pressed and event.alt_pressed==binding.alt_pressed and event.shift_pressed==binding.shift_pressed:return true
+	return false
