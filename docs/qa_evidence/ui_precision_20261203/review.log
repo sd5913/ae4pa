@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+bag_ready_us=347035 (includes capture wait)
+PASS: bag reaches stable open state
+PASS: bag closes and releases modal
+PASS: unknown uses real full-body alpha material
+PASS: two whole slots per page
+PASS: save grid cannot fragment by scrolling
+bag_ready_us=379825 (includes capture wait)
+PASS: bag reaches stable open state
+PASS: bag closes and releases modal
+PASS: unknown uses real full-body alpha material
+PASS: two whole slots per page
+PASS: save grid cannot fragment by scrolling
+bag_ready_us=580010 (includes capture wait)
+PASS: bag reaches stable open state
+PASS: bag closes and releases modal
+PASS: unknown uses real full-body alpha material
+PASS: two whole slots per page
+PASS: save grid cannot fragment by scrolling
+bag_ready_us=313975 (includes capture wait)
+PASS: bag reaches stable open state
+PASS: bag closes and releases modal
+PASS: unknown uses real full-body alpha material
+PASS: two whole slots per page
+PASS: save grid cannot fragment by scrolling
+bag_ready_us=426110 (includes capture wait)
+PASS: bag reaches stable open state
+PASS: bag closes and releases modal
+PASS: unknown uses real full-body alpha material
+PASS: two whole slots per page
+PASS: save grid cannot fragment by scrolling
+bag_ready_us=589524 (includes capture wait)
+PASS: bag reaches stable open state
+PASS: bag closes and releases modal
+PASS: unknown uses real full-body alpha material
+PASS: two whole slots per page
+PASS: save grid cannot fragment by scrolling
+PASS: real save through existing service
+PASS: registration confirmation opens
+PASS: cancel has safe initial focus
+PASS: cancel closes registration
+UI_PRECISION: PASS

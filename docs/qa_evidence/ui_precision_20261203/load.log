@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: MEMORY_CROSS_PROCESS: load confirmation returns to the world
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:245)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Dictionary'.
+   at: _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:249)
+   GDScript backtrace (most recent call first):
+       [0] _run_load_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:249)
+       [1] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [2] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+MEMORY_CROSS_PROCESS_LOAD: FAIL

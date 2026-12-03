@@ -22,7 +22,7 @@ func run():
  cards.collect_card("CLEANER");cards.equip_card("CLEANER",0)
  var book: Control=main.get_node("MenuLayer/Notebook")
  var memory: Node=main.get_node("MenuLayer/MainMenu/MemoryUI")
- for locale in ["zh_CN","en"]:
+ for locale in ([] if "--confirm-only" in OS.get_cmdline_user_args() else ["zh_CN","en"]):
   root.get_node("Localization").set_language(locale)
   for dim in [Vector2i(960,540),Vector2i(1280,720),Vector2i(1920,1080)]:
    root.size=dim;DisplayServer.window_set_size(dim);await settle()
@@ -51,6 +51,17 @@ func run():
    memory.close_page();await settle()
  memory.open("save");await settle();memory._execute_action();await settle();check(memory._status.text==memory.tr("记忆已保存"),"real save through existing service")
  await shot("saved_photo");memory.close_page();main._show_menu();menu._finish_opening()
+ for locale in ["zh_CN","en"]:
+  root.get_node("Localization").set_language(locale)
+  for dim in [Vector2i(960,540),Vector2i(1280,720),Vector2i(1920,1080)]:
+   root.size=dim;DisplayServer.window_set_size(dim);await settle()
+   menu._on_start_pressed();await settle()
+   var panel: Rect2=menu._new_confirm._panel.get_global_rect()
+   check(root.get_visible_rect().encloses(panel),"registration safe area "+locale+str(dim.x))
+   await shot("confirm_"+locale+str(dim.x))
+   var escape:=InputEventAction.new();escape.action="ui_cancel";escape.pressed=true
+   root.push_input(escape,true);await settle()
+   check(not menu._new_confirm.visible,"Esc cancels actual registration")
  menu._on_start_pressed();await settle();await shot("confirmation")
  check(menu._new_confirm.visible,"registration confirmation opens")
  check(menu._new_confirm._panel.get_global_rect().size.y<400,"confirmation panel remains within screen")
