@@ -125,7 +125,7 @@ func _work_feedback(main: Node, game: Node) -> void:
 	game.task_status = "AVAILABLE"
 	main.get_node("TaskLayer")._refresh_offer_details()
 	var details: String = main.get_node("TaskLayer/MissionBoard").get("_hint").text
-	_expect(details.begins_with("Required IDs:") and "Equip Housekeeper and Security" in details, "Dynamic task details translate card names, format and instructions")
+	_expect(main.get_node("TaskLayer/MissionBoard").get("_status").text.contains("Required IDs:") and "Equip Cleaner and Security" in details, "Dynamic task details translate card names, format and instructions")
 	_expect(cards.export_snapshot() == snapshot, "Feedback refresh and locale changes never alter cards")
 	if "--capture" in OS.get_cmdline_user_args():
 		main.bag.open_bag()

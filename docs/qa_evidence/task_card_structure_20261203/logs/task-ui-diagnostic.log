@@ -1,0 +1,57 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: Standalone D HUD reads real card and clock values
+FAIL: Tab and Shift-Tab stay inside the visible notebook
+FAIL: Tab and Shift-Tab stay inside the visible notebook
+FAIL: Tab and Shift-Tab stay inside the visible notebook
+FAIL: Tab and Shift-Tab stay inside the visible notebook
+FAIL: Tab and Shift-Tab stay inside the visible notebook
+FAIL: Tab and Shift-Tab stay inside the visible notebook
+FAIL: Tab and Shift-Tab stay inside the visible notebook
+FAIL: Tab and Shift-Tab stay inside the visible notebook
+FAIL: Tab and Shift-Tab stay inside the visible notebook
+FAIL: Tab and Shift-Tab stay inside the visible notebook
+FAIL: Tab and Shift-Tab stay inside the visible notebook
+FAIL: Tab and Shift-Tab stay inside the visible notebook
+FAIL: Menu handbook hides monster identity and rules until a real encounter
+FAIL: A manager's vague clue does not reveal an unencountered monster
+FAIL: Stair choices match GameManager's in-range destinations
+FAIL: Connected stair request opens the modal selector
+FAIL: The real floor list contains 2F
+FAIL: Real 201 intercept opens D task offer
+FAIL: Task offer registers its modal
+FAIL: Offer explains required identity and the full limit
+FAIL: Reading the task offer locks player movement
+FAIL: World E/Q over an offer neither accept nor switch identity
+FAIL: At 201, E reopens an offer closed without accepting
+FAIL: D accept button starts the real task and closes its own page
+FAIL: Accepted task replaces stale offer instructions with its active route
+FAIL: Accepted task stays frozen until all modals close
+FAIL: Held E from opening/accepting UI cannot also use the stairs
+FAIL: D HUD reads the actual task time
+FAIL: Task clock resumes after continuing
+FAIL: The real floor list contains 1F
+FAIL: Real rear E theft grants the task card
+FAIL: Real I opens D bag with the actually stolen card
+ERROR: Index p_idx = 0 is out of bounds (items.size() = 0).
+   at: get_item_icon (scene/gui/item_list.cpp:235)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://scenes/tests/core/task_ui_smoke.gd:128)
+       [1] _action (res://scenes/tests/core/task_ui_smoke.gd:430)
+FAIL: The real cleaner card has a bag icon
+FAIL: A populated bag clears stale empty-inventory feedback
+ERROR: Index p_idx = 0 is out of bounds (items.size() = 0).
+   at: select (scene/gui/item_list.cpp:430)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://scenes/tests/core/task_ui_smoke.gd:132)
+       [1] _action (res://scenes/tests/core/task_ui_smoke.gd:430)
+FAIL: D equipment button calls real CardManager slot replacement
+FAIL: Closing bag resumes world Q into the selected cleaner slot
+FAIL: HUD shows only the equipped card artwork
+FAIL: Connected stair request opens the modal selector
+FAIL: The real floor list contains 2F
+FAIL: after travel to floor 2, current world floor has no Interactions/Stain201Slot/CleaningSpot
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

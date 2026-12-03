@@ -20,6 +20,10 @@ func _ready() -> void:
 		target.add_theme_stylebox_override("panel",style)
 		_slot_art[slot].get_parent().add_child(target)
 		target.set_drag_forwarding(Callable(), _can_drop_card.bind(slot), _drop_card.bind(slot))
+		target.gui_input.connect(func(event: InputEvent):
+			if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and not event.pressed and _bag_open_fraction>=1.0 and not get_viewport().gui_is_dragging():
+				_equip_selected(slot)
+		)
 		var button: Button = _equip_slot_a if slot == 0 else _equip_slot_b
 		button.set_drag_forwarding(Callable(), _can_drop_card.bind(slot), _drop_card.bind(slot))
 		_drop_targets.append(target)
@@ -53,7 +57,7 @@ func _card_drag_from_slot(_at_position: Vector2, index: int) -> Variant:
 	return {"source": get_instance_id(), "card_id": id}
 
 func _can_drop_card(_at_position: Vector2, data: Variant, slot: int) -> bool:
-	if slot not in [0,1] or not data is Dictionary or data.get("source",0) != get_instance_id() or not CardManager.has_card(data.get("card_id","")):
+	if _bag_open_fraction<1.0 or slot not in [0,1] or not data is Dictionary or data.get("source",0) != get_instance_id() or not CardManager.has_card(data.get("card_id","")):
 		return false
 	var floor_node: Node = get_tree().get_first_node_in_group("current_identity_observer")
 	if floor_node != null:

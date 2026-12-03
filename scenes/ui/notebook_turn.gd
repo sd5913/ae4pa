@@ -75,6 +75,8 @@ func progress(amount: float) -> void:
 	var width := absf(cos(amount*PI))
 	front.visible=amount<0.5;back.visible=amount>=0.5
 	front.scale.x=width;back.scale.x=width
+	front.material.set_shader_parameter("fold",amount)
+	back.material.set_shader_parameter("fold",amount)
 	var light := 1.0-0.25*sin(amount*PI)
 	front.modulate=Color(light,light,light,1);back.modulate=Color(light,light,light,1)
 	var extent := 12.0+28.0*sin(amount*PI)

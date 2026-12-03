@@ -44,6 +44,7 @@ func _run() -> void:
 	root.add_child(bag)
 	cards.restore_snapshot({"owned_cards":["CLEANER", "SECURITY", "MANAGER"], "equipped_cards":["CLEANER", "SECURITY"], "active_slot":0})
 	bag.open_bag()
+	while bag._bag_open_fraction<1.0: await process_frame
 	await process_frame
 	await process_frame
 	var list: ItemList = bag.get_node("%OwnedCards")
@@ -58,8 +59,12 @@ func _run() -> void:
 		await _mouse(at, true)
 		await _mouse(at, false)
 		_check(list.is_selected(index), "Click in well %d selects that card" % (index + 1))
-		_check(list.has_focus(), "Pointer selection hands focus to the keyboard list")
-		_check(area.get_theme_stylebox("panel") == area.get_theme_stylebox("focused_slot"), "Focus border uses the card well")
+		if index==2:
+			_check(bag.get_node("%EquipSlotA").has_focus() and cards.get_equipped_cards()==["CLEANER","SECURITY"],"Full slots focus an explicit replacement target without changing equipment")
+			_check(area.get_theme_stylebox("panel")==area.get_theme_stylebox("selected_slot"),"Selected collection card remains highlighted while choosing a replacement")
+		else:
+			_check(list.has_focus(), "Pointer selection hands focus to the keyboard list")
+			_check(area.get_theme_stylebox("panel") == area.get_theme_stylebox("focused_slot"), "Focus border uses the card well")
 		if index == 0:
 			var next := InputEventAction.new()
 			next.action = "ui_right"

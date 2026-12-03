@@ -22,6 +22,11 @@ var _mode := "load"
 var _automatic := false
 var _selected := 0
 var _slots: Array = []
+var _page := 0
+var _pager := HBoxContainer.new()
+var _slot_page_label := Label.new()
+var _preview_cache: Dictionary = {}
+var _processing := false
 var _tabs: Dictionary = {}
 var _previous_focus: Control
 var _confirmed_action: Callable
@@ -41,10 +46,7 @@ func _ready() -> void:
 	add_child(_root)
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var page_theme: Theme = preload("res://scenes/ui/staff_ui_theme.tres").duplicate()
-	var body_font := SystemFont.new()
-	body_font.font_names = PackedStringArray(["Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC"])
-	body_font.fallbacks = [preload("res://assets/final/fonts/hotel_staff_cjk.otf")]
-	page_theme.default_font = body_font
+	page_theme.default_font = preload("res://scenes/ui/ui_type.gd").body()
 	_root.theme = page_theme
 	var shade := ColorRect.new()
 	shade.color = Color(0.015,0.025,0.02,0.84)
@@ -102,6 +104,17 @@ func _ready() -> void:
 	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_content.add_child(_scroll)
+	_content.add_child(_pager)
+	for direction in [-1,1]:
+		var turn:=Button.new()
+		turn.text="‹" if direction<0 else "›"
+		turn.custom_minimum_size=Vector2(64,32)
+		turn.pressed.connect(func(): _page=clampi(_page+direction,0,2);_render_slots())
+		_pager.add_child(turn)
+	_pager.add_child(_slot_page_label);_pager.move_child(_slot_page_label,1)
+	_pager.alignment=BoxContainer.ALIGNMENT_CENTER
+	_slot_page_label.custom_minimum_size.x=80
+	_slot_page_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	_scroll.add_child(_grid)
 	_scroll.add_child(_history)
 	_grid.add_theme_constant_override("h_separation",10)
@@ -173,6 +186,7 @@ func open(mode: String) -> void:
 	_mode = mode
 	_automatic = false
 	_selected = 0
+	_page = 0
 	_root.show()
 	refresh()
 	_tabs[mode].grab_focus()
@@ -229,9 +243,14 @@ func _slot(id: int) -> Dictionary:
 	return {"slot_id":id,"status":"EMPTY"}
 
 func _render_slots() -> void:
+	if not _automatic and (_selected < _page*2 or _selected >= _page*2+2):_selected=_page*2
 	for child in _grid.get_children(): _grid.remove_child(child);child.queue_free()
 	var group:=ButtonGroup.new()
-	for i in range(1 if _automatic else 6):
+	_pager.visible=not _automatic and _mode!="history"
+	_pager.get_child(0).disabled=_page==0
+	_pager.get_child(2).disabled=_page==2
+	_slot_page_label.text="%d / 3"%(_page+1)
+	for i in (range(1) if _automatic else range(_page*2,_page*2+2)):
 		var id: int=-1 if _automatic else i
 		var slot:=_slot(id)
 		var button:=Button.new()
@@ -248,12 +267,16 @@ func _render_slots() -> void:
 		var preview:=TextureRect.new()
 		preview.name="Preview";preview.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		preview.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-		preview.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		preview.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		var path: String=str(slot.get("preview_path",""))
 		if not path.is_empty() and FileAccess.file_exists(path):
 			var image:=Image.new()
-			if image.load(path)==OK: preview.texture=ImageTexture.create_from_image(image)
+			if _preview_cache.has(path): preview.texture=_preview_cache[path]
+			elif image.load(path)==OK:
+				preview.texture=ImageTexture.create_from_image(image)
+				_preview_cache[path]=preview.texture
 		button.add_child(preview)
+		preview.clip_contents=true
 		var empty:=Label.new()
 		empty.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		empty.text=_word("旧存档没有截图","This older save has no screenshot") if slot.status=="VALID" else _word("空白记忆","Empty save") if slot.status=="EMPTY" else _word("存档无法读取","Save unavailable")
@@ -287,6 +310,7 @@ func _render_slots() -> void:
 		button.focus_entered.connect(func(): _scroll.ensure_control_visible(button))
 		_grid.add_child(button)
 	_update_action()
+	_bind_page_focus.call_deferred()
 
 func _word(zh: String,en: String) -> String:
 	return en if TranslationServer.get_locale().begins_with("en") else zh
@@ -349,15 +373,21 @@ func _request_action() -> void:
 	else: _execute_action()
 
 func _execute_action() -> void:
-	if not is_instance_valid(backend): return
+	if _processing or not is_instance_valid(backend): return
 	_update_action()
 	if _action.disabled: return
+	_processing=true
+	_action.disabled=true
+	_status.text=_word("正在处理记忆……","Processing memory…")
+	await get_tree().process_frame
 	var result: Dictionary = backend.save_memory(_selected) if _mode == "save" else backend.load_memory(_selected)
+	_processing=false
 	if not result.get("ok",false):
+		_update_action()
 		_status.text = tr(str(result.get("error","记忆暂时无法读取")))
 		return
 	if _mode == "load": close_page(false)
-	else: refresh(); _status.text = tr("记忆已保存")
+	else: _preview_cache.clear(); refresh(); _status.text = tr("记忆已保存")
 
 func _layout() -> void:
 	var viewport := _root.get_viewport_rect().size
@@ -370,7 +400,7 @@ func _layout() -> void:
 	_content.offset_top = 77
 	_content.offset_bottom = -120
 	_grid.columns = 1 if _automatic else 2
-	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if _mode=="history" else ScrollContainer.SCROLL_MODE_DISABLED
 	_grid.custom_minimum_size.x = 920
 	_history.custom_minimum_size.x = 920
 	for child in _grid.get_children(): child.custom_minimum_size.x = 920 if _automatic else 450
@@ -399,6 +429,7 @@ func _matches_action(event: InputEvent, action: StringName) -> bool:
 	return false
 
 func close_page(record_displayed_beat: bool = true) -> void:
+	if _processing:return
 	_open_generation += 1
 	_opening = false
 	if is_instance_valid(backend) and backend.has_method("set_memory_preview"): backend.set_memory_preview(null)

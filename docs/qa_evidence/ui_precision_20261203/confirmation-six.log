@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+PASS: real save through existing service
+PASS: registration safe area zh_CN960
+PASS: Esc cancels actual registration
+PASS: registration safe area zh_CN1280
+PASS: Esc cancels actual registration
+PASS: registration safe area zh_CN1920
+PASS: Esc cancels actual registration
+PASS: registration safe area en960
+PASS: Esc cancels actual registration
+PASS: registration safe area en1280
+PASS: Esc cancels actual registration
+PASS: registration safe area en1920
+PASS: Esc cancels actual registration
+PASS: registration confirmation opens
+PASS: confirmation panel remains within screen
+PASS: cancel has safe initial focus
+PASS: cancel closes registration
+PASS: triggering input cannot confirm during arming frame
+PASS: confirmed new journey uses existing start flow
+UI_PRECISION: PASS

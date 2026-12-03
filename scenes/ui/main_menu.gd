@@ -11,7 +11,7 @@ var _ready_for_input := false
 var _starting := false
 var _revealed_buttons: Array[Button] = []
 var _latest_slot_id := -2
-var _new_confirm: ConfirmationDialog
+var _new_confirm: Control
 var _load_error: Label
 
 @onready var _title: Control = $Center/Content/TitleSlot/Title
@@ -27,7 +27,7 @@ func _ready() -> void:
 	add_child(memory)
 	%LoadMemory.pressed.connect(func() -> void: MemoryUI.open_page("load"))
 	%ContinueGame.pressed.connect(_continue_latest)
-	_new_confirm=ConfirmationDialog.new();add_child(_new_confirm)
+	_new_confirm=preload("res://scenes/ui/registration_confirm.gd").new();add_child(_new_confirm)
 	_new_confirm.confirmed.connect(_start_new)
 	_load_error=Label.new();_load_error.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	_load_error.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;_actions.add_child(_load_error);_load_error.hide()
@@ -153,7 +153,7 @@ func _on_start_pressed() -> void:
 	_finish_opening()
 	if _latest_slot()!=-2:
 		_new_confirm.title=_word("开始新游戏？","Start a new game?")
-		_new_confirm.dialog_text=_word("将开始新的旅程，尚未保存的进度将被放弃。请确认重要进度已保存。","Start a new journey? Unsaved progress will be left behind. Make sure important progress has been saved.")
+		_new_confirm.dialog_text=_word("开始新的旅程。已有记忆会保留，可随时从读取记忆返回。","Begin a new journey. Your saved memories will be kept and can still be loaded.")
 		_new_confirm.popup_centered(Vector2i(480,180))
 	else: _start_new()
 

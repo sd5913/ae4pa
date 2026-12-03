@@ -27,8 +27,8 @@ func configure(value: String) -> void:
  _picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
  add_child(_picture)
  _picture.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
- _picture.offset_left = -40
- _picture.offset_right = -12
+ _picture.offset_left = -38
+ _picture.offset_right = -10
  _picture.offset_top = 14
  _picture.offset_bottom = 42
  _label = Label.new()
@@ -44,7 +44,7 @@ func configure(value: String) -> void:
  mouse_entered.connect(func() -> void: set_expanded(true))
  mouse_exited.connect(func() -> void: set_expanded(_keyboard_focus and has_focus()))
  focus_entered.connect(_sync_expansion)
- focus_exited.connect(func() -> void: set_expanded(is_hovered()))
+ focus_exited.connect(func() -> void: set_expanded(get_global_rect().has_point(get_global_mouse_position())))
  visibility_changed.connect(func() -> void:
   if not is_visible_in_tree():
    _keyboard_focus = false
@@ -66,7 +66,7 @@ func _input(event: InputEvent) -> void:
  else: return
  _sync_expansion()
 func _sync_expansion() -> void:
- var requested := is_hovered() or (_keyboard_focus and has_focus())
+ var requested := get_global_rect().has_point(get_global_mouse_position()) or (_keyboard_focus and has_focus())
  if requested != expanded: set_expanded(requested)
 func set_expanded(value: bool, instant: bool = false) -> void:
  expanded = value
@@ -86,3 +86,6 @@ func _notification(what: int) -> void:
  if what == NOTIFICATION_TRANSLATION_CHANGED and is_instance_valid(_label):
   _label.text = tr(caption)
   tooltip_text = tr(caption)
+
+func _process(_delta: float) -> void:
+ if is_instance_valid(_label) and GameManager.get_open_modals().is_empty(): _sync_expansion()

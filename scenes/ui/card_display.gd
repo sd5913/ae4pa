@@ -22,17 +22,11 @@ static func fitted_art_for(card_id: String) -> Texture2D:
 	var source := art_for(card_id)
 	if source == null: return null
 	if not _fitted_art.has(card_id):
-		var image := source.get_image()
-		var low := image.get_size()
-		var high := Vector2i.ZERO
-		for y in image.get_height():
-			for x in image.get_width():
-				if image.get_pixel(x,y).a >= 0.06:
-					low = Vector2i(mini(low.x,x),mini(low.y,y))
-					high = Vector2i(maxi(high.x,x),maxi(high.y,y))
+		# Measured alpha >= 0.06 bounds; no pixel scan on an interactive click.
+		var bounds := {"SECURITY":Rect2(113,17,501,691),"CLEANER":Rect2(113,16,501,692),"MANAGER":Rect2(114,16,500,692)}
 		var fitted := AtlasTexture.new()
 		fitted.atlas = source
-		fitted.region = Rect2(Rect2i(low,high-low+Vector2i.ONE).grow(2).intersection(Rect2i(Vector2i.ZERO,image.get_size())))
+		fitted.region = bounds[card_id]
 		_fitted_art[card_id] = fitted
 	return _fitted_art[card_id]
 

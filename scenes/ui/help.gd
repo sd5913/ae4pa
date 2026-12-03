@@ -20,7 +20,8 @@ var _open_fraction := 1.0
 var _ratio := 1.0
 var _data: Dictionary
 var _body: SystemFont
-var _categories: HBoxContainer
+var _categories: VBoxContainer
+var _full_body_cache: Dictionary={}
 var _ink: SystemFont
 @onready var _book: Control = $Book
 @onready var _page_title: Label = %PageTitle
@@ -34,9 +35,7 @@ var _ink: SystemFont
 func _ready() -> void:
 	_data = NotebookContent.DATA.duplicate(true)
 	_ink = SystemFont.new()
-	_body=SystemFont.new()
-	_body.font_names=PackedStringArray(["Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC"])
-	_body.fallbacks=[preload("res://assets/final/fonts/hotel_staff_cjk.otf")]
+	_body=preload("res://scenes/ui/ui_type.gd").body() as SystemFont
 	_ink.fallbacks = [preload("res://assets/final/fonts/hotel_staff_cjk.otf")]
 	var note_theme: Theme = theme.duplicate()
 	note_theme.default_font = _body
@@ -56,12 +55,13 @@ func _ready() -> void:
 		preload("res://scenes/ui/brass_assets.gd").paper_button(button)
 		for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]: button.add_theme_color_override(state,Color("58452f"))
 		button.add_theme_color_override("font_disabled_color",Color("9b8b72"))
-	_categories=HBoxContainer.new()
+	_categories=VBoxContainer.new()
 	_categories.add_theme_constant_override("separation",8)
-	add_child(_categories)
+	_book.add_child(_categories)
 	for index in 3:
 		var tab:=Button.new()
-		tab.custom_minimum_size=Vector2(112,32)
+		tab.custom_minimum_size=Vector2(80,44)
+		tab.toggle_mode=true
 		tab.add_theme_font_size_override("font_size",16)
 		preload("res://scenes/ui/brass_assets.gd").paper_button(tab)
 		tab.pressed.connect(func(): _turn([0,1,5][index]))
@@ -81,8 +81,8 @@ func _layout_book() -> void:
 	_book.position = (size-Vector2(1120,658))*0.5
 	_book.scale = Vector2.ONE*_ratio
 	_book.pivot_offset = Vector2(560,329)
-	_categories.position=Vector2((size.x-352)/2,12)
-	_categories.size=Vector2(352,32)
+	_categories.position=Vector2(-70,110)
+	_categories.size=Vector2(80,160)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready(): _show_page(_page_index)
@@ -266,7 +266,9 @@ func _show_page(index: int) -> void:
 	_work_card_page.visible = _page_index<5
 	_monster_page.visible = _page_index>=5
 	_work_card_page.columns = 1
-	for category_index in 3: _categories.get_child(category_index).text=[_word("操作","Controls"),_word("证件","IDs"),_word("怪物","Guests")][category_index]
+	for category_index in 3:
+		_categories.get_child(category_index).text=[_word("操作","Controls"),_word("证件","IDs"),_word("怪物","Guests")][category_index]
+		_categories.get_child(category_index).button_pressed=category_index==(0 if _page_index==0 else 1 if _page_index<5 else 2)
 	if _page_index==0:
 		_show_controls()
 	elif _page_index==4:
@@ -314,7 +316,12 @@ func _art(texture: Texture2D, minimum: Vector2) -> TextureRect:
 func _show_monster_page(monster: Dictionary) -> void:
 	var seen := _is_seen(monster.id)
 	_page_title.text = _word("观察札记","Field notes")
-	_monster_page.add_child(_art(_full_body(monster.id) if seen else preload("res://scenes/ui/notebook_unknown.svg"),Vector2(260,340)))
+	var portrait:=_art(_full_body(monster.id),Vector2(260,340))
+	if not seen:
+		var ink:=ShaderMaterial.new()
+		ink.shader=preload("res://scenes/ui/silhouette.gdshader")
+		portrait.material=ink
+	_monster_page.add_child(portrait)
 
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -348,12 +355,15 @@ func _exit_tree() -> void:
 	if is_instance_valid(GameManager): GameManager.set_modal_open(MODAL_ID,false)
 
 func _full_body(id: String) -> Texture2D:
+	if _full_body_cache.has(id):return _full_body_cache[id]
 	var sheet: Texture2D=load("res://assets/final/monster_idle/%s_idle_sheet.png"%id.to_lower())
 	var frame:=AtlasTexture.new();frame.atlas=sheet;frame.region=Rect2(0,0,sheet.get_width()/4.0,sheet.get_height()/2.0)
+	_full_body_cache[id]=frame
 	return frame
 
 func _binding_progress(value: float) -> void:
 	_open_fraction=value
+	_categories.visible=value>0.99
 	$Book/Art.set_open_fraction(value)
 	for node in [%PageTitle,%PageContents,%PaperNote,%PageIndicator,%PreviousButton,%NextButton]:
 		node.modulate.a=clampf((value-0.65)/0.35,0.0,1.0)

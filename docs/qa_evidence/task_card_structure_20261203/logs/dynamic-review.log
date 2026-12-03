@@ -1,0 +1,785 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+PASS: HUD gap remains compact zh_CN9600
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: HUD gap remains compact zh_CN9601
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: HUD gap remains compact zh_CN9602
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: original leather case is retained
+PASS: all five original decorative wells retained
+PASS: task panel retains original decorative texture
+PASS: equipment targets have no text or action footer
+PASS: equipment window follows card aspect
+PASS: equipment window follows card aspect
+PASS: task panel fits zh_CN960TASK_01_CLEANAVAILABLE
+PASS: task panel fits zh_CN960TASK_01_CLEANACTIVE
+PASS: active receipt text stays in safe paper area zh_CN960201
+PASS: active receipt text stays in safe paper area zh_CN960201
+PASS: active receipt text stays in safe paper area zh_CN960201
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN960TASK_01_CLEANREADY_TO_SUBMIT
+PASS: task panel fits zh_CN960TASK_01_CLEANFAILED
+PASS: task panel fits zh_CN960TASK_02_PARCELAVAILABLE
+PASS: task panel fits zh_CN960TASK_02_PARCELACTIVE
+PASS: active receipt text stays in safe paper area zh_CN960202
+PASS: active receipt text stays in safe paper area zh_CN960202
+PASS: active receipt text stays in safe paper area zh_CN960202
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN960TASK_02_PARCELREADY_TO_SUBMIT
+PASS: task panel fits zh_CN960TASK_02_PARCELFAILED
+PASS: task panel fits zh_CN960TASK_T03_ROOM_SERVICEAVAILABLE
+PASS: task panel fits zh_CN960TASK_T03_ROOM_SERVICEACTIVE
+PASS: active receipt text stays in safe paper area zh_CN960203
+PASS: active receipt text stays in safe paper area zh_CN960203
+PASS: active receipt text stays in safe paper area zh_CN960203
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN960TASK_T03_ROOM_SERVICEREADY_TO_SUBMIT
+PASS: task panel fits zh_CN960TASK_T03_ROOM_SERVICEFAILED
+PASS: task panel fits zh_CN960TASK_T04_DUAL_WORKAVAILABLE
+PASS: task panel fits zh_CN960TASK_T04_DUAL_WORKACTIVE
+PASS: active receipt text stays in safe paper area zh_CN960204
+PASS: active receipt text stays in safe paper area zh_CN960204
+PASS: active receipt text stays in safe paper area zh_CN960204
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN960TASK_T04_DUAL_WORKREADY_TO_SUBMIT
+PASS: task panel fits zh_CN960TASK_T04_DUAL_WORKFAILED
+PASS: task panel fits zh_CN960TASK_T05_TRANSITAVAILABLE
+PASS: task panel fits zh_CN960TASK_T05_TRANSITACTIVE
+PASS: active receipt text stays in safe paper area zh_CN960205
+PASS: active receipt text stays in safe paper area zh_CN960205
+PASS: active receipt text stays in safe paper area zh_CN960205
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN960TASK_T05_TRANSITREADY_TO_SUBMIT
+PASS: task panel fits zh_CN960TASK_T05_TRANSITFAILED
+PASS: task panel fits zh_CN960TASK_03_AUTHORIZEAVAILABLE
+PASS: task panel fits zh_CN960TASK_03_AUTHORIZEACTIVE
+PASS: active receipt text stays in safe paper area zh_CN960302
+PASS: active receipt text stays in safe paper area zh_CN960302
+PASS: active receipt text stays in safe paper area zh_CN960302
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN960TASK_03_AUTHORIZEREADY_TO_SUBMIT
+PASS: task panel fits zh_CN960TASK_03_AUTHORIZEFAILED
+PASS: task panel fits zh_CN960TASK_04_PATROLAVAILABLE
+PASS: task panel fits zh_CN960TASK_04_PATROLACTIVE
+PASS: active receipt text stays in safe paper area zh_CN960403
+PASS: active receipt text stays in safe paper area zh_CN960403
+PASS: active receipt text stays in safe paper area zh_CN960403
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN960TASK_04_PATROLREADY_TO_SUBMIT
+PASS: task panel fits zh_CN960TASK_04_PATROLFAILED
+PASS: task panel fits zh_CN960TASK_05_EXITAVAILABLE
+PASS: task panel fits zh_CN960TASK_05_EXITACTIVE
+PASS: active receipt text stays in safe paper area zh_CN960501
+PASS: active receipt text stays in safe paper area zh_CN960501
+PASS: active receipt text stays in safe paper area zh_CN960501
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN960TASK_05_EXITREADY_TO_SUBMIT
+PASS: task panel fits zh_CN960TASK_05_EXITFAILED
+PASS: HUD gap remains compact zh_CN12800
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: HUD gap remains compact zh_CN12801
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: HUD gap remains compact zh_CN12802
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: original leather case is retained
+PASS: all five original decorative wells retained
+PASS: task panel retains original decorative texture
+PASS: equipment targets have no text or action footer
+PASS: equipment window follows card aspect
+PASS: equipment window follows card aspect
+PASS: task panel fits zh_CN1280TASK_01_CLEANAVAILABLE
+PASS: task panel fits zh_CN1280TASK_01_CLEANACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1280201
+PASS: active receipt text stays in safe paper area zh_CN1280201
+PASS: active receipt text stays in safe paper area zh_CN1280201
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1280TASK_01_CLEANREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1280TASK_01_CLEANFAILED
+PASS: task panel fits zh_CN1280TASK_02_PARCELAVAILABLE
+PASS: task panel fits zh_CN1280TASK_02_PARCELACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1280202
+PASS: active receipt text stays in safe paper area zh_CN1280202
+PASS: active receipt text stays in safe paper area zh_CN1280202
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1280TASK_02_PARCELREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1280TASK_02_PARCELFAILED
+PASS: task panel fits zh_CN1280TASK_T03_ROOM_SERVICEAVAILABLE
+PASS: task panel fits zh_CN1280TASK_T03_ROOM_SERVICEACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1280203
+PASS: active receipt text stays in safe paper area zh_CN1280203
+PASS: active receipt text stays in safe paper area zh_CN1280203
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1280TASK_T03_ROOM_SERVICEREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1280TASK_T03_ROOM_SERVICEFAILED
+PASS: task panel fits zh_CN1280TASK_T04_DUAL_WORKAVAILABLE
+PASS: task panel fits zh_CN1280TASK_T04_DUAL_WORKACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1280204
+PASS: active receipt text stays in safe paper area zh_CN1280204
+PASS: active receipt text stays in safe paper area zh_CN1280204
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1280TASK_T04_DUAL_WORKREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1280TASK_T04_DUAL_WORKFAILED
+PASS: task panel fits zh_CN1280TASK_T05_TRANSITAVAILABLE
+PASS: task panel fits zh_CN1280TASK_T05_TRANSITACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1280205
+PASS: active receipt text stays in safe paper area zh_CN1280205
+PASS: active receipt text stays in safe paper area zh_CN1280205
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1280TASK_T05_TRANSITREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1280TASK_T05_TRANSITFAILED
+PASS: task panel fits zh_CN1280TASK_03_AUTHORIZEAVAILABLE
+PASS: task panel fits zh_CN1280TASK_03_AUTHORIZEACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1280302
+PASS: active receipt text stays in safe paper area zh_CN1280302
+PASS: active receipt text stays in safe paper area zh_CN1280302
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1280TASK_03_AUTHORIZEREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1280TASK_03_AUTHORIZEFAILED
+PASS: task panel fits zh_CN1280TASK_04_PATROLAVAILABLE
+PASS: task panel fits zh_CN1280TASK_04_PATROLACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1280403
+PASS: active receipt text stays in safe paper area zh_CN1280403
+PASS: active receipt text stays in safe paper area zh_CN1280403
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1280TASK_04_PATROLREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1280TASK_04_PATROLFAILED
+PASS: task panel fits zh_CN1280TASK_05_EXITAVAILABLE
+PASS: task panel fits zh_CN1280TASK_05_EXITACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1280501
+PASS: active receipt text stays in safe paper area zh_CN1280501
+PASS: active receipt text stays in safe paper area zh_CN1280501
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1280TASK_05_EXITREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1280TASK_05_EXITFAILED
+PASS: HUD gap remains compact zh_CN19200
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: HUD gap remains compact zh_CN19201
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: HUD gap remains compact zh_CN19202
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: original leather case is retained
+PASS: all five original decorative wells retained
+PASS: task panel retains original decorative texture
+PASS: equipment targets have no text or action footer
+PASS: equipment window follows card aspect
+PASS: equipment window follows card aspect
+PASS: task panel fits zh_CN1920TASK_01_CLEANAVAILABLE
+PASS: task panel fits zh_CN1920TASK_01_CLEANACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1920201
+PASS: active receipt text stays in safe paper area zh_CN1920201
+PASS: active receipt text stays in safe paper area zh_CN1920201
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1920TASK_01_CLEANREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1920TASK_01_CLEANFAILED
+PASS: task panel fits zh_CN1920TASK_02_PARCELAVAILABLE
+PASS: task panel fits zh_CN1920TASK_02_PARCELACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1920202
+PASS: active receipt text stays in safe paper area zh_CN1920202
+PASS: active receipt text stays in safe paper area zh_CN1920202
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1920TASK_02_PARCELREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1920TASK_02_PARCELFAILED
+PASS: task panel fits zh_CN1920TASK_T03_ROOM_SERVICEAVAILABLE
+PASS: task panel fits zh_CN1920TASK_T03_ROOM_SERVICEACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1920203
+PASS: active receipt text stays in safe paper area zh_CN1920203
+PASS: active receipt text stays in safe paper area zh_CN1920203
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1920TASK_T03_ROOM_SERVICEREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1920TASK_T03_ROOM_SERVICEFAILED
+PASS: task panel fits zh_CN1920TASK_T04_DUAL_WORKAVAILABLE
+PASS: task panel fits zh_CN1920TASK_T04_DUAL_WORKACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1920204
+PASS: active receipt text stays in safe paper area zh_CN1920204
+PASS: active receipt text stays in safe paper area zh_CN1920204
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1920TASK_T04_DUAL_WORKREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1920TASK_T04_DUAL_WORKFAILED
+PASS: task panel fits zh_CN1920TASK_T05_TRANSITAVAILABLE
+PASS: task panel fits zh_CN1920TASK_T05_TRANSITACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1920205
+PASS: active receipt text stays in safe paper area zh_CN1920205
+PASS: active receipt text stays in safe paper area zh_CN1920205
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1920TASK_T05_TRANSITREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1920TASK_T05_TRANSITFAILED
+PASS: task panel fits zh_CN1920TASK_03_AUTHORIZEAVAILABLE
+PASS: task panel fits zh_CN1920TASK_03_AUTHORIZEACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1920302
+PASS: active receipt text stays in safe paper area zh_CN1920302
+PASS: active receipt text stays in safe paper area zh_CN1920302
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1920TASK_03_AUTHORIZEREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1920TASK_03_AUTHORIZEFAILED
+PASS: task panel fits zh_CN1920TASK_04_PATROLAVAILABLE
+PASS: task panel fits zh_CN1920TASK_04_PATROLACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1920403
+PASS: active receipt text stays in safe paper area zh_CN1920403
+PASS: active receipt text stays in safe paper area zh_CN1920403
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1920TASK_04_PATROLREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1920TASK_04_PATROLFAILED
+PASS: task panel fits zh_CN1920TASK_05_EXITAVAILABLE
+PASS: task panel fits zh_CN1920TASK_05_EXITACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1920501
+PASS: active receipt text stays in safe paper area zh_CN1920501
+PASS: active receipt text stays in safe paper area zh_CN1920501
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1920TASK_05_EXITREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1920TASK_05_EXITFAILED
+PASS: HUD gap remains compact en9600
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: HUD gap remains compact en9601
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: HUD gap remains compact en9602
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: original leather case is retained
+PASS: all five original decorative wells retained
+PASS: task panel retains original decorative texture
+PASS: equipment targets have no text or action footer
+PASS: equipment window follows card aspect
+PASS: equipment window follows card aspect
+PASS: task panel fits en960TASK_01_CLEANAVAILABLE
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: task panel fits en960TASK_01_CLEANACTIVE
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: active receipt text stays in safe paper area en960201
+PASS: active receipt text stays in safe paper area en960201
+PASS: active receipt text stays in safe paper area en960201
+PASS: dynamic HUD step is fully English 201
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en960TASK_01_CLEANREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: task panel fits en960TASK_01_CLEANFAILED
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: task panel fits en960TASK_02_PARCELAVAILABLE
+PASS: English instructions have no Chinese TASK_02_PARCEL
+PASS: English fields have no Chinese TASK_02_PARCEL
+PASS: task panel fits en960TASK_02_PARCELACTIVE
+PASS: English instructions have no Chinese TASK_02_PARCEL
+PASS: English fields have no Chinese TASK_02_PARCEL
+PASS: active receipt text stays in safe paper area en960202
+PASS: active receipt text stays in safe paper area en960202
+PASS: active receipt text stays in safe paper area en960202
+FAIL: dynamic HUD step is fully English 202
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en960TASK_02_PARCELREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_02_PARCEL
+PASS: English fields have no Chinese TASK_02_PARCEL
+PASS: task panel fits en960TASK_02_PARCELFAILED
+PASS: English instructions have no Chinese TASK_02_PARCEL
+PASS: English fields have no Chinese TASK_02_PARCEL
+PASS: task panel fits en960TASK_T03_ROOM_SERVICEAVAILABLE
+PASS: English instructions have no Chinese TASK_T03_ROOM_SERVICE
+PASS: English fields have no Chinese TASK_T03_ROOM_SERVICE
+PASS: task panel fits en960TASK_T03_ROOM_SERVICEACTIVE
+PASS: English instructions have no Chinese TASK_T03_ROOM_SERVICE
+PASS: English fields have no Chinese TASK_T03_ROOM_SERVICE
+PASS: active receipt text stays in safe paper area en960203
+PASS: active receipt text stays in safe paper area en960203
+PASS: active receipt text stays in safe paper area en960203
+FAIL: dynamic HUD step is fully English 203
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en960TASK_T03_ROOM_SERVICEREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_T03_ROOM_SERVICE
+PASS: English fields have no Chinese TASK_T03_ROOM_SERVICE
+PASS: task panel fits en960TASK_T03_ROOM_SERVICEFAILED
+PASS: English instructions have no Chinese TASK_T03_ROOM_SERVICE
+PASS: English fields have no Chinese TASK_T03_ROOM_SERVICE
+PASS: task panel fits en960TASK_T04_DUAL_WORKAVAILABLE
+PASS: English instructions have no Chinese TASK_T04_DUAL_WORK
+PASS: English fields have no Chinese TASK_T04_DUAL_WORK
+PASS: task panel fits en960TASK_T04_DUAL_WORKACTIVE
+PASS: English instructions have no Chinese TASK_T04_DUAL_WORK
+PASS: English fields have no Chinese TASK_T04_DUAL_WORK
+PASS: active receipt text stays in safe paper area en960204
+PASS: active receipt text stays in safe paper area en960204
+PASS: active receipt text stays in safe paper area en960204
+PASS: dynamic HUD step is fully English 204
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en960TASK_T04_DUAL_WORKREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_T04_DUAL_WORK
+PASS: English fields have no Chinese TASK_T04_DUAL_WORK
+PASS: task panel fits en960TASK_T04_DUAL_WORKFAILED
+PASS: English instructions have no Chinese TASK_T04_DUAL_WORK
+PASS: English fields have no Chinese TASK_T04_DUAL_WORK
+PASS: task panel fits en960TASK_T05_TRANSITAVAILABLE
+PASS: English instructions have no Chinese TASK_T05_TRANSIT
+PASS: English fields have no Chinese TASK_T05_TRANSIT
+PASS: task panel fits en960TASK_T05_TRANSITACTIVE
+PASS: English instructions have no Chinese TASK_T05_TRANSIT
+PASS: English fields have no Chinese TASK_T05_TRANSIT
+PASS: active receipt text stays in safe paper area en960205
+PASS: active receipt text stays in safe paper area en960205
+PASS: active receipt text stays in safe paper area en960205
+FAIL: dynamic HUD step is fully English 205
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en960TASK_T05_TRANSITREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_T05_TRANSIT
+PASS: English fields have no Chinese TASK_T05_TRANSIT
+PASS: task panel fits en960TASK_T05_TRANSITFAILED
+PASS: English instructions have no Chinese TASK_T05_TRANSIT
+PASS: English fields have no Chinese TASK_T05_TRANSIT
+PASS: task panel fits en960TASK_03_AUTHORIZEAVAILABLE
+PASS: English instructions have no Chinese TASK_03_AUTHORIZE
+PASS: English fields have no Chinese TASK_03_AUTHORIZE
+PASS: task panel fits en960TASK_03_AUTHORIZEACTIVE
+PASS: English instructions have no Chinese TASK_03_AUTHORIZE
+PASS: English fields have no Chinese TASK_03_AUTHORIZE
+PASS: active receipt text stays in safe paper area en960302
+PASS: active receipt text stays in safe paper area en960302
+PASS: active receipt text stays in safe paper area en960302
+PASS: dynamic HUD step is fully English 302
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en960TASK_03_AUTHORIZEREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_03_AUTHORIZE
+PASS: English fields have no Chinese TASK_03_AUTHORIZE
+PASS: task panel fits en960TASK_03_AUTHORIZEFAILED
+PASS: English instructions have no Chinese TASK_03_AUTHORIZE
+PASS: English fields have no Chinese TASK_03_AUTHORIZE
+PASS: task panel fits en960TASK_04_PATROLAVAILABLE
+PASS: English instructions have no Chinese TASK_04_PATROL
+PASS: English fields have no Chinese TASK_04_PATROL
+PASS: task panel fits en960TASK_04_PATROLACTIVE
+PASS: English instructions have no Chinese TASK_04_PATROL
+PASS: English fields have no Chinese TASK_04_PATROL
+PASS: active receipt text stays in safe paper area en960403
+PASS: active receipt text stays in safe paper area en960403
+PASS: active receipt text stays in safe paper area en960403
+PASS: dynamic HUD step is fully English 403
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en960TASK_04_PATROLREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_04_PATROL
+PASS: English fields have no Chinese TASK_04_PATROL
+PASS: task panel fits en960TASK_04_PATROLFAILED
+PASS: English instructions have no Chinese TASK_04_PATROL
+PASS: English fields have no Chinese TASK_04_PATROL
+PASS: task panel fits en960TASK_05_EXITAVAILABLE
+PASS: English instructions have no Chinese TASK_05_EXIT
+PASS: English fields have no Chinese TASK_05_EXIT
+PASS: task panel fits en960TASK_05_EXITACTIVE
+PASS: English instructions have no Chinese TASK_05_EXIT
+PASS: English fields have no Chinese TASK_05_EXIT
+PASS: active receipt text stays in safe paper area en960501
+PASS: active receipt text stays in safe paper area en960501
+PASS: active receipt text stays in safe paper area en960501
+PASS: dynamic HUD step is fully English 501
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en960TASK_05_EXITREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_05_EXIT
+PASS: English fields have no Chinese TASK_05_EXIT
+PASS: task panel fits en960TASK_05_EXITFAILED
+PASS: English instructions have no Chinese TASK_05_EXIT
+PASS: English fields have no Chinese TASK_05_EXIT
+PASS: HUD gap remains compact en12800
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: HUD gap remains compact en12801
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: HUD gap remains compact en12802
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: original leather case is retained
+PASS: all five original decorative wells retained
+PASS: task panel retains original decorative texture
+PASS: equipment targets have no text or action footer
+PASS: equipment window follows card aspect
+PASS: equipment window follows card aspect
+PASS: task panel fits en1280TASK_01_CLEANAVAILABLE
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: task panel fits en1280TASK_01_CLEANACTIVE
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: active receipt text stays in safe paper area en1280201
+PASS: active receipt text stays in safe paper area en1280201
+PASS: active receipt text stays in safe paper area en1280201
+PASS: dynamic HUD step is fully English 201
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1280TASK_01_CLEANREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: task panel fits en1280TASK_01_CLEANFAILED
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: task panel fits en1280TASK_02_PARCELAVAILABLE
+PASS: English instructions have no Chinese TASK_02_PARCEL
+PASS: English fields have no Chinese TASK_02_PARCEL
+PASS: task panel fits en1280TASK_02_PARCELACTIVE
+PASS: English instructions have no Chinese TASK_02_PARCEL
+PASS: English fields have no Chinese TASK_02_PARCEL
+PASS: active receipt text stays in safe paper area en1280202
+PASS: active receipt text stays in safe paper area en1280202
+PASS: active receipt text stays in safe paper area en1280202
+FAIL: dynamic HUD step is fully English 202
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1280TASK_02_PARCELREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_02_PARCEL
+PASS: English fields have no Chinese TASK_02_PARCEL
+PASS: task panel fits en1280TASK_02_PARCELFAILED
+PASS: English instructions have no Chinese TASK_02_PARCEL
+PASS: English fields have no Chinese TASK_02_PARCEL
+PASS: task panel fits en1280TASK_T03_ROOM_SERVICEAVAILABLE
+PASS: English instructions have no Chinese TASK_T03_ROOM_SERVICE
+PASS: English fields have no Chinese TASK_T03_ROOM_SERVICE
+PASS: task panel fits en1280TASK_T03_ROOM_SERVICEACTIVE
+PASS: English instructions have no Chinese TASK_T03_ROOM_SERVICE
+PASS: English fields have no Chinese TASK_T03_ROOM_SERVICE
+PASS: active receipt text stays in safe paper area en1280203
+PASS: active receipt text stays in safe paper area en1280203
+PASS: active receipt text stays in safe paper area en1280203
+FAIL: dynamic HUD step is fully English 203
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1280TASK_T03_ROOM_SERVICEREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_T03_ROOM_SERVICE
+PASS: English fields have no Chinese TASK_T03_ROOM_SERVICE
+PASS: task panel fits en1280TASK_T03_ROOM_SERVICEFAILED
+PASS: English instructions have no Chinese TASK_T03_ROOM_SERVICE
+PASS: English fields have no Chinese TASK_T03_ROOM_SERVICE
+PASS: task panel fits en1280TASK_T04_DUAL_WORKAVAILABLE
+PASS: English instructions have no Chinese TASK_T04_DUAL_WORK
+PASS: English fields have no Chinese TASK_T04_DUAL_WORK
+PASS: task panel fits en1280TASK_T04_DUAL_WORKACTIVE
+PASS: English instructions have no Chinese TASK_T04_DUAL_WORK
+PASS: English fields have no Chinese TASK_T04_DUAL_WORK
+PASS: active receipt text stays in safe paper area en1280204
+PASS: active receipt text stays in safe paper area en1280204
+PASS: active receipt text stays in safe paper area en1280204
+PASS: dynamic HUD step is fully English 204
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1280TASK_T04_DUAL_WORKREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_T04_DUAL_WORK
+PASS: English fields have no Chinese TASK_T04_DUAL_WORK
+PASS: task panel fits en1280TASK_T04_DUAL_WORKFAILED
+PASS: English instructions have no Chinese TASK_T04_DUAL_WORK
+PASS: English fields have no Chinese TASK_T04_DUAL_WORK
+PASS: task panel fits en1280TASK_T05_TRANSITAVAILABLE
+PASS: English instructions have no Chinese TASK_T05_TRANSIT
+PASS: English fields have no Chinese TASK_T05_TRANSIT
+PASS: task panel fits en1280TASK_T05_TRANSITACTIVE
+PASS: English instructions have no Chinese TASK_T05_TRANSIT
+PASS: English fields have no Chinese TASK_T05_TRANSIT
+PASS: active receipt text stays in safe paper area en1280205
+PASS: active receipt text stays in safe paper area en1280205
+PASS: active receipt text stays in safe paper area en1280205
+FAIL: dynamic HUD step is fully English 205
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1280TASK_T05_TRANSITREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_T05_TRANSIT
+PASS: English fields have no Chinese TASK_T05_TRANSIT
+PASS: task panel fits en1280TASK_T05_TRANSITFAILED
+PASS: English instructions have no Chinese TASK_T05_TRANSIT
+PASS: English fields have no Chinese TASK_T05_TRANSIT
+PASS: task panel fits en1280TASK_03_AUTHORIZEAVAILABLE
+PASS: English instructions have no Chinese TASK_03_AUTHORIZE
+PASS: English fields have no Chinese TASK_03_AUTHORIZE
+PASS: task panel fits en1280TASK_03_AUTHORIZEACTIVE
+PASS: English instructions have no Chinese TASK_03_AUTHORIZE
+PASS: English fields have no Chinese TASK_03_AUTHORIZE
+PASS: active receipt text stays in safe paper area en1280302
+PASS: active receipt text stays in safe paper area en1280302
+PASS: active receipt text stays in safe paper area en1280302
+PASS: dynamic HUD step is fully English 302
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1280TASK_03_AUTHORIZEREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_03_AUTHORIZE
+PASS: English fields have no Chinese TASK_03_AUTHORIZE
+PASS: task panel fits en1280TASK_03_AUTHORIZEFAILED
+PASS: English instructions have no Chinese TASK_03_AUTHORIZE
+PASS: English fields have no Chinese TASK_03_AUTHORIZE
+PASS: task panel fits en1280TASK_04_PATROLAVAILABLE
+PASS: English instructions have no Chinese TASK_04_PATROL
+PASS: English fields have no Chinese TASK_04_PATROL
+PASS: task panel fits en1280TASK_04_PATROLACTIVE
+PASS: English instructions have no Chinese TASK_04_PATROL
+PASS: English fields have no Chinese TASK_04_PATROL
+PASS: active receipt text stays in safe paper area en1280403
+PASS: active receipt text stays in safe paper area en1280403
+PASS: active receipt text stays in safe paper area en1280403
+PASS: dynamic HUD step is fully English 403
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1280TASK_04_PATROLREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_04_PATROL
+PASS: English fields have no Chinese TASK_04_PATROL
+PASS: task panel fits en1280TASK_04_PATROLFAILED
+PASS: English instructions have no Chinese TASK_04_PATROL
+PASS: English fields have no Chinese TASK_04_PATROL
+PASS: task panel fits en1280TASK_05_EXITAVAILABLE
+PASS: English instructions have no Chinese TASK_05_EXIT
+PASS: English fields have no Chinese TASK_05_EXIT
+PASS: task panel fits en1280TASK_05_EXITACTIVE
+PASS: English instructions have no Chinese TASK_05_EXIT
+PASS: English fields have no Chinese TASK_05_EXIT
+PASS: active receipt text stays in safe paper area en1280501
+PASS: active receipt text stays in safe paper area en1280501
+PASS: active receipt text stays in safe paper area en1280501
+PASS: dynamic HUD step is fully English 501
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1280TASK_05_EXITREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_05_EXIT
+PASS: English fields have no Chinese TASK_05_EXIT
+PASS: task panel fits en1280TASK_05_EXITFAILED
+PASS: English instructions have no Chinese TASK_05_EXIT
+PASS: English fields have no Chinese TASK_05_EXIT
+PASS: HUD gap remains compact en19200
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: HUD gap remains compact en19201
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: HUD gap remains compact en19202
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: original leather case is retained
+PASS: all five original decorative wells retained
+PASS: task panel retains original decorative texture
+PASS: equipment targets have no text or action footer
+PASS: equipment window follows card aspect
+PASS: equipment window follows card aspect
+PASS: task panel fits en1920TASK_01_CLEANAVAILABLE
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: task panel fits en1920TASK_01_CLEANACTIVE
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: active receipt text stays in safe paper area en1920201
+PASS: active receipt text stays in safe paper area en1920201
+PASS: active receipt text stays in safe paper area en1920201
+PASS: dynamic HUD step is fully English 201
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1920TASK_01_CLEANREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: task panel fits en1920TASK_01_CLEANFAILED
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: task panel fits en1920TASK_02_PARCELAVAILABLE
+PASS: English instructions have no Chinese TASK_02_PARCEL
+PASS: English fields have no Chinese TASK_02_PARCEL
+PASS: task panel fits en1920TASK_02_PARCELACTIVE
+PASS: English instructions have no Chinese TASK_02_PARCEL
+PASS: English fields have no Chinese TASK_02_PARCEL
+PASS: active receipt text stays in safe paper area en1920202
+PASS: active receipt text stays in safe paper area en1920202
+PASS: active receipt text stays in safe paper area en1920202
+FAIL: dynamic HUD step is fully English 202
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1920TASK_02_PARCELREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_02_PARCEL
+PASS: English fields have no Chinese TASK_02_PARCEL
+PASS: task panel fits en1920TASK_02_PARCELFAILED
+PASS: English instructions have no Chinese TASK_02_PARCEL
+PASS: English fields have no Chinese TASK_02_PARCEL
+PASS: task panel fits en1920TASK_T03_ROOM_SERVICEAVAILABLE
+PASS: English instructions have no Chinese TASK_T03_ROOM_SERVICE
+PASS: English fields have no Chinese TASK_T03_ROOM_SERVICE
+PASS: task panel fits en1920TASK_T03_ROOM_SERVICEACTIVE
+PASS: English instructions have no Chinese TASK_T03_ROOM_SERVICE
+PASS: English fields have no Chinese TASK_T03_ROOM_SERVICE
+PASS: active receipt text stays in safe paper area en1920203
+PASS: active receipt text stays in safe paper area en1920203
+PASS: active receipt text stays in safe paper area en1920203
+FAIL: dynamic HUD step is fully English 203
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1920TASK_T03_ROOM_SERVICEREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_T03_ROOM_SERVICE
+PASS: English fields have no Chinese TASK_T03_ROOM_SERVICE
+PASS: task panel fits en1920TASK_T03_ROOM_SERVICEFAILED
+PASS: English instructions have no Chinese TASK_T03_ROOM_SERVICE
+PASS: English fields have no Chinese TASK_T03_ROOM_SERVICE
+PASS: task panel fits en1920TASK_T04_DUAL_WORKAVAILABLE
+PASS: English instructions have no Chinese TASK_T04_DUAL_WORK
+PASS: English fields have no Chinese TASK_T04_DUAL_WORK
+PASS: task panel fits en1920TASK_T04_DUAL_WORKACTIVE
+PASS: English instructions have no Chinese TASK_T04_DUAL_WORK
+PASS: English fields have no Chinese TASK_T04_DUAL_WORK
+PASS: active receipt text stays in safe paper area en1920204
+PASS: active receipt text stays in safe paper area en1920204
+PASS: active receipt text stays in safe paper area en1920204
+PASS: dynamic HUD step is fully English 204
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1920TASK_T04_DUAL_WORKREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_T04_DUAL_WORK
+PASS: English fields have no Chinese TASK_T04_DUAL_WORK
+PASS: task panel fits en1920TASK_T04_DUAL_WORKFAILED
+PASS: English instructions have no Chinese TASK_T04_DUAL_WORK
+PASS: English fields have no Chinese TASK_T04_DUAL_WORK
+PASS: task panel fits en1920TASK_T05_TRANSITAVAILABLE
+PASS: English instructions have no Chinese TASK_T05_TRANSIT
+PASS: English fields have no Chinese TASK_T05_TRANSIT
+PASS: task panel fits en1920TASK_T05_TRANSITACTIVE
+PASS: English instructions have no Chinese TASK_T05_TRANSIT
+PASS: English fields have no Chinese TASK_T05_TRANSIT
+PASS: active receipt text stays in safe paper area en1920205
+PASS: active receipt text stays in safe paper area en1920205
+PASS: active receipt text stays in safe paper area en1920205
+FAIL: dynamic HUD step is fully English 205
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1920TASK_T05_TRANSITREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_T05_TRANSIT
+PASS: English fields have no Chinese TASK_T05_TRANSIT
+PASS: task panel fits en1920TASK_T05_TRANSITFAILED
+PASS: English instructions have no Chinese TASK_T05_TRANSIT
+PASS: English fields have no Chinese TASK_T05_TRANSIT
+PASS: task panel fits en1920TASK_03_AUTHORIZEAVAILABLE
+PASS: English instructions have no Chinese TASK_03_AUTHORIZE
+PASS: English fields have no Chinese TASK_03_AUTHORIZE
+PASS: task panel fits en1920TASK_03_AUTHORIZEACTIVE
+PASS: English instructions have no Chinese TASK_03_AUTHORIZE
+PASS: English fields have no Chinese TASK_03_AUTHORIZE
+PASS: active receipt text stays in safe paper area en1920302
+PASS: active receipt text stays in safe paper area en1920302
+PASS: active receipt text stays in safe paper area en1920302
+PASS: dynamic HUD step is fully English 302
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1920TASK_03_AUTHORIZEREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_03_AUTHORIZE
+PASS: English fields have no Chinese TASK_03_AUTHORIZE
+PASS: task panel fits en1920TASK_03_AUTHORIZEFAILED
+PASS: English instructions have no Chinese TASK_03_AUTHORIZE
+PASS: English fields have no Chinese TASK_03_AUTHORIZE
+PASS: task panel fits en1920TASK_04_PATROLAVAILABLE
+PASS: English instructions have no Chinese TASK_04_PATROL
+PASS: English fields have no Chinese TASK_04_PATROL
+PASS: task panel fits en1920TASK_04_PATROLACTIVE
+PASS: English instructions have no Chinese TASK_04_PATROL
+PASS: English fields have no Chinese TASK_04_PATROL
+PASS: active receipt text stays in safe paper area en1920403
+PASS: active receipt text stays in safe paper area en1920403
+PASS: active receipt text stays in safe paper area en1920403
+PASS: dynamic HUD step is fully English 403
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1920TASK_04_PATROLREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_04_PATROL
+PASS: English fields have no Chinese TASK_04_PATROL
+PASS: task panel fits en1920TASK_04_PATROLFAILED
+PASS: English instructions have no Chinese TASK_04_PATROL
+PASS: English fields have no Chinese TASK_04_PATROL
+PASS: task panel fits en1920TASK_05_EXITAVAILABLE
+PASS: English instructions have no Chinese TASK_05_EXIT
+PASS: English fields have no Chinese TASK_05_EXIT
+PASS: task panel fits en1920TASK_05_EXITACTIVE
+PASS: English instructions have no Chinese TASK_05_EXIT
+PASS: English fields have no Chinese TASK_05_EXIT
+PASS: active receipt text stays in safe paper area en1920501
+PASS: active receipt text stays in safe paper area en1920501
+PASS: active receipt text stays in safe paper area en1920501
+PASS: dynamic HUD step is fully English 501
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en1920TASK_05_EXITREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_05_EXIT
+PASS: English fields have no Chinese TASK_05_EXIT
+PASS: task panel fits en1920TASK_05_EXITFAILED
+PASS: English instructions have no Chinese TASK_05_EXIT
+PASS: English fields have no Chinese TASK_05_EXIT
+PASS: click selection equips first empty slot through manager
+PASS: second card uses second empty slot
+PASS: full slots require explicit replacement target
+PASS: explicit target replaces without losing collection
+PASS: existing remove request works
+PASS: unchanged manager refresh keeps structured rows without rebuilding
+PASS: open details refresh completely when switching language
+TASK_CARD_REVIEW: FAIL

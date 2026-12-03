@@ -212,10 +212,10 @@ text = "空位"
 
 [node name="SlotAArt" type="TextureRect" parent="Case"]
 layout_mode = 0
-offset_left = 718.0
-offset_top = 222.0
-offset_right = 854.0
-offset_bottom = 349.0
+offset_left = 735.0
+offset_top = 216.0
+offset_right = 837.0
+offset_bottom = 356.0
 unique_name_in_owner = true
 mouse_filter = 2
 expand_mode = 1
@@ -250,10 +250,10 @@ text = "装备到 A"
 
 [node name="SlotBArt" type="TextureRect" parent="Case"]
 layout_mode = 0
-offset_left = 889.0
-offset_top = 222.0
-offset_right = 1025.0
-offset_bottom = 349.0
+offset_left = 906.0
+offset_top = 216.0
+offset_right = 1008.0
+offset_bottom = 356.0
 unique_name_in_owner = true
 mouse_filter = 2
 expand_mode = 1

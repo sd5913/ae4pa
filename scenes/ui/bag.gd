@@ -3,6 +3,10 @@ extends Control
 const CardDisplay = preload("res://scenes/ui/card_display.gd")
 const MODAL_ID := "bag"
 
+var _motion: Tween
+var _closing := false
+var _bag_open_fraction := 0.0
+var _card_drag_active := false
 var _previous_focus: Control
 var _tutorial_card_id := ""
 var _tutorial_slot_index := -1
@@ -27,6 +31,7 @@ var _remove_buttons: Array[Button]=[]
 
 
 func _ready() -> void:
+	_layout_card_windows()
 	# Retain ItemList keyboard/accessibility/selection and A's drag metadata.
 	# The actual artwork lives in its well so labels cannot consume its height.
 	_owned_cards.self_modulate.a = 0.0
@@ -38,10 +43,10 @@ func _ready() -> void:
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		region.add_child(art)
 		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		art.offset_left = 4
-		art.offset_right = -4
-		art.offset_top = 4
-		art.offset_bottom = -4
+		art.offset_left = 0
+		art.offset_right = 0
+		art.offset_top = 0
+		art.offset_bottom = 0
 		_owned_art.append(art)
 	for button: Button in [_equip_slot_a, _equip_slot_b]:
 		for state: String in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
@@ -96,6 +101,8 @@ func _fit_case() -> void:
 
 
 func _notification(what: int) -> void:
+	if what==NOTIFICATION_DRAG_BEGIN:_card_drag_active=true
+	if what==NOTIFICATION_DRAG_END:_clear_drag_flag.call_deferred()
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
 		_refresh_cards()
 
@@ -106,7 +113,7 @@ func _sync_modal_state() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("open_bag"):
+	if not _mapped_press(event,"open_bag"):
 		return
 	if visible:
 		close_bag()
@@ -116,26 +123,62 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if visible and not event.is_echo() and event.is_action_pressed("pause"):
+	if visible and not event.is_echo() and _mapped_press(event,"pause"):
 		close_bag()
 		get_viewport().set_input_as_handled()
 
 
 func open_bag() -> void:
 	if visible:
+		if _closing:_animate_bag(true)
 		return
 	_previous_focus = get_viewport().gui_get_focus_owner()
 	_refresh_cards()
 	show()
+	_animate_bag(true)
 	_bind_focus()
 	_close_button.grab_focus()
 
 
 func close_bag() -> void:
-	hide()
-	if is_instance_valid(_previous_focus) and _previous_focus.is_visible_in_tree():
-		_previous_focus.grab_focus()
-	_previous_focus = null
+	if GameManager.game_state!="PLAYING":
+		if is_instance_valid(_motion):_motion.kill()
+		hide();_closing=false;_bag_open_fraction=0.0;return
+	if not visible or _closing:return
+	_animate_bag(false)
+
+func _animate_bag(opening: bool) -> void:
+	if is_instance_valid(_motion):_motion.kill()
+	_closing=not opening
+	_motion=create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	$Case.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	for child in $Case.find_children("*","Control",true,false):
+		if child is BaseButton or child is ItemList:child.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		if child is BaseButton:child.disabled=true
+	_motion.tween_method(_bag_fraction,_bag_open_fraction,1.0 if opening else 0.0,0.32).set_trans(Tween.TRANS_SINE)
+	_motion.tween_callback(func():
+		if opening:
+			$Case.mouse_filter=Control.MOUSE_FILTER_STOP
+			_refresh_cards()
+			for child in $Case.find_children("*","Control",true,false):
+				if child is BaseButton:child.mouse_filter=Control.MOUSE_FILTER_STOP
+				if child is ItemList:child.mouse_filter=Control.MOUSE_FILTER_IGNORE
+				if child is BaseButton:child.disabled=false
+			_refresh_cards()
+			_bind_focus()
+			_close_button.grab_focus()
+		else:
+			hide();_closing=false
+			if is_instance_valid(_previous_focus) and _previous_focus.is_visible_in_tree():_previous_focus.grab_focus()
+			_previous_focus=null
+	)
+func _bag_fraction(value: float) -> void:
+	_bag_open_fraction=value
+	$Case.pivot_offset=Vector2(564,289)
+	$Case.self_modulate.a=clampf(value*2,0,1)
+	$Case.scale.x=$Case.scale.y*maxf(0.02,value)
+	for child in $Case.get_children():
+		if child is CanvasItem:child.modulate.a=clampf((value-0.7)/0.3,0,1)
 
 
 func _refresh_cards() -> void:
@@ -164,8 +207,9 @@ func _refresh_cards() -> void:
 		if index<_remove_buttons.size():
 			_remove_buttons[index].visible=equipped[index]!="NONE"
 			_remove_buttons[index].tooltip_text=("Remove this ID" if TranslationServer.get_locale().begins_with("en") else "卸下这张工作证")
-	_slot_a.show()
-	_slot_b.show()
+	_slot_a.hide()
+	_slot_b.hide()
+	_status.hide()
 	_equipped_heading.text = "Worn IDs" if TranslationServer.get_locale().begins_with("en") else "已佩戴"
 	_slot_a.text = _slot_summary(equipped[0],0)
 	_slot_b.text = _slot_summary(equipped[1],1)
@@ -176,6 +220,12 @@ func _refresh_cards() -> void:
 	_equip_slot_a.disabled = _selected_card_id().is_empty()
 	_equip_slot_b.disabled = _selected_card_id().is_empty()
 	_apply_tutorial_highlight()
+	for i in 2:
+		var button: Button=_equip_slot_a if i==0 else _equip_slot_b
+		var mark:=StyleBoxFlat.new();mark.draw_center=false
+		mark.border_color=Color("ffda78") if CardManager.active_slot==i else Color("8c806b")
+		mark.set_border_width_all(3 if equipped[i]!="NONE" and CardManager.active_slot==i else 1)
+		button.add_theme_stylebox_override("normal",mark)
 	_refresh_owned_highlights()
 	if visible:_bind_focus()
 
@@ -206,8 +256,9 @@ func _on_card_selected(_index: int) -> void:
 
 
 func _on_owned_slot_input(event: InputEvent, index: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		_select_owned_card(index)
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:_select_owned_card(index)
+		elif not _card_drag_active and not get_viewport().gui_is_dragging():_request_selected_card()
 
 
 func _select_owned_card(index: int) -> void:
@@ -294,3 +345,62 @@ func _remove_card(index: int) -> void:
 func _bind_focus() -> void:
 	if _remove_buttons.size()<2:return
 	preload("res://scenes/ui/ui_focus_cycle.gd").bind([_owned_cards,_equip_slot_a,_remove_buttons[0],_equip_slot_b,_remove_buttons[1],_close_button])
+
+func _mapped_press(event: InputEvent, action: StringName) -> bool:
+	if not event.is_pressed() or event.is_echo():return false
+	if event.is_action_pressed(action):return true
+	if event is InputEventKey:
+		for binding in InputMap.action_get_events(action):
+			if binding is InputEventKey:
+				var expected: int=binding.physical_keycode if binding.physical_keycode!=0 else binding.keycode
+				var actual: int=event.physical_keycode if event.physical_keycode!=0 else event.keycode
+				if actual==expected and event.ctrl_pressed==binding.ctrl_pressed and event.alt_pressed==binding.alt_pressed and event.shift_pressed==binding.shift_pressed:return true
+	return false
+
+func _layout_card_windows() -> void:
+	$Case.texture=preload("res://assets/final/ui/hotel_interface/inventory_case_3_plus_2.png")
+	$Case.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	for heading in [_owned_heading,_equipped_heading]:
+		heading.add_theme_color_override("font_color",Color("493b2b"))
+		heading.add_theme_font_size_override("font_size",24)
+		heading.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	_owned_heading.position=Vector2(80,105);_owned_heading.size=Vector2(535,68)
+	_equipped_heading.position=Vector2(695,105);_equipped_heading.size=Vector2(350,68)
+	# Adapt the original well's straight centre rails. The original case and all five
+	# decorative rims remain; only their inner width matches the unchanged ID ratio.
+	var source:=AtlasTexture.new()
+	source.atlas=$Case.texture;source.region=Rect2(153,296,243,406)
+	var well_image:=source.get_image();well_image.resize(157,262,Image.INTERPOLATE_LANCZOS)
+	var well_texture:=ImageTexture.create_from_image(well_image)
+	var centres: Array[float]=[176,354,530,786,960]
+	for centre in centres:
+		var well:=NinePatchRect.new();well.name="FittedWell"+str(int(centre))
+		well.texture=well_texture;well.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		well.patch_margin_left=72;well.patch_margin_right=72
+		well.patch_margin_top=26;well.patch_margin_bottom=28
+		well.position=Vector2(centre-87.5,190);well.size=Vector2(175,262)
+		$Case.add_child(well);$Case.move_child(well,0)
+	for i in 3:
+		_owned_hit_regions[i].position=Vector2(centres[i]-77.5,214)
+		_owned_hit_regions[i].size=Vector2(155,214)
+	for i in 2:
+		var origin:=Vector2(centres[3+i]-77.5,214)
+		_slot_art[i].position=origin;_slot_art[i].size=Vector2(155,214)
+		var button: Button=_equip_slot_a if i==0 else _equip_slot_b
+		button.text="";button.position=origin;button.size=Vector2(155,214)
+		button.custom_minimum_size=Vector2.ZERO
+		button.tooltip_text=tr("选择此槽佩戴或替换工作证")
+		for state in ["normal","hover","pressed","focus","disabled"]:
+			var outline:=StyleBoxFlat.new();outline.draw_center=false;outline.border_color=Color("e6c382")
+			outline.set_border_width_all(2 if state in ["hover","focus"] else 0)
+			button.add_theme_stylebox_override(state,outline)
+	_owned_cards.item_activated.connect(func(_i):_request_selected_card())
+func _request_selected_card() -> void:
+	var selected:=_selected_card_id()
+	if selected.is_empty() or CardManager.get_equipped_cards().has(selected):return
+	var empty:=CardManager.get_equipped_cards().find("NONE")
+	if empty>=0:_equip_selected(empty)
+	else:_equip_slot_a.grab_focus() # Explicit slot choice; never silently replaces.
+
+func _clear_drag_flag() -> void:
+	_card_drag_active=false
