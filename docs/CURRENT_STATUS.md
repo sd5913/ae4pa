@@ -288,3 +288,11 @@ Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、f
 本机当前工程增量导入、foundation、本地化、完整中文字体字形、团队菜单 Compatibility 真实输入/缓存计数以及本轮两尺寸图形专项均退出0；日志在 publish/。这些运行对应194f109d，后续若只有记录提交，运行代码相同；不是主张干净检出或新导出已经本机通过，远端CI结果以PR为准。原两项旧回归未闭环及真人/导出限制仍保留。
 
 审查范围为 main@4709970..候选194f109d 的全部变更类型及此前 UI 代码提交，检查跨归属转发、模态/焦点、状态只读、字体/资源/UID和本地化。没有发现本次整合引入的阻断性问题；不等同独立A人工审查或旧回归已修复。当前GitHub显示可合并，CI进行中；最终合并状态以PR为准。无 force push、hard reset、清理、项目副本或worktree；原stash和无关未跟踪资源保留。
+
+## 2026-12-03 左侧竖列与装备气泡清理（未提交）
+
+仅HUD通用Notice和装备气泡显示出口改变，数据与标准对白保留；正式main中英三尺寸、真实取证/装备/201交付/202取证及存读相关检查见[本轮证据](qa_evidence/stray_hint_cleanup_20261203/README.md)。分支codex/remove-stray-teaching-hints，基线57257a41，未推送。
+
+### 两处提示修复发布复核
+
+用户已授权push并合入main。基线57257a41；本轮完整差异审查及新增剧情guard断言通过，最终正式场景专项日志和源文件哈希见[发布复核](qa_evidence/stray_hint_cleanup_20261203/README.md)。未改任务、装备或存档数据所有权；原stash和无关文件保留。最终提交与远端CI/合并状态以对应PR为准，历史失败及未验证范围继续保留。

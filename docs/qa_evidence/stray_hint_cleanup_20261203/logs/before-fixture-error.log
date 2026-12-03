@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+ERROR: Node not found: "MemoryService" (relative to "Main").
+   at: get_node (scene/main/node.cpp:1975)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scenes/tests/ui/stray_hint_review.gd:41)
+SCRIPT ERROR: Invalid assignment of property or key 'storage_root' with value of type 'String' on a base object of type 'null instance'.
+   at: run (res://scenes/tests/ui/stray_hint_review.gd:41)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scenes/tests/ui/stray_hint_review.gd:41)

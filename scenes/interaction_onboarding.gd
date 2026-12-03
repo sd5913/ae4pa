@@ -39,7 +39,8 @@ func _ready() -> void:
 	_body.add_theme_font_size_override("font_size",17)
 	_body.add_theme_color_override("font_color",Color("f5e7c9"))
 	_panel.add_child(_body)
-	add_child(_panel)
+	# Only the separate monster-review presentation may attach this panel.
+	# Equipment teaching keeps its state/signals, without a screen bubble.
 	_portrait.position = Vector2(32,94)
 	_panel.add_child(_portrait)
 	get_parent().bag.visibility_changed.connect(_on_bag_visibility)
@@ -156,15 +157,15 @@ func _process(delta: float) -> void:
 		_identity_left = 2.8
 	var bag_open: bool = get_parent().bag.visible
 	if not GameManager.is_world_input_allowed() and not bag_open:
-		_panel.hide()
+		_remove_review_panel()
 		_set_highlight("")
 		return
 	if bag_open:
-		_panel.hide()
+		_remove_review_panel()
 		_set_highlight("")
 		return
 	if _interaction_has_priority():
-		_panel.hide()
+		_remove_review_panel()
 		_set_highlight("")
 		return
 	_identity_left = maxf(0,_identity_left-delta)
@@ -184,15 +185,23 @@ func _process(delta: float) -> void:
 	if _review_left > 0:
 		var guide: Dictionary = GameManager.get_monster_guide(_monster_kind)
 		hint = tr(guide["name"]) + "\n" + tr(guide["text"]) + "\n" + tr("H：查看已学住客规则")
-	elif hint.is_empty() and _identity_left > 0:
-		hint = tr("当前身份：%s") % tr(CardDisplay.name_for(active))
-	_panel.visible = not hint.is_empty()
+	else:
+		_remove_review_panel()
+		return
+	if _panel.get_parent()==null:add_child(_panel)
+	_panel.show()
 	_body.text = hint
 	var right: Control = _hud.get_node("Margin/Groups/Right")
 	_panel.position = Vector2(right.global_position.x, right.get_global_rect().end.y + 12)
 	_panel.size = Vector2(right.size.x,0)
 	_body.custom_minimum_size.x = maxf(160,right.size.x-78)
 
+func _remove_review_panel() -> void:
+	_panel.hide()
+	if _panel.get_parent()==self:remove_child(_panel)
+
+func _exit_tree() -> void:
+	if _panel.get_parent()==null:_panel.free()
 
 func _is_safe_to_change_identity() -> bool:
 	var floor_node: Node = get_tree().get_first_node_in_group("current_identity_observer")
