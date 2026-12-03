@@ -181,6 +181,7 @@ func run() -> void:
 				check(button.get_minimum_size().x<=button.size.x,"equipment label fits its button")
 			await shot("bag_%s_%d"%[locale,dimensions.x])
 	bag.close_bag()
+	while bag.visible: await process_frame
 	await settle()
 	main.get_node("MenuLayer/Bag/CarolUIFlow")._close(false)
 	main.get_node("MenuLayer/Bag/CarolUIFlow").restore_memory_ui_state({"version":1,"tutorial_seen":true})
