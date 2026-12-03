@@ -4,7 +4,7 @@ Game text uses the original Simplified Chinese strings as message IDs. Add Engli
 
 Godot updates ordinary label and button text when the locale changes. Screens with composed text use the translation notification to refresh their display. `user://language.cfg` stores the locale separately from the story-read flag and task state.
 
-The bundled `hotel_staff_cjk.otf` is a renamed Simplified Chinese subset of Noto Sans CJK SC Regular, derived from version 2.004. It supplements the engine font with the currently used CJK glyphs. The 202 integration extends the original 580-codepoint subset to 582 by adding 柜 (U+67DC) and 带 (U+5E26); all original codepoints and horizontal metrics are retained. When adding Chinese text, check glyph coverage and extend this subset if needed. Font copyright © 2014–2021 Adobe. [SIL Open Font License](../assets/final/fonts/ofl.txt). [Upstream font project](https://github.com/notofonts/noto-cjk).
+The bundled `hotel_staff_cjk.otf` is the Hotel Staff CJK subset of Noto Sans CJK SC Regular 2.004. It provides glyphs in environments where system fonts may be unavailable, such as Web exports. The current subset preserves the previous 673 mappings and their metrics, adds 255 missing characters, and covers CJK text in game scripts, scenes, data and localization. When adding text, run the glyph smoke below and extend the subset from the same source if needed. Font copyright © 2014–2021 Adobe. [SIL Open Font License](../assets/final/fonts/ofl.txt). [Upstream font project](https://github.com/notofonts/noto-cjk).
 
 ## Art and current game scope
 
@@ -25,6 +25,7 @@ godot --headless --path . --script res://scenes/tests/core/localization_smoke.gd
 godot --headless --path . --script res://scenes/tests/core/localization_smoke.gd -- --set-chinese
 godot --headless --path . --script res://scenes/tests/core/localization_smoke.gd -- --expect-chinese
 godot --headless --path . --script res://scenes/tests/core/task_02_localization_smoke.gd
+godot --headless --path . --script res://scenes/tests/ui/monster_text_glyphs_smoke.gd
 ```
 
 The 202 test uses explicit 201 completion and direct-dialogue fixtures, then the real task/UI APIs. It checks translated dialogue, an open offer, current/standby Security guidance, parcel return, timeout/retry and completion; locale changes must preserve task state, clock, checkpoint, cards and dialogue position. It also checks bundled Chinese glyph coverage. This does not replace human route, real-time timeout, layout or platform acceptance.
