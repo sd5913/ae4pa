@@ -258,3 +258,7 @@ Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、f
 [PR #106](https://github.com/sd5913/ae4pa/pull/106) 增加单线程 Web 导出预设与 GitHub Pages 工作流。由有权限的组员从 `main` 手动发布，版本通过部署产物中的 `commit.txt` 识别。候选资源包和桌面自动回归已通过，[浏览器部署与验证](qa.md#2026-12-03-浏览器试玩候选)单独记录。
 
 [浏览器试玩版](https://sd5913.github.io/ae4pa/)已部署到 GitHub Pages，版本为 `main@56874a8`。完整浏览器路线待验收，见 [QA 记录](qa.md#2026-12-03-浏览器试玩候选)。
+
+## 2026-12-03 D：当前UI结构纠正（未提交工作区）
+
+唯一ae4pa目录，codex/ui-precision-fixes@ca5f02f加工作区修改。恢复原黄铜卡夹、三收藏二佩戴皮箱及201任务配套框体；保留本轮翻译、文字去重和原管理器逻辑。三尺寸双语图形、六组装备操作/拖放、完整主线和两进程存读均有新通过证据；task_ui和interaction_feedback仍有失败，整单人工/导出验收未完成。[本轮状态、截图及失败记录](qa_evidence/task_card_structure_20261203/README.md)。

@@ -26,11 +26,14 @@ const ACTIVE_COLOR := Color(0.97, 0.72, 0.39)
 var _notice_source: Label
 var _last_notice := ""
 var _ambient_dialogue := ""
+var _refused_message := ""
+var _refused_until := 0
 
 var _last_task_display := ""
 var _receipt_art: NinePatchRect
 var _receipt_feedback: Tween
 var _receipt_state := ""
+var _clip_picture: Texture2D
 
 
 func _ready() -> void:
@@ -67,12 +70,13 @@ func _ready() -> void:
 	_refresh()
 
 func _arrange_edge_hud() -> void:
+	_clip_picture=ImageTexture.create_from_image(preload("res://scenes/ui/brass_assets.gd").art(7).get_image())
 	# Keep the original unique nodes and signal entry points for A's adapters.
 	var right := $Margin/Groups/Right
 	right.custom_minimum_size.x = 208
 	$Margin/Groups/Left.size_flags_horizontal=Control.SIZE_FILL
 	right.size_flags_horizontal=Control.SIZE_FILL
-	$Margin/Groups.add_theme_constant_override("separation",16)
+	$Margin/Groups.add_theme_constant_override("separation",12)
 	$Margin.add_theme_constant_override("margin_right", 160)
 	$Margin/Groups/Right/Readout/FloorColumn.hide()
 	var hint: Label = %SwitchHint
@@ -96,17 +100,40 @@ func _arrange_edge_hud() -> void:
 	right.get_node("Toolbar").hide()
 	%TaskButton.hide()
 	_arrange_receipt()
+	var feedback:=VBoxContainer.new()
+	feedback.name="Feedback"
+	feedback.position=Vector2(24,160);feedback.size=Vector2(360,100)
+	feedback.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	add_child(feedback)
+	%NoticeRow.reparent(feedback)
+	%InteractionArea.reparent(feedback)
+	$Margin/Groups/Right/Readout.add_theme_constant_override("separation",10)
 	for slot in [$Margin/Groups/Right/Readout/SlotA, $Margin/Groups/Right/Readout/SlotB]:
 		slot.get_node("Letter").hide()
-		slot.custom_minimum_size=Vector2(96,156)
-		slot.get_node("Image").custom_minimum_size = Vector2(96, 104)
+		slot.custom_minimum_size=Vector2(83,112)
+		slot.get_node("Image").custom_minimum_size = Vector2(83,112)
 		var art: TextureRect = %SlotAArt if slot.name=="SlotA" else %SlotBArt
-		art.offset_left = 19
-		art.offset_right = -19
-		art.offset_top = 17
-		art.offset_bottom = -8
+		art.offset_left=8;art.offset_right=-8;art.offset_top=23;art.offset_bottom=-9
 		var frame: TextureRect = %SlotAFrame if slot.name=="SlotA" else %SlotBFrame
+		frame.stretch_mode=TextureRect.STRETCH_SCALE
+		frame.texture=_clip_picture
+		# Material maps straight rail lengths; clip/corners retain their native ratio.
+		var material:=ShaderMaterial.new()
+		material.shader=preload("res://scenes/ui/credential_frame_fit.gdshader")
+		frame.material=material
+		slot.get_node("Image").move_child(art,0)
 		slot.get_node("Image").move_child(frame,1)
+		var marker: Label = %SlotAActive if slot.name=="SlotA" else %SlotBActive
+		marker.reparent(slot.get_node("Image"),false)
+		marker.text=""
+		marker.mouse_filter=Control.MOUSE_FILTER_PASS
+		var badge:=TextureRect.new()
+		badge.texture=preload("res://scenes/ui/active_credential.svg")
+		badge.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		badge.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		marker.add_child(badge)
+		badge.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
 
 
 func _notification(what: int) -> void:
@@ -115,6 +142,8 @@ func _notification(what: int) -> void:
 
 
 func _process(_delta: float) -> void:
+	if GameManager._floor_host!=null and GameManager._floor_host.get_child_count()>0:
+		preload("res://scenes/ui/world_feedback_view.gd").apply(GameManager._floor_host.get_child(0))
 	_sync_story_chrome()
 	# Read A's authoritative clock for display; this UI does not advance a timer.
 	_refresh_task_display()
@@ -153,10 +182,7 @@ func _refresh_task_display() -> void:
 		return
 	var task_view: Dictionary = GameManager.call("get_task_view")
 	var task_name: String = str(task_view.get("name", ""))
-	var step: String = str(task_view.get("step", ""))
-	# The task title has its own label; keep the target readable independently.
-	var step_names := {"GET_CLEANER":"取得保洁工作证", "CLEAN_STAIN":"使用保洁身份清理污渍", "RETURN_TO_201":"返回 201 交付", "GET_SECURITY":"取得保安工作证", "PICKUP_PARCEL":"使用保安身份领取包裹", "RETURN_TO_202":"返回 202 交付包裹", "GET_MANAGER":"取得经理工作证", "EQUIP_MANAGER":"装备经理工作证", "AUTHORIZE_309":"使用经理身份批准 309 登记"}
-	var objective := tr("当前无任务") if task_name.is_empty() else tr(step_names.get(step, "打开任务详情查看目标"))
+	var objective := tr("当前无任务") if task_name.is_empty() else tr("打开任务详情查看目标")
 	var late_step := TaskUiText.step_for_view(task_view)
 	if not late_step.is_empty():
 		objective = late_step
@@ -184,7 +210,7 @@ func _apply_task_view(view: Dictionary, objective: String) -> void:
 		_receipt_feedback.tween_property(_receipt_art,"self_modulate",Color.WHITE,0.35)
 	_receipt_state=signature
 	if status=="NONE":
-		title="Current objective" if TranslationServer.get_locale().begins_with("en") else "当前目标"
+		title=tr("当前目标")
 		objective=_idle_objective()
 		meta=""
 	_remaining_time.visible=status in ["ACTIVE","READY_TO_SUBMIT"]
@@ -232,7 +258,16 @@ func set_notice(message: String) -> void:
 		_notice_key.text = ""
 		_notice.custom_minimum_size.x = 0.0
 		return
+	var raw:=message
+	for definition_id in GameManager.ENABLED_TASKS:
+		if raw==str(GameManager.get_task_definition(definition_id).get("instructions","")):message=""
 	message = TaskUiText.notice_for_display(message)
+	if message.contains("Someone is watching") or raw.contains("有人正在看着你"):
+		if _refused_message!=raw:
+			_refused_message=raw;_refused_until=Time.get_ticks_msec()+1500
+		_notice.tooltip_text=message
+		_notice.text="!" if Time.get_ticks_msec()<_refused_until else "";_notice_key.text="";return
+	_refused_message=""
 	if message==tr("E 交谈／楼梯／交付；工作处长按 E，Q 切换当前身份。"):message=""
 	var view: Dictionary = GameManager.get_task_view()
 	var cache_key := message + str(view.get("status")) + str(view.get("step")) + CardManager.active_card
@@ -267,7 +302,8 @@ func set_notice(message: String) -> void:
 		_notice.text = message.split("；")[0].split(" · ")[0].split("，")[0]
 	var text_width: float = _notice.get_theme_font("font").get_string_size(_notice.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _notice.get_theme_font_size("font_size")).x
 	_notice.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_notice.custom_minimum_size.x = minf(text_width + 8, 528)
+	_notice.custom_minimum_size.x = 0
+	_notice.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 
 
 func show_notice(message: String) -> void:
@@ -302,11 +338,14 @@ func _refresh_cards() -> void:
 		if icon.texture==null: icon.texture=preload("res://scenes/ui/empty_credential.svg")
 		icon.visible = true
 		icon.self_modulate=Color(0.65,0.64,0.56,0.65) if equipped[index]=="NONE" else Color.WHITE
-		_slot_frames[index].texture = preload("res://scenes/ui/brass_assets.gd").art(7)
+		_slot_frames[index].visible=true
+		_slot_frames[index].texture = _clip_picture
 		_slot_frames[index].self_modulate=Color(1.1,1.05,0.85) if active_card != "NONE" and active_slot==index else Color(0.72,0.72,0.72)
-	_set_slot(_slot_a_value, equipped[0], active_card != "NONE" and active_slot == 0)
-	_set_slot(_slot_b_value, equipped[1], active_card != "NONE" and active_slot == 1)
+	_slot_a_value.hide()
+	_slot_b_value.hide()
+
 	for index in range(2):
+		_active_markers[index].tooltip_text=tr("生效")
 		_active_markers[index].visible = active_card != "NONE" and active_slot == index
 
 
@@ -336,7 +375,7 @@ func _trim_frame(source: Texture2D) -> Texture2D:
 func _sync_story_chrome() -> void:
 	if not is_inside_tree(): return
 	var story := preload("res://scenes/ui/story_chrome_guard.gd").active(get_tree())
-	for path: String in ["Margin", "EdgeActions"]:
+	for path: String in ["Margin", "EdgeActions", "Feedback"]:
 		var chrome := get_node_or_null(path) as Control
 		if chrome == null: continue
 		if story:
@@ -348,7 +387,7 @@ func _arrange_receipt() -> void:
 	var plate: PanelContainer=$Margin/Groups/Left/Stack/TaskPlate
 	var style:=StyleBoxEmpty.new()
 	style.content_margin_left=16;style.content_margin_right=16
-	style.content_margin_top=10;style.content_margin_bottom=10
+	style.content_margin_top=32;style.content_margin_bottom=14
 	plate.add_theme_stylebox_override("panel",style)
 	plate.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
 	_receipt_art=NinePatchRect.new()
@@ -360,7 +399,9 @@ func _arrange_receipt() -> void:
 	paper.resize(380,122,Image.INTERPOLATE_LANCZOS)
 	_receipt_art.texture=ImageTexture.create_from_image(paper)
 	_receipt_art.patch_margin_left=16;_receipt_art.patch_margin_right=16
-	_receipt_art.patch_margin_top=8;_receipt_art.patch_margin_bottom=8
+	# Preserve the clip AND paper top edge; stretching through that edge moves it
+	# down into the fixed title padding when a long objective increases height.
+	_receipt_art.patch_margin_top=32;_receipt_art.patch_margin_bottom=16
 	_receipt_art.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	var art_layer:=Node2D.new()
 	art_layer.show_behind_parent=true
@@ -382,9 +423,29 @@ func _arrange_receipt() -> void:
 	hit_layer.add_child(click)
 	var fit_children:=func():
 		_receipt_art.size=plate.size
+		var h:=plate.size.y
+		for i in 2:
+			var frame: TextureRect=_slot_frames[i]
+			var art: TextureRect=_slot_art[i]
+			# Alpha-measured body edges, excluding the protruding brass clips.
+			var paper_top:=122.0*100.0/668.0
+			var body_h:=h-paper_top
+			var card_ratio:=501.0/692.0
+			var outer_w:=body_h*card_ratio/(690.0/853.0+245.0/853.0*card_ratio)
+			var ratio:=outer_w/853.0
+			var image: Control=frame.get_parent()
+			image.custom_minimum_size=Vector2(outer_w,h)
+			image.get_parent().custom_minimum_size=Vector2(outer_w,h)
+			frame.offset_top=paper_top-130.0*ratio;frame.offset_bottom=0
+			if frame.material!=null:frame.material.set_shader_parameter("target_height",h-frame.offset_top)
+			if frame.material!=null:frame.material.set_shader_parameter("target_width",outer_w)
+			art.offset_left=82.0*ratio;art.offset_right=-81.0*ratio
+			art.offset_top=paper_top+129.0*ratio;art.offset_bottom=-116.0*ratio
+			_active_markers[i].position=Vector2(outer_w-19,paper_top+5)
+			_active_markers[i].size=Vector2(14,14)
 		click.size=plate.size
 	plate.resized.connect(fit_children)
-	fit_children.call()
+	fit_children.call_deferred()
 	click.pressed.connect(func(): task_details_requested.emit())
 	var fit := func():
 		var width:=minf(360,get_viewport_rect().size.x-400)
@@ -393,11 +454,10 @@ func _arrange_receipt() -> void:
 	get_viewport().size_changed.connect(fit)
 
 func _idle_objective() -> String:
-	var en:=TranslationServer.get_locale().begins_with("en")
-	if not GameManager.has_completed_manager_intro():return "Talk to the front-desk manager" if en else "与前台经理交谈"
+	if not GameManager.has_completed_manager_intro():return tr("与前台经理交谈")
 	var completed: Array=GameManager.get_completed_task_ids()
 	if GameManager.has_friend:return tr(GameManager.get_story_objective())
-	if completed.has(GameManager.TASK_03_ID):return "Enter Room 309 to find Terese" if en else "进入 309 寻找 Terese"
+	if completed.has(GameManager.TASK_03_ID):return tr("进入 309 寻找 Terese")
 	for id: String in GameManager.ENABLED_TASKS:
 		if completed.has(id):continue
 		var definition: Dictionary=GameManager.get_task_definition(id)
@@ -406,5 +466,5 @@ func _idle_objective() -> String:
 			if prerequisite=="HAS_FRIEND":eligible=eligible and GameManager.has_friend
 			elif prerequisite=="MANAGER_INTRO":eligible=eligible and GameManager.has_completed_manager_intro()
 			else:eligible=eligible and completed.has(prerequisite)
-		if eligible:return ("Visit Room %s on floor %d" if en else "前往 %d 楼 %s 房间接任务") % ([definition.room_id,definition.offer_floor] if en else [definition.offer_floor,definition.room_id])
-	return "Check the task details for your next step" if en else "查看任务详情，确认下一步"
+		if eligible:return tr("前往 %d 楼 %s 房间接任务") % [definition.offer_floor,definition.room_id]
+	return tr("查看任务详情，确认下一步")

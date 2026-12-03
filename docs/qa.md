@@ -746,3 +746,7 @@ Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、f
 ### 2026-12-03 D 最新截图修复
 
 测试代码 f9f4f842（生产UI），eb781f00只为独立回归等待实际背包合拢。Windows Godot4.7.2 Compatibility，正式main的图形夹具中英三尺寸、独立进程保存/退出/读取通过；十页完整回归、确认六尺寸、点击/键盘/拖放及正反纸页中间帧见 [逐项证据](qa_evidence/ui_precision_20261203/README.md)。失败日志保留：缩进、确认最小尺寸、透明ItemList误吞点击、夹具未等待动画、复用英文配置。全页面字体集中迁移、完整人工端到端延迟和快速组合、连续视频及导出仍未全部验收；不能以自动截图宣称整单全部完成。
+
+## 2026-12-03 D：结构纠正与任务本地化
+
+[当前证据与逐项状态](qa_evidence/task_card_structure_20261203/README.md)：原黄铜夹框/原五槽皮箱/原任务框已恢复，不能再将删除装饰结构视为填满卡片。Windows Godot4.7.2 Compatibility 正式main中英960/1280/1920、八任务四显示状态及六组点击/键盘/拖放通过；headless正常新局至EXIT、独立保存退出后另一进程读取通过。task_ui与interaction_feedback现有失败完整保留，未将夹具结果冒充真人完整验收或导出。测试对象HEAD ca5f02f加未提交修改，精确版本以证据哈希为准。

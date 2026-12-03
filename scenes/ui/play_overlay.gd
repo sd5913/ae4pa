@@ -124,6 +124,7 @@ func _show_floors(message: String) -> void:
 	for floor_number: int in GameManager.get_stair_destinations():
 		var button := Button.new()
 		button.text = _word("前往 %d 楼","Go to floor %d") % floor_number
+		button.set_meta("destination_floor",floor_number)
 		button.pressed.connect(_request_floor.bind(floor_number))
 		_choices.add_child(button)
 	var floor_node = GameManager._floor_host.get_child(0)
