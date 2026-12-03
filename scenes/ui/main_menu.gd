@@ -136,6 +136,7 @@ func _on_visibility_changed() -> void:
 	if visible:
 		if "--ui-smoke" in OS.get_cmdline_user_args():
 			_starting = false
+			_refresh_latest_slot()
 			_finish_opening()
 		else:
 			_play_opening()
