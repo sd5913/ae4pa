@@ -1680,3 +1680,7 @@ codex/story-notebook-polish@2aada4a 基础接入 Monster_Hotel_UI_Assets_v1 九�
 ### 2026-12-03 D 完整UI操作路径与发布准备
 
 紧凑真实目标HUD、空槽/生效、导航收回、笔记分类/按键/易读字体、单纸页翻动、两列存档与本地时间、封面继续/新局确认、目的地和背包卸下/焦点循环已接。修复跨局codex误揭示旧档未遇见怪物，披露由GameManager当前存档决定。图形六组合、帧中检查、真实入口/返回、六组拖放和独立进程存读档最终通过；早期失败、测试迁移与未验范围见[交付证据](qa_evidence/ui_journey/README.md)。用户已授权提交推送、合入main并完成后关机；fetch时main=2869bb4，待安全整合与合并后复验，不覆盖团队经理/短信/网页试玩。
+
+## 2026-12-03 A：修复浏览器中文缺字
+
+沿用 Noto Sans CJK SC Regular 2.004，扩充 `hotel_staff_cjk.otf`，补齐当前游戏文本。将现有字形回归接入 CI，并在 Web 包中附带 OFL。 [验证记录](qa.md#2026-12-03-浏览器中文字形)。
