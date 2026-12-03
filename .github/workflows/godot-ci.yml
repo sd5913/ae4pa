@@ -74,6 +74,7 @@ jobs:
           run_smoke known_monster_rules --script res://scenes/tests/doors/known_monster_rules_smoke.gd
           run_smoke task_door_lifecycle --script res://scenes/tests/doors/task_door_lifecycle_smoke.gd
           run_smoke localization --script res://scenes/tests/core/localization_smoke.gd
+          run_smoke chinese_glyphs --script res://scenes/tests/ui/monster_text_glyphs_smoke.gd
           run_smoke late_mainline --script res://scenes/tests/core/late_mainline_main_flow_smoke.gd -- --ui-smoke
           run_smoke memory_storage --script res://scenes/tests/core/memory_service_smoke.gd
           GODOT_TEST_DATA_GROUP=memory-roundtrip run_smoke memory_save --script res://scenes/tests/core/memory_cross_process_smoke.gd -- --ui-smoke
