@@ -752,3 +752,8 @@ Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、f
 ### 2026-12-03 有存档主菜单点击延迟修复（本地）
 
 在同一menu-early-input分支补充复现用户“新游戏弹窗、OK均很慢”：用原存档JSON副本＋真实backend，处理分别12.19秒／12.42秒，来自菜单状态刷新反复完整存档校验。改为菜单准备及显式刷新时缓存最新slot，点击／禁用／显现不重扫，实际读档仍完整校验；相同副本复测4ms／147ms。主场景准备约22秒仍保持加载完成再启用，未宣称启动提速。最终Compatibility原生输入＋有档确认／取消／无重扫及显式刷新专项、本地化均退出0；存档副本只留本地，原存档未动。未提交推送，重启后试玩。[前后计时、命令和限制](qa_evidence/menu_reveal_20261203/README.md#有存档时点击延迟复现与修复)。
+## 2026-12-03 浏览器中文字形
+
+基于 `main@90b87da`。在 macOS、Godot 4.7.2 中，旧字库的扩展回归报告 255 个缺字。用同一 Noto Sans CJK SC Regular 2.004 源字体补全后，`--headless --script res://scenes/tests/ui/monster_text_glyphs_smoke.gd` 退出 0。原有 673 个映射和字形度量保留。Web 正式导出退出 0，核对 PCK 内的字体、许可证、正式场景、英文翻译和对白文件。
+
+在本机 Chrome 的 Web 导出中复测主菜单、记忆按钮、序章手机短信和咖啡馆对白。完整浏览器路线及其他浏览器待验收。
