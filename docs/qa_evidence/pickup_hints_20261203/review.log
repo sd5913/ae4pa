@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+FIXTURE TASK_01_CLEAN card=CLEANER blocked= modals=[]
+FIXTURE TASK_02_PARCEL card=SECURITY blocked= modals=[]
+FIXTURE TASK_T03_ROOM_SERVICE card=MANAGER blocked= modals=[]
+PICKUP_HINT_REVIEW: PASS[]

@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Accept TASK_02_PARCEL
+PASS Shared room enters
+PASS New layered room has one shared layout root
+PASS Original bounds and camera retained
+PASS Parcel anchor aligned to visible parcel
+PASS Moving art parent also moves logical interaction
+PASS Current parcel visible and highlighted
+PASS No preapproved309 displayed early
+PASS Pickup hides actual parcel
+PASS Pickup feedback names next delivery
+PASS Accept TASK_T03_ROOM_SERVICE
+PASS Shared room enters
+PASS Pending approval paper independent
+PASS Approval replaces pending file with result
+PASS Approval feedback names original room
+PASS Accept TASK_T05_TRANSIT
+PASS Shared room enters
+PASS 205 highlights pickup before approval
+PASS 205 E at blocked approval cannot grab neighboring pass
+PASS 205 actual pass disappears after pickup
+PASS 205 next document gets highlight
+PASS 205 tells player to switch active identity
+PASS 205 original dual-card approval succeeds
+PASS Cleaning leaves original face and feet unchanged
+PASS Original mop visibly scrubs with animation
+PASS Cancel restores original idle presentation
+HUB_V2_FEEDBACK: PASS[]
