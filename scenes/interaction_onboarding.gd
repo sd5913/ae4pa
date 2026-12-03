@@ -101,7 +101,7 @@ func get_identity_hint() -> String:
 		"RULES": return tr("不同身份可以执行不同工作，也能应对不同怪物检查。\n注意：不要在工作人员或怪物注视下切换身份。")
 	if owned.is_empty(): return ""
 	if not _pending_card.is_empty():
-		return tr("新证件在收藏中。按I打开背包，把它拖到A／B槽；原证件会保留。")
+		return tr("新证件已放入背包。点击收藏卡可戴入空槽；满槽时，点击要替换的卡位。原证件会保留。")
 	if CardManager.active_card == "NONE" and equipped.any(func(id): return id != "NONE"):
 		return tr("当前槽未装备。关闭背包后按Q启用另一槽的工作证。")
 	if not _bag_seen:

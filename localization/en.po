@@ -1809,7 +1809,7 @@ msgid "对。回来时，轻一点。"
 msgstr "Yes. Be quiet on your way back."
 
 msgid "本任务需要保洁和保安两种身份，请在背包中准备对应的两个装备槽。"
-msgstr "Prepare Housekeeper and Security IDs in the two equipped slots."
+msgstr "Prepare Cleaner and Security IDs in the two equipped slots."
 
 msgid "那一处还没干净。脚步经过，我听得见。"
 msgstr "That spot is still dirty. I hear every footstep over it."
@@ -3119,3 +3119,114 @@ msgstr "To observe"
 
 msgid "独眼客只认可保安身份。将保安工作证切为当前身份后再经过。"
 msgstr "Activate the security ID before passing its check."
+
+msgid "取得并装备保洁证 → 楼梯选择员工工作间，在保洁车旁按E领取清洁工具 → 返回201污渍处长按E清理 → 返回201交付。"
+msgstr "Collect and equip the Cleaner ID → Choose the staff workroom at a staircase. Press E by the cleaning cart to collect tools → Return to the stain near Room 201. Hold E to clean it → Return to Room 201 and press E to hand in."
+
+msgid "回1F取得保安证，在安全处装备并切为保安 → 任意可用楼梯的员工工作间领取202包裹 → 返回202交付。"
+msgstr "Collect the Security ID on floor 1 and activate it in a safe place → Choose the staff workroom at an available staircase. Press E to collect the parcel for Room 202 → Return to Room 202 and press E to hand in."
+
+msgid "回1F经理身后取证，I替换装备槽、Q切经理 → 员工工作间审批台批准 → 返回203交付。"
+msgstr "Collect the Manager ID from behind the manager on floor 1. Equip it in the bag and activate it → Press E at the workroom approval desk → Return to Room 203 and press E to hand in."
+
+msgid "装备保洁＋保安两槽 → 员工工作间内切换身份，分别领取清洁工具和巡房记录（顺序不限） → 保洁清理204独立污渍 → 返回204交付。"
+msgstr "Equip the Cleaner and Security IDs → Enter the staff workroom. Activate each required ID to collect the cleaning tools and patrol record, in either order → Hold E at the Room 204 stain with the Cleaner ID active → Return to Room 204 to hand in."
+
+msgid "装备保安＋经理两槽 → 在员工工作间以保安领取通行单 → Q切经理在审批台批准 → 返回205交付。不要在核验门前换证；本任务不解锁EXIT。"
+msgstr "Equip the Security and Manager IDs → Collect the transit form in the staff workroom with the Security ID active → Activate the Manager ID at the safe desk and press E to approve → Return to Room 205 to hand in. Do not switch IDs near the inspecting door. This task does not unlock the exit."
+
+msgid "在任意可用楼梯选择员工工作间，装备并切为经理身份，在审批台按E批准309入住；审批完成后前往原309房门救援，无需切换身份。"
+msgstr "Choose the staff workroom at an available staircase → Equip and activate the Manager ID, then press E at the approval desk to authorize Room 309 → Return to the original Room 309 door for the rescue. No identity change is required."
+
+msgid "到本层巡房员工身后站定，长按E偷取巡房记录，再返回403按E交付。文件不是工作证，不要求特定身份；交付后才开放5F。"
+msgstr "Stand still behind the patrol staff member on this floor → Hold E to take the patrol record → Return to Room 403 and press E to hand in. The document is not an ID and needs no specific identity. Floor 5 opens after hand-in."
+
+msgid "在任意可用楼梯选择员工工作间，I装备／Q切当前经理，在审批台按E批准离店单，再返回501按E交付。批准不等于交付；交付后到右端消防出口按E，与Terese一起逃离。"
+msgstr "Choose the staff workroom at an available staircase → Equip and activate the Manager ID. Press E at the approval desk to authorize the departure form → Return to Room 501 and press E to hand in → Go to the fire exit on the right and press E to leave with Terese. Approval alone is not hand-in."
+
+msgid "状态：%s\n位置：%s\n所需工作证：%s\n接取后时限：%d 秒"
+msgstr "Status: %s\nLocation: %s\nRequired IDs: %s\nTime after accepting: %d seconds"
+
+msgid "选择此槽佩戴或替换工作证"
+msgstr "Select this slot to equip or replace an ID"
+
+msgid "楼梯按E选择员工工作间，在保洁车旁按E领取本次清洁工具。"
+msgstr "At a staircase, choose the staff workroom. Press E by the cleaning cart to collect tools for this job."
+
+msgid "当前保洁身份长按E清理204独立污渍"
+msgstr "With the Cleaner ID active, hold E to clean the Room 204 stain."
+
+msgid "当前保安身份按E在员工工作间领取204巡房记录"
+msgstr "With the Security ID active, press E in the staff workroom to collect the Room 204 patrol record."
+
+msgid "当前经理身份在员工工作间审批台按E批准"
+msgstr "With the Manager ID active, press E at the staff workroom approval desk."
+
+msgid "当前保安身份按E领取待审通行单"
+msgstr "With the Security ID active, press E to collect the pending transit form."
+
+msgid "在安全登记台切为当前经理身份后按E批准"
+msgstr "At the safe desk, activate the Manager ID and press E to approve."
+
+msgid "当前无法调整这张工作证。"
+msgstr "This ID cannot be adjusted right now."
+
+msgid "新证件已放入背包。点击收藏卡可戴入空槽；满槽时，点击要替换的卡位。原证件会保留。"
+msgstr "The new ID is in your bag. Click it to wear it in an empty slot. If both slots are full, select the slot to replace. Your previous ID stays in the collection."
+
+msgid "E 楼层 / 员工工作间"
+msgstr "E · Floors / Staff workroom"
+
+msgid "在任意可用楼梯进入员工工作间，切为当前经理身份，在审批台按E批准。"
+msgstr "Enter the staff workroom from an available staircase. Activate the Manager ID and press E at the approval desk."
+
+msgid "工作间切为保洁领取工具；可同时切保安领取巡房记录。"
+msgstr "In the workroom, activate the Cleaner ID to collect tools. You can also switch to Security and collect the patrol record."
+
+msgid "工作间切为保安领取巡房记录；工具与记录可一次领齐。"
+msgstr "In the workroom, activate the Security ID to collect the patrol record. You can collect both the tools and record in one visit."
+
+msgid "工具和记录已领取，返回204污渍处用保洁身份长按E清理。"
+msgstr "Tools and record collected. Return to the stain near Room 204 and hold E with the Cleaner ID active."
+
+msgid "打开I，装备本任务指定工作证，再Q切当前工作身份。"
+msgstr "Press I to equip the required IDs, then Q to activate the identity needed for this job."
+
+msgid "二楼五项任务已交付，前往3F继续309登记。"
+msgstr "All five jobs on floor 2 are delivered. Go to floor 3 to arrange Room 309's registration."
+
+msgid "当前目标"
+msgstr "Current objective"
+
+msgid "与前台经理交谈"
+msgstr "Talk to the front-desk manager"
+
+msgid "进入 309 寻找 Terese"
+msgstr "Enter Room 309 to find Terese"
+
+msgid "前往 %d 楼 %s 房间接任务"
+msgstr "Go to floor %d and visit Room %s to accept a task"
+
+msgid "查看任务详情，确认下一步"
+msgstr "Check the task details for your next step"
+
+msgid "在员工工作间使用保安身份领取包裹"
+msgstr "Collect the parcel in the staff workroom with the Security ID active"
+
+msgid "在员工工作间使用经理身份批准309登记"
+msgstr "Approve Room 309's registration in the staff workroom with the Manager ID active"
+
+msgid "取得保洁工作证"
+msgstr "Collect the Cleaner ID on floor 1"
+
+msgid "取得保安工作证"
+msgstr "Collect the Security ID on floor 1"
+
+msgid "取得经理工作证"
+msgstr "Collect the Manager ID on floor 1"
+
+msgid "装备经理工作证"
+msgstr "Equip and activate the Manager ID"
+
+msgid "使用保洁身份清理污渍"
+msgstr "Hold E at the stain with the Cleaner ID active"

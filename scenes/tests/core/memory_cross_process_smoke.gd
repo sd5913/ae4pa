@@ -149,6 +149,7 @@ func _run_save_phase() -> void:
 	await _hold_evidence()
 	_ui._request_action()
 	if _ui._confirm.visible: _ui._confirm.confirmed.emit(); _ui._confirm.hide()
+	while _ui._processing: await process_frame
 	_check(_ui._status.text == _ui.tr("记忆已保存"), "real pause UI saved slot 0")
 	await _shot("saved")
 	await _hold_evidence()
@@ -241,6 +242,7 @@ func _run_load_phase() -> void:
 	_ui._request_action()
 	_check(_ui._confirm.visible, "load prompts for confirmation")
 	_ui._confirm.confirmed.emit()
+	while _ui._processing: await process_frame
 	_ui._confirm.hide()
 	_check(not _ui.is_open() and not _main.menu.visible, "load confirmation returns to the world")
 	_check_loaded_position(0)

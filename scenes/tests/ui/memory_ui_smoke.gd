@@ -75,7 +75,12 @@ func run() -> void:
 	for mode in ["save","load"]:
 		memory.open(mode)
 		await shot(mode)
-		check(memory._grid.get_child_count() == 6, mode+" shows six manual slots")
+		var visible_slots:=0
+		for page in 3:
+			memory._page=page;memory._render_slots()
+			visible_slots+=memory._grid.get_child_count()
+		check(visible_slots == 6, mode+" exposes all six slots over three complete pages")
+		memory._page=0;memory._render_slots()
 		check(memory._action.disabled, mode+" is unavailable during dialogue or with an empty slot")
 		var state: Dictionary = root.get_node("CardManager").export_snapshot()
 		memory._request_action()

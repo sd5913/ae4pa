@@ -386,7 +386,7 @@ func _travel(destination: int) -> void:
 	var choices: VBoxContainer = overlay.get("_choices")
 	var destination_button: Button
 	for choice: Button in choices.get_children():
-		if choice.text == "%dF" % destination:
+		if choice.get_meta("destination_floor",0) == destination:
 			destination_button = choice
 			break
 	if destination_button == null:
@@ -433,6 +433,7 @@ func _action(action: String, pressed: bool) -> void:
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
 		failures.append(message)
+		printerr("FAIL: "+message)
 
 func _drain_monster() -> void:
 	var monster: Control = main.get_node("TaskLayer/MonsterDialogue")

@@ -68,6 +68,7 @@ func equip(card: String, second: String = "") -> void:
 	var slot: int = c.active_slot
 	await tap("open_bag")
 	var bag: Control = main.get_node("MenuLayer/Bag")
+	while bag._bag_open_fraction<1.0:await process_frame
 	for spec: Array in [[card,slot],[second,1-slot]]:
 		if spec[0].is_empty() or c.get_equipped_cards()[spec[1]]==spec[0]: continue
 		var items: ItemList = bag.get_node("%OwnedCards")
@@ -77,6 +78,7 @@ func equip(card: String, second: String = "") -> void:
 				bag.get_node("%EquipSlotA" if spec[1]==0 else "%EquipSlotB").pressed.emit()
 				break
 	await tap("open_bag");await settle()
+	while bag.visible:await process_frame
 	# Manual equipment can trigger the real two-slot lesson on closing the bag.
 	await read_carol()
 	if c.active_card != card: await tap("switch_id")
@@ -126,9 +128,7 @@ func enter_workroom() -> void:
 	await tap()
 	var overlay=main.get_node("TaskLayer").play_overlay
 	check(overlay.is_visible_in_tree(),"Real E opens visible stair selection")
-	var staff_button: Button
-	for child in overlay.get("_choices").get_children():
-		if "STAFF" in child.text:staff_button=child
+	var staff_button: Button=overlay.get("_staff_button")
 	check(staff_button!=null,"Stair selection offers STAFF")
 	if staff_button==null:return
 	staff_button.pressed.emit()

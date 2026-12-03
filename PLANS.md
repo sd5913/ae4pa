@@ -223,7 +223,11 @@ PR #74 合并前：独立后段夹具481cd5c已完成中英文Windows定向复�
 
 保留八项 UI，恢复截图存档、三人失败演出与角色命名；main@58e3536 已合入个人分支。新环境导入、底座、跨进程存档、完整逃脱及中英三尺寸 Compatibility 检查退出 0。参见[本轮 QA 与未验范围](docs/qa_evidence/d_recovered_memory_20261130/README.md)，不代表 main 或用户本机已更新。
 
+2026-12-03 D：卡槽/皮箱/任务框结构纠正有本地未提交成果；本轮专项目视与自动化结果、仍失败的旧task_ui/interaction_feedback和待验真人/导出范围见 docs/qa_evidence/task_card_structure_20261203/README.md。不更改团队main基线，不把工作区证据记作已合并。
+
 
 ### 2026-12-03 菜单延迟发布跟进
 
 候选保留main@dab5a46新增的monster_text_glyphs主线检查。菜单点击修复与验证范围见[QA发布记录](docs/qa.md#2026-12-03-菜单延迟修复发布候选)，不将旧空档计时视为有存档性能证据；CI最终结果以发布PR为准。
+
+2026-12-03：UI候选194f109d整合main@4709970，PR #112已创建，导入/底座/本地化/字形/菜单与图形专项通过；原失败和未验范围不变，最终发布状态以PR为准。

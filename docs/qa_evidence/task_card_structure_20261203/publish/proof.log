@@ -1,0 +1,94 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+PASS: HUD frame gap remains compact zh_CN12800
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: HUD frame gap remains compact zh_CN12801
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: HUD frame gap remains compact zh_CN12802
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: original leather case is retained
+PASS: all five original decorative wells retained
+PASS: task panel retains original decorative texture
+PASS: equipment targets have no text or action footer
+PASS: equipment window follows card aspect
+PASS: equipment window follows card aspect
+PASS: task panel fits zh_CN1280TASK_01_CLEANAVAILABLE
+PASS: task panel fits zh_CN1280TASK_01_CLEANACTIVE
+PASS: active receipt text stays in safe paper area zh_CN1280201
+PASS: active receipt text stays in safe paper area zh_CN1280201
+PASS: active receipt text stays in safe paper area zh_CN1280201
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits zh_CN1280TASK_01_CLEANREADY_TO_SUBMIT
+PASS: task panel fits zh_CN1280TASK_01_CLEANFAILED
+PASS: HUD frame gap remains compact en9600
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: HUD frame gap remains compact en9601
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: HUD frame gap remains compact en9602
+PASS: no duplicate slot name
+PASS: brass slot frame remains in every equipment state
+PASS: brass slot frame remains in every equipment state
+PASS: frame body top aligns with paper body, excluding clips
+PASS: frame body bottom aligns with paper body
+PASS: active badge follows real active slot
+PASS: active badge stays on card frame instead of occupying a footer
+PASS: original leather case is retained
+PASS: all five original decorative wells retained
+PASS: task panel retains original decorative texture
+PASS: equipment targets have no text or action footer
+PASS: equipment window follows card aspect
+PASS: equipment window follows card aspect
+PASS: task panel fits en960TASK_01_CLEANAVAILABLE
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: task panel fits en960TASK_01_CLEANACTIVE
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: active receipt text stays in safe paper area en960201
+PASS: active receipt text stays in safe paper area en960201
+PASS: active receipt text stays in safe paper area en960201
+PASS: dynamic HUD step is fully English 201
+PASS: HUD displays the real supplied step instead of losing tool progress
+PASS: task panel fits en960TASK_01_CLEANREADY_TO_SUBMIT
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: task panel fits en960TASK_01_CLEANFAILED
+PASS: English instructions have no Chinese TASK_01_CLEAN
+PASS: English fields have no Chinese TASK_01_CLEAN
+PASS: click selection equips first empty slot through manager
+PASS: second card uses second empty slot
+PASS: full slots require explicit replacement target
+PASS: explicit target replaces without losing collection
+PASS: existing remove request works
+PASS: unchanged manager refresh keeps structured rows without rebuilding
+PASS: open details refresh completely when switching language
+TASK_CARD_REVIEW: PASS

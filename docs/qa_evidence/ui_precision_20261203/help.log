@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: FAIL: Unencountered monster uses a silhouette and hides its name and rule
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/ui/help_refinement_smoke.gd:77)
+       [1] _run (res://scenes/tests/ui/help_refinement_smoke.gd:34)
+ERROR: Unencountered monster uses a silhouette and hides its name and rule
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://scenes/tests/ui/help_refinement_smoke.gd:68)

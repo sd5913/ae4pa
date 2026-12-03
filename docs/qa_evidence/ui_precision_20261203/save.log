@@ -1,0 +1,77 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: MEMORY_CROSS_PROCESS: real pause UI saved slot 0
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:152)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: overwrite prompts for confirmation
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:157)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: Shared work is performed inside STAFF
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _enter_staff (res://scenes/tests/core/memory_cross_process_smoke.gd:81)
+       [2] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: 201 tools acquired through current cleaner cart API
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:167)
+       [2] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: Return to original floor before saving or delivery
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _leave_staff (res://scenes/tests/core/memory_cross_process_smoke.gd:86)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: 201 work is completed without hand-in
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:169)
+       [2] _leave_staff (res://scenes/tests/core/memory_cross_process_smoke.gd:87)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: Shared work is performed inside STAFF
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _enter_staff (res://scenes/tests/core/memory_cross_process_smoke.gd:81)
+       [2] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: 309 registration is approved through A task API
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:187)
+       [2] _enter_staff (res://scenes/tests/core/memory_cross_process_smoke.gd:82)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: Return to original floor before saving or delivery
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _leave_staff (res://scenes/tests/core/memory_cross_process_smoke.gd:86)
+       [2] _ready_for_capture (res://scenes/tests/core/memory_cross_process_smoke.gd:31)
+       [3] _settle (res://scenes/tests/core/memory_cross_process_smoke.gd:23)
+ERROR: MEMORY_CROSS_PROCESS: actual 309 CG opens without settling rescue
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:195)
+ERROR: MEMORY_CROSS_PROCESS: 309 CG blocks saves
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scenes/tests/core/memory_cross_process_smoke.gd:20)
+       [1] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:196)
+SCRIPT ERROR: Invalid call. Nonexistent function 'get' in base 'Nil'.
+   at: _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:198)
+   GDScript backtrace (most recent call first):
+       [0] _run_save_phase (res://scenes/tests/core/memory_cross_process_smoke.gd:198)
+MEMORY_CROSS_PROCESS_SAVE: FAIL
