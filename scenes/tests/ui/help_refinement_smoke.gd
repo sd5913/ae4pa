@@ -33,7 +33,7 @@ func _run() -> void:
 	var monster_page: VBoxContainer = manual.get_node("%MonsterPage")
 	_check(manual.get_node("%PageTitle").text == "观察札记"
 		and manual.get_node("%RightPage").get_child(0).get_children().filter(func(node): return node.text=="？？？").size()==6
-		and monster_page.get_child(0).texture.resource_path == "res://scenes/ui/notebook_unknown.svg",
+		and monster_page.get_child(0).texture is AtlasTexture and monster_page.get_child(0).material is ShaderMaterial,
 		"Unencountered monster uses a silhouette and hides its name and rule")
 	manual.close_help()
 	await create_timer(0.4).timeout

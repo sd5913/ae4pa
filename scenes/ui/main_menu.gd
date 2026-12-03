@@ -9,7 +9,7 @@ const MemoryUI = preload("res://scenes/ui/memory_ui.gd")
 var _opening: Tween
 var _ready_for_input := false
 var _starting := false
-var _new_confirm: ConfirmationDialog
+var _new_confirm: Control
 var _load_error: Label
 
 @onready var _title: Control = $Center/Content/TitleSlot/Title
@@ -25,7 +25,7 @@ func _ready() -> void:
 	add_child(memory)
 	%LoadMemory.pressed.connect(func() -> void: MemoryUI.open_page("load"))
 	%ContinueGame.pressed.connect(_continue_latest)
-	_new_confirm=ConfirmationDialog.new();add_child(_new_confirm)
+	_new_confirm=preload("res://scenes/ui/registration_confirm.gd").new();add_child(_new_confirm)
 	_new_confirm.confirmed.connect(_start_new)
 	_load_error=Label.new();_load_error.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	_load_error.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;_actions.add_child(_load_error);_load_error.hide()
@@ -59,7 +59,7 @@ func _set_interactive(enabled: bool) -> void:
 	%StartButton.text=_word("新游戏","New game")
 	%StartButton.theme_type_variation=&"Button" if latest!=-2 else &"PrimaryButton"
 	for button: Button in [%ContinueGame,%StartButton, %LoadMemory, %LanguageSelector]:
-		button.disabled = not enabled or (button in [%ContinueGame,%LoadMemory] and not MemoryUI.active.has_loadable_memory())
+		button.disabled = not enabled or (button in [%ContinueGame,%LoadMemory] and latest==-2)
 		button.focus_mode = Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
 
 func _play_opening() -> void:
@@ -136,7 +136,7 @@ func _on_start_pressed() -> void:
 		return
 	if _latest_slot()!=-2:
 		_new_confirm.title=_word("开始新游戏？","Start a new game?")
-		_new_confirm.dialog_text=_word("将开始新的旅程，尚未保存的进度将被放弃。请确认重要进度已保存。","Start a new journey? Unsaved progress will be left behind. Make sure important progress has been saved.")
+		_new_confirm.dialog_text=_word("开始新的旅程。已有记忆会保留，可随时从读取记忆返回。","Begin a new journey. Your saved memories will be kept and can still be loaded.")
 		_new_confirm.popup_centered(Vector2i(480,180))
 	else: _start_new()
 

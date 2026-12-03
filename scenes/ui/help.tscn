@@ -97,18 +97,18 @@ horizontal_alignment = 1
 theme_override_colors/font_color = Color(0.35,0.25,0.14,1)
 [node name="PreviousButton" type="Button" parent="Book"]
 unique_name_in_owner = true
-offset_left = 145.0
-offset_top = 572.0
-offset_right = 275.0
-offset_bottom = 610.0
+offset_left = 210.0
+offset_top = 544.0
+offset_right = 340.0
+offset_bottom = 582.0
 text = "上一页"
 theme_override_font_sizes/font_size = 18
 [node name="NextButton" type="Button" parent="Book"]
 unique_name_in_owner = true
-offset_left = 845.0
-offset_top = 572.0
-offset_right = 975.0
-offset_bottom = 610.0
+offset_left = 770.0
+offset_top = 544.0
+offset_right = 900.0
+offset_bottom = 582.0
 text = "下一页"
 theme_override_font_sizes/font_size = 18
 [node name="CloseButton" type="Button" parent="Book"]

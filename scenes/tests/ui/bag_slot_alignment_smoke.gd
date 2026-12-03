@@ -44,6 +44,7 @@ func _run() -> void:
 	root.add_child(bag)
 	cards.restore_snapshot({"owned_cards":["CLEANER", "SECURITY", "MANAGER"], "equipped_cards":["CLEANER", "SECURITY"], "active_slot":0})
 	bag.open_bag()
+	while bag._bag_open_fraction<1.0: await process_frame
 	await process_frame
 	await process_frame
 	var list: ItemList = bag.get_node("%OwnedCards")

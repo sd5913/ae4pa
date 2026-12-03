@@ -3,6 +3,9 @@ extends Control
 const CardDisplay = preload("res://scenes/ui/card_display.gd")
 const MODAL_ID := "bag"
 
+var _motion: Tween
+var _closing := false
+var _bag_open_fraction := 0.0
 var _previous_focus: Control
 var _tutorial_card_id := ""
 var _tutorial_slot_index := -1
@@ -38,10 +41,10 @@ func _ready() -> void:
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		region.add_child(art)
 		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		art.offset_left = 4
-		art.offset_right = -4
-		art.offset_top = 4
-		art.offset_bottom = -4
+		art.offset_left = 0
+		art.offset_right = 0
+		art.offset_top = 0
+		art.offset_bottom = 0
 		_owned_art.append(art)
 	for button: Button in [_equip_slot_a, _equip_slot_b]:
 		for state: String in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
@@ -123,19 +126,55 @@ func _input(event: InputEvent) -> void:
 
 func open_bag() -> void:
 	if visible:
+		if _closing:_animate_bag(true)
 		return
 	_previous_focus = get_viewport().gui_get_focus_owner()
 	_refresh_cards()
 	show()
+	_animate_bag(true)
 	_bind_focus()
 	_close_button.grab_focus()
 
 
 func close_bag() -> void:
-	hide()
-	if is_instance_valid(_previous_focus) and _previous_focus.is_visible_in_tree():
-		_previous_focus.grab_focus()
-	_previous_focus = null
+	if GameManager.game_state!="PLAYING":
+		if is_instance_valid(_motion):_motion.kill()
+		hide();_closing=false;_bag_open_fraction=0.0;return
+	if not visible or _closing:return
+	_animate_bag(false)
+
+func _animate_bag(opening: bool) -> void:
+	if is_instance_valid(_motion):_motion.kill()
+	_closing=not opening
+	_motion=create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	$Case.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	for child in $Case.find_children("*","Control",true,false):
+		if child is BaseButton or child is ItemList:child.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		if child is BaseButton:child.disabled=true
+	_motion.tween_method(_bag_fraction,_bag_open_fraction,1.0 if opening else 0.0,0.32).set_trans(Tween.TRANS_SINE)
+	_motion.tween_callback(func():
+		if opening:
+			$Case.mouse_filter=Control.MOUSE_FILTER_STOP
+			_refresh_cards()
+			for child in $Case.find_children("*","Control",true,false):
+				if child is BaseButton:child.mouse_filter=Control.MOUSE_FILTER_STOP
+				if child is ItemList:child.mouse_filter=Control.MOUSE_FILTER_IGNORE
+				if child is BaseButton:child.disabled=false
+			_refresh_cards()
+			_bind_focus()
+			_close_button.grab_focus()
+		else:
+			hide();_closing=false
+			if is_instance_valid(_previous_focus) and _previous_focus.is_visible_in_tree():_previous_focus.grab_focus()
+			_previous_focus=null
+	)
+func _bag_fraction(value: float) -> void:
+	_bag_open_fraction=value
+	$Case.pivot_offset=Vector2(564,289)
+	$Case.self_modulate.a=clampf(value*2,0,1)
+	$Case.scale.x=$Case.scale.y*maxf(0.02,value)
+	for child in $Case.get_children():
+		if child is CanvasItem:child.modulate.a=clampf((value-0.7)/0.3,0,1)
 
 
 func _refresh_cards() -> void:

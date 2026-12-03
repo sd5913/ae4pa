@@ -70,6 +70,9 @@ func _arrange_edge_hud() -> void:
 	# Keep the original unique nodes and signal entry points for A's adapters.
 	var right := $Margin/Groups/Right
 	right.custom_minimum_size.x = 208
+	$Margin/Groups/Left.size_flags_horizontal=Control.SIZE_FILL
+	right.size_flags_horizontal=Control.SIZE_FILL
+	$Margin/Groups.add_theme_constant_override("separation",16)
 	$Margin.add_theme_constant_override("margin_right", 160)
 	$Margin/Groups/Right/Readout/FloorColumn.hide()
 	var hint: Label = %SwitchHint
@@ -98,10 +101,10 @@ func _arrange_edge_hud() -> void:
 		slot.custom_minimum_size=Vector2(96,156)
 		slot.get_node("Image").custom_minimum_size = Vector2(96, 104)
 		var art: TextureRect = %SlotAArt if slot.name=="SlotA" else %SlotBArt
-		art.offset_left = 22
-		art.offset_right = -22
-		art.offset_top = 22
-		art.offset_bottom = -10
+		art.offset_left = 19
+		art.offset_right = -19
+		art.offset_top = 17
+		art.offset_bottom = -8
 		var frame: TextureRect = %SlotAFrame if slot.name=="SlotA" else %SlotBFrame
 		slot.get_node("Image").move_child(frame,1)
 
@@ -352,9 +355,9 @@ func _arrange_receipt() -> void:
 	_receipt_art.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	var compact:=AtlasTexture.new()
 	compact.atlas=preload("res://scenes/ui/brass_assets.gd").art(6)
-	compact.region=Rect2(0,112,2083,556)
+	compact.region=Rect2(0,0,2083,668)
 	var paper:=compact.get_image()
-	paper.resize(380,101,Image.INTERPOLATE_LANCZOS)
+	paper.resize(380,122,Image.INTERPOLATE_LANCZOS)
 	_receipt_art.texture=ImageTexture.create_from_image(paper)
 	_receipt_art.patch_margin_left=16;_receipt_art.patch_margin_right=16
 	_receipt_art.patch_margin_top=8;_receipt_art.patch_margin_bottom=8
@@ -385,7 +388,7 @@ func _arrange_receipt() -> void:
 	click.pressed.connect(func(): task_details_requested.emit())
 	var fit := func():
 		var width:=minf(360,get_viewport_rect().size.x-400)
-		plate.custom_minimum_size=Vector2(width,maxf(92,width*556.0/2083.0))
+		plate.custom_minimum_size=Vector2(width,maxf(112,width*668.0/2083.0))
 	fit.call()
 	get_viewport().size_changed.connect(fit)
 
