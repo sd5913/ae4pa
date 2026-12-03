@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+PROFILE main_init_ms=22614.321
+PROFILE latest_slot=4
+PROFILE new_game_handler_ms=12189.54 dialog_visible=true
+PROFILE popup_next_frame_ms=10.211
+PROFILE confirm_start_ms=12421.668
+PROFILE repeat_start_game_ms=122.293
+PROFILE intro_present_ms=5.596
