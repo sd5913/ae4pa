@@ -1693,3 +1693,8 @@ codex/story-notebook-polish@2aada4a 基础接入 Monster_Hotel_UI_Assets_v1 九�
 ## 2026-12-03 A：修复浏览器中文缺字
 
 沿用 Noto Sans CJK SC Regular 2.004，扩充 `hotel_staff_cjk.otf`，补齐当前游戏文本。将现有字形回归接入 CI，并在 Web 包中附带 OFL。 [验证记录](qa.md#2026-12-03-浏览器中文字形)。
+
+
+### 2026-12-03 菜单延迟修复发布候选
+
+用户已授权push并合入main。运行候选2bc94f1整合远端main@dab5a46的浏览器中文字形与CI检查，双方追加文档均保留；运行增量只涉及main_menu及菜单专项测试，工作间框预览和用户存档副本不纳入。菜单准备后缓存最新slot，点击／确认不重扫；按钮显现后响应，保留主场景ready前提、实际读档校验、取消和防重复逻辑。复核缓存刷新入口、信号、弹窗焦点、资源及UID，未发现此次范围的新阻断项。此前Windows Compatibility空档／有档计数专项、本地化及真实存档副本前后计时已通过；独立干净检出2bc94f1另行复验，结果和GitHub CI以本次发布PR记录为准。性能数字不代表其他机器。详见[已有命令与证据](qa_evidence/menu_reveal_20261203/README.md)。

@@ -757,3 +757,8 @@ Windows、Godot 4.7.2.stable.official.ed1daf0bf Compatibility：增量导入、f
 基于 `main@90b87da`。在 macOS、Godot 4.7.2 中，旧字库的扩展回归报告 255 个缺字。用同一 Noto Sans CJK SC Regular 2.004 源字体补全后，`--headless --script res://scenes/tests/ui/monster_text_glyphs_smoke.gd` 退出 0。原有 673 个映射和字形度量保留。Web 正式导出退出 0，核对 PCK 内的字体、许可证、正式场景、英文翻译和对白文件。
 
 在本机 Chrome 的 Web 导出中复测主菜单、记忆按钮、序章手机短信和咖啡馆对白。完整浏览器路线及其他浏览器待验收。
+
+
+### 2026-12-03 菜单延迟修复发布候选
+
+用户已授权push并合入main。运行候选2bc94f1整合远端main@dab5a46的浏览器中文字形与CI检查，双方追加文档均保留；运行增量只涉及main_menu及菜单专项测试，工作间框预览和用户存档副本不纳入。菜单准备后缓存最新slot，点击／确认不重扫；按钮显现后响应，保留主场景ready前提、实际读档校验、取消和防重复逻辑。复核缓存刷新入口、信号、弹窗焦点、资源及UID，未发现此次范围的新阻断项。此前Windows Compatibility空档／有档计数专项、本地化及真实存档副本前后计时已通过；独立干净检出2bc94f1另行复验，结果和GitHub CI以本次发布PR记录为准。性能数字不代表其他机器。详见[已有命令与证据](qa_evidence/menu_reveal_20261203/README.md)。
