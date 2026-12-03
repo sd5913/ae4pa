@@ -9,6 +9,8 @@ const MemoryUI = preload("res://scenes/ui/memory_ui.gd")
 var _opening: Tween
 var _ready_for_input := false
 var _starting := false
+var _revealed_buttons: Array[Button] = []
+var _latest_slot_id := -2
 var _new_confirm: ConfirmationDialog
 var _load_error: Label
 
@@ -59,13 +61,17 @@ func _set_interactive(enabled: bool) -> void:
 	%StartButton.text=_word("新游戏","New game")
 	%StartButton.theme_type_variation=&"Button" if latest!=-2 else &"PrimaryButton"
 	for button: Button in [%ContinueGame,%StartButton, %LoadMemory, %LanguageSelector]:
-		button.disabled = not enabled or (button in [%ContinueGame,%LoadMemory] and not MemoryUI.active.has_loadable_memory())
-		button.focus_mode = Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
+		var revealed := _opening == null or _revealed_buttons.has(button)
+		button.disabled = not enabled or not revealed or (button in [%ContinueGame,%LoadMemory] and latest == -2)
+		button.focus_mode = Control.FOCUS_NONE if button.disabled else Control.FOCUS_ALL
 
 func _play_opening() -> void:
 	if _opening != null and _opening.is_valid():
 		_opening.kill()
+	_opening = null
+	_revealed_buttons.clear()
 	_starting = false
+	_refresh_latest_slot()
 	_set_interactive(false)
 	_title.modulate.a = 0.0
 	_title.offset_top = 72
@@ -90,16 +96,24 @@ func _play_opening() -> void:
 	_opening.tween_property(_title, "offset_top", 0.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_opening.parallel().tween_property(_title, "offset_bottom", 0.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_opening.parallel().tween_property(_title, "modulate:a", 1.0, 0.6)
-	_opening.tween_property(%ContinueGame,"modulate:a",1.0,0.2)
-	_opening.tween_property(%StartButton, "modulate:a", 1.0, 0.25)
-	_opening.tween_property(%LoadMemory, "modulate:a", 1.0, 0.2)
-	_opening.tween_property(%LanguageSelector, "modulate:a", 1.0, 0.2)
+	for button: Button in [%ContinueGame,%StartButton, %LoadMemory, %LanguageSelector]:
+		_opening.tween_callback(_reveal_button.bind(button))
+		_opening.tween_property(button, "modulate:a", 1.0, 0.25 if button == %StartButton else 0.2)
 	_opening.finished.connect(_finish_opening, CONNECT_ONE_SHOT)
+
+func _reveal_button(button: Button) -> void:
+	_revealed_buttons.append(button)
+	if not button.is_visible_in_tree(): return
+	var first := not _ready_for_input
+	button.modulate.a = 0.15
+	_set_interactive(true)
+	if first and not button.disabled: button.grab_focus()
 
 func _show_lightning() -> void:
 	_bolt.modulate.a = 0.85
 
 func _finish_opening() -> void:
+	var was_ready := _ready_for_input
 	if _opening != null and _opening.is_valid():
 		_opening.kill()
 	_opening = null
@@ -112,7 +126,7 @@ func _finish_opening() -> void:
 	for button: Button in [%ContinueGame,%StartButton, %LoadMemory, %LanguageSelector]:
 		button.modulate.a = 1.0
 	_set_interactive(true)
-	if visible:
+	if visible and not was_ready:
 		if %ContinueGame.visible and not %ContinueGame.disabled: %ContinueGame.grab_focus()
 		else: %StartButton.grab_focus()
 
@@ -134,6 +148,8 @@ func _on_visibility_changed() -> void:
 func _on_start_pressed() -> void:
 	if not _ready_for_input or _starting:
 		return
+	# Clicking a revealed action completes the remaining visual reveal immediately.
+	_finish_opening()
 	if _latest_slot()!=-2:
 		_new_confirm.title=_word("开始新游戏？","Start a new game?")
 		_new_confirm.dialog_text=_word("将开始新的旅程，尚未保存的进度将被放弃。请确认重要进度已保存。","Start a new journey? Unsaved progress will be left behind. Make sure important progress has been saved.")
@@ -145,20 +161,26 @@ func _start_new() -> void:
 	_starting=true;_set_interactive(false);start_requested.emit()
 func refresh_memory_entry() -> void:
 	if is_instance_valid(MemoryUI.active):
+		_refresh_latest_slot()
 		_set_interactive(_ready_for_input)
-		%LoadMemory.disabled = not _ready_for_input or not MemoryUI.active.has_loadable_memory()
 		%LoadMemory.tooltip_text = tr("尚未留下记忆") if %LoadMemory.disabled else ""
 
 func _word(zh: String,en: String) -> String:
 	return en if TranslationServer.get_locale().begins_with("en") else zh
 
 func _latest_slot() -> int:
-	if not is_instance_valid(MemoryUI.active) or not is_instance_valid(MemoryUI.active.backend): return -2
+	return _latest_slot_id
+
+func _refresh_latest_slot() -> void:
+	# Listing validates complete save documents. Do it when preparing the menu,
+	# never in hover, reveal, confirmation or button-disable handlers.
+	_latest_slot_id = -2
+	if not is_instance_valid(MemoryUI.active) or not is_instance_valid(MemoryUI.active.backend): return
 	var latest: Dictionary={}
 	for slot: Dictionary in MemoryUI.active.backend.list_memory_slots():
 		if slot.get("status")!="VALID":continue
 		if latest.is_empty() or int(slot.get("saved_at_unix",0))>int(latest.get("saved_at_unix",0)):latest=slot
-	return int(latest.get("slot_id",-2))
+	_latest_slot_id = int(latest.get("slot_id",-2))
 
 func _continue_latest() -> void:
 	if not _ready_for_input:return
