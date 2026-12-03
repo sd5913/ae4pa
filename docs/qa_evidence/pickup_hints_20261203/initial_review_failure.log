@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+FAIL: enter shared room
+FAIL: correct near prompt tools
+FAIL: only current target highlighted
+FAIL: translated action prompt
+FAIL: translated action prompt
+FAIL: translated action prompt
+FAIL: translated action prompt
+FAIL: translated action prompt
+FAIL: translated action prompt
+FAIL: original action succeeds tools
+FAIL: enter shared room
+FAIL: correct near prompt approval
+FAIL: only current target highlighted
+FAIL: translated action prompt
+FAIL: translated action prompt
+FAIL: translated action prompt
+FAIL: translated action prompt
+FAIL: translated action prompt
+FAIL: translated action prompt
+FAIL: original action succeeds approval
+PICKUP_HINT_REVIEW: FAIL["enter shared room", "correct near prompt tools", "only current target highlighted", "translated action prompt", "translated action prompt", "translated action prompt", "translated action prompt", "translated action prompt", "translated action prompt", "original action succeeds tools", "enter shared room", "correct near prompt approval", "only current target highlighted", "translated action prompt", "translated action prompt", "translated action prompt", "translated action prompt", "translated action prompt", "translated action prompt", "original action succeeds approval"]

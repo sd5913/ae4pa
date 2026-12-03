@@ -18,6 +18,7 @@ var _title: Label
 var _detail: Label
 var _exit_hint: Label
 var _receipt: Label
+var _pickup_hint: Label
 var _feedback_until := 0
 var _feedback_id := ""
 
@@ -41,10 +42,9 @@ func _ready() -> void:
 		sprite.texture=load(ROOT+row.file)
 		sprite.position=Vector2(row.position_px[0],row.position_px[1]);items.add_child(sprite)
 		_layers[row.name]=sprite
-		var line:=Line2D.new();line.name="CurrentTargetOutline";line.closed=true;line.width=3
+		var line:=preload("res://scenes/work/service_hub/pickup_hint.gd").new();line.name="CurrentTargetOutline"
 		var rect:=Rect2(Vector2.ZERO,sprite.texture.get_size()).grow(4)
-		line.points=PackedVector2Array([rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)])
-		line.default_color=Color("eac77c");line.hide();sprite.add_child(line);_outlines[row.name]=line
+		line.setup(rect);line.hide();sprite.add_child(line);_outlines[row.name]=line
 	var anchors:=Node2D.new();anchors.name="InteractionAnchors";layout_root.add_child(anchors)
 	for id: String in _manifest.station_source_centers:
 		var anchor:=Marker2D.new();anchor.name=id
@@ -89,6 +89,13 @@ func _make_feedback() -> void:
 	_detail=Label.new();_detail.add_theme_font_size_override("font_size",16);_detail.add_theme_color_override("font_color",Color("eee6d2"));box.add_child(_detail)
 	_exit_hint=Label.new();_exit_hint.name="ExitHint";_exit_hint.text=tr("E 返回走廊")
 	_exit_hint.add_theme_font_size_override("font_size",16);add_child(_exit_hint)
+	_pickup_hint=Label.new();_pickup_hint.name="PickupKeyHint"
+	_pickup_hint.mouse_filter=Control.MOUSE_FILTER_IGNORE;_pickup_hint.z_index=2
+	_pickup_hint.add_theme_font_size_override("font_size",16)
+	_pickup_hint.add_theme_color_override("font_color",Color("fff0bc"))
+	_pickup_hint.add_theme_color_override("font_outline_color",Color("291a10"))
+	_pickup_hint.add_theme_constant_override("outline_size",3)
+	_pickup_hint.hide();add_child(_pickup_hint)
 
 func _process(_delta: float) -> void:
 	if visible:refresh_visuals()
@@ -134,6 +141,7 @@ func show_result(id: String) -> void:
 
 func refresh_visuals() -> void:
 	if _layers.is_empty():return
+	_pickup_hint.hide()
 	var flags:=GameManager.get_world_flags()
 	_layers.parcel_202.visible=not flags.get("parcel_collected",false)
 	_layers.patrol_record_204.visible=not flags.get("tutorial_patrol_collected",false)
@@ -154,7 +162,6 @@ func refresh_visuals() -> void:
 	var primary:=_primary_target()
 	for id: String in _outlines:
 		_outlines[id].visible=visible and GameManager.is_world_input_allowed() and (ITEM_FOR.get(primary,"")==id or (primary=="HUB_CLEANING_TOOLS" and id in ["tool_mop_handle","tool_bottle"])) and _layers[id].visible
-		_outlines[id].modulate.a=0.7+sin(Time.get_ticks_msec()/300.0)*0.2
 	_panel.visible=visible and GameManager.is_world_input_allowed()
 	_exit_hint.position=get_station_position("HUB_EXIT")-global_position+Vector2(-48,-235)
 	var player=get_parent().get_node_or_null("Player")
@@ -175,6 +182,19 @@ func refresh_visuals() -> void:
 		else:
 			var radius:=38.0 if primary=="HUB_CLEANING_TOOLS" else 25.0
 			var near: bool=is_instance_valid(player) and absf(player.global_position.x-get_station_position(primary).x)<=radius
+			if near:
+				_pickup_hint.text=tr("按E拿工具" if primary=="HUB_CLEANING_TOOLS" else "按E审批" if primary in APPROVALS else "按E领取")
+				var rect:=Rect2()
+				var first:=true
+				for item: String in _outlines:
+					if not _outlines[item].visible:continue
+					var sprite: Sprite2D=_layers[item]
+					var item_rect:=Rect2(to_local(sprite.to_global(Vector2.ZERO)),sprite.texture.get_size()*layout_root.scale)
+					rect=item_rect if first else rect.merge(item_rect);first=false
+				if not first:
+					# Tool guidance stays beside the trolley, below the existing ID tutorial.
+					_pickup_hint.position=Vector2(rect.end.x+12,rect.end.y+10 if primary=="HUB_CLEANING_TOOLS" else rect.get_center().y-12)
+					_pickup_hint.show()
 			_detail.text=tr("按E批准。" if primary in APPROVALS else "按E领取。")+tr(_next_step(primary)) if near else tr("靠近金色标记的物品，再按E操作。")
 	else:
 		_title.text=tr("本次工作已完成" if GameManager.task_status in ["READY_TO_SUBMIT","COMPLETED"] else "员工工作间")

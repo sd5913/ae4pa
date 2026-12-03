@@ -2174,6 +2174,12 @@ msgstr "Hold E to clean"
 msgid "按E领取"
 msgstr "Press E to collect"
 
+msgid "按E拿工具"
+msgstr "Press E to take tools"
+
+msgid "按E审批"
+msgstr "Press E to approve"
+
 msgid "按E批准"
 msgstr "Press E to approve"
 
