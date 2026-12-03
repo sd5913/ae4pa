@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+SOURCE_NOTICE: 获得工作证：保洁。已加入收藏，需手动装备。
+HUD_NOTICE_RECT: [P: (0.0, 0.0), S: (1.0, 24.0)] row=[P: (0.0, 0.0), S: (18.0, 24.0)]
+STAGE: real first theft -> safe READY_FOR_BAG
+READY_HINT: 现在安全了，可以尝试装备工作证。按 I 打开背包。
+STAGE: real tools/work/201 hand-in complete
+FAIL: 202 real artwork monster appears in intro
+STAGE: real second ID and Carol equipment lesson complete
+STAGE: real disk save/load preserves task, cards and clean presentation
+STRAY_HINT_REVIEW: FAIL
