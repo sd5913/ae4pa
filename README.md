@@ -16,6 +16,12 @@
 
 用 **A／D** 或方向键移动，**E** 交互，**Q** 切换当前身份，**I** 打开背包，**H** 查看笔记，**Esc** 暂停。查看[中文玩家指南](docs/player-guide.md)或 [English quick start](docs/quick_start_en.md)。
 
+### 网页版发布
+
+[Godot Web playtest](https://github.com/sd5913/ae4pa/actions/workflows/godot-web.yml) 从 `main` 手动发布到上面的试玩链接。工作流会压缩网页专用的大图、导出 Web 资源包并加入雨夜旅馆加载页。发布版本见 [commit.txt](https://sd5913.github.io/ae4pa/commit.txt)。
+
+使用 Godot 编辑器本地导出 Web 时，把 `web/loading-hotel.jpg` 和 `web/loading-icon.png` 复制到 `index.html` 同级，并用本地 HTTP 服务打开。
+
 ### Windows VM download
 
 1. Sign in to GitHub and open the [Godot Windows build workflow](https://github.com/sd5913/ae4pa/actions/workflows/godot-build.yml). Choose the run for the branch or pull request you want to test.

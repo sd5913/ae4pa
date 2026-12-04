@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>怪物员工通道 · Monster Hotel</title>
+  <link rel="icon" type="image/png" href="loading-icon.png">
+  <link rel="preload" href="loading-hotel.jpg" as="image">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      color: #f0e3c7;
+      background: #090f15;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; }
+    canvas { display: block; border: 0; outline: none; touch-action: none; }
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding: clamp(28px, 8vw, 130px);
+      overflow: auto;
+      background-color: #101820;
+      background-image:
+        linear-gradient(90deg, rgb(9 15 21 / .96) 0%, rgb(9 15 21 / .84) 27%, rgb(9 15 21 / .40) 57%, rgb(9 15 21 / .08) 100%),
+        linear-gradient(0deg, rgb(9 15 21 / .40), transparent 55%),
+        url("loading-hotel.jpg");
+      background-position: center, center, 65% center;
+      background-size: cover;
+    }
+    .panel { width: min(100%, 448px); margin: auto 0; }
+    .english {
+      margin: 0 0 clamp(16px, 3vh, 24px);
+      color: #ddbb83;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(.76rem, 1.2vw, .96rem);
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+      color: #f6e8ca;
+      font-size: clamp(3.25rem, 7.2vw, 7.35rem);
+      font-weight: 700;
+      line-height: 1.01;
+      letter-spacing: .015em;
+    }
+    .loading-state { margin-top: clamp(34px, 7vh, 72px); width: min(100%, 350px); }
+    .progress-label {
+      margin-bottom: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: .875rem;
+      line-height: 1.5;
+    }
+    #percent { color: #e9c684; font-variant-numeric: tabular-nums; }
+    progress {
+      appearance: none;
+      display: block;
+      width: 100%;
+      height: 3px;
+      border: 0;
+      accent-color: #d6a45e;
+      background: #645c51;
+    }
+    progress::-webkit-progress-bar { background: #645c51; }
+    progress::-webkit-progress-value { background: #e3b978; }
+    progress::-moz-progress-bar { background: #e3b978; }
+    #failure { margin-top: 30px; }
+    #failure-message { line-height: 1.65; margin: 0 0 14px; }
+    button {
+      border: 1px solid #dab477;
+      background: #241e1b;
+      color: #f6e8ca;
+      padding: 10px 18px;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover { background: #3b2d23; }
+    button:focus-visible { outline: 2px solid #f6e8ca; outline-offset: 3px; }
+    @media (max-width: 620px) {
+      #loading {
+        align-items: end;
+        padding: 28px 28px max(40px, 8vh);
+        background-image: linear-gradient(0deg, #090f15 2%, rgb(9 15 21 / .91) 28%, rgb(9 15 21 / .18) 75%), url("loading-hotel.jpg");
+        background-position: center, 67% center;
+      }
+      .panel { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" aria-label="怪物员工通道游戏画面">你的浏览器不支持游戏画布。</canvas>
+  <main id="loading" aria-labelledby="game-title">
+    <div class="panel">
+      <p class="english" lang="en">Monster Hotel</p>
+      <h1 id="game-title">怪物员工<br>通道</h1>
+      <div class="loading-state" id="loading-state">
+        <div class="progress-label">
+          <span id="phase" role="status">正在加载游戏</span>
+          <span id="percent" aria-hidden="true">—</span>
+        </div>
+        <progress id="progress" aria-label="游戏加载进度"></progress>
+      </div>
+      <div id="failure" hidden>
+        <p id="failure-message" role="alert"></p>
+        <button type="button" id="retry">重新加载</button>
+      </div>
+      <noscript>请启用 JavaScript 后重新打开游戏。</noscript>
+    </div>
+  </main>
+  <script src="$GODOT_URL"></script>
+  <script>
+    const loading = document.getElementById("loading");
+    const progress = document.getElementById("progress");
+    const phase = document.getElementById("phase");
+    const percent = document.getElementById("percent");
+
+    function showFailure(message) {
+      document.getElementById("loading-state").hidden = true;
+      document.getElementById("failure").hidden = false;
+      document.getElementById("failure-message").textContent = message;
+    }
+
+    document.getElementById("retry").addEventListener("click", () => location.reload());
+
+    if (typeof Engine === "undefined") {
+      showFailure("游戏文件加载失败，请检查网络后重试。");
+    } else {
+      const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
+      if (missing.length) {
+        showFailure("此浏览器缺少运行所需的功能，请使用支持 WebGL 2 的电脑浏览器。");
+      } else {
+        const engine = new Engine($GODOT_CONFIG);
+        engine.startGame({
+          onProgress(current, total) {
+            if (total <= 0) return;
+            const loaded = Math.min(100, Math.floor(current / total * 100));
+            progress.max = 100;
+            progress.value = loaded;
+            percent.textContent = loaded + "%";
+            if (loaded === 100) phase.textContent = "正在启动游戏";
+          }
+        }).then(() => {
+          loading.remove();
+        }).catch(error => {
+          console.error(error);
+          showFailure("游戏未能启动，请检查网络后重试。");
+        });
+      }
+    }
+  </script>
+</body>
+</html>
