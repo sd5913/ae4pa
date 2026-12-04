@@ -8,6 +8,12 @@
 
 工作簿收录 23 条试玩反馈和验收事项，可筛选问题分类、BUG 状态、人工验收、负责人及后续动作。填写测试结果时请一并注明本次试玩的提交和平台。见[测试记录说明](docs/qa.md)。
 
+## 开发进度与周交付 / Weekly delivery
+
+- [GitHub Project · Team board](https://github.com/orgs/sd5913/projects/22/views/2)
+- [Delivery dates · 每周交付记录](https://github.com/orgs/sd5913/projects/22/views/1) · [Project README · 周记录索引](https://github.com/orgs/sd5913/projects/22/views/1?pane=info)
+- [仓库开发记录 / Progress log](docs/progress.md) · [试玩和验收 / QA evidence](docs/qa.md) · [期末试玩 / Final playtest #99](https://github.com/sd5913/ae4pa/issues/99)
+
 ## 开始试玩
 
 1. 克隆仓库或把本地副本同步到 `main`。
