@@ -6,8 +6,10 @@ on:
     paths:
       - '.github/scripts/check_desktop_pack.gd'
       - '.github/scripts/install_desktop_godot.sh'
+      - '.github/scripts/prepare_web_textures.py'
       - '.github/workflows/godot-web.yml'
       - 'export_presets.cfg'
+      - 'web/**'
   workflow_dispatch:
 
 permissions:
@@ -26,6 +28,9 @@ jobs:
 
       - name: Install pinned Godot editor and Web template
         run: bash .github/scripts/install_desktop_godot.sh web
+
+      - name: Prepare Web texture imports
+        run: python3 .github/scripts/prepare_web_textures.py
 
       - name: Export Web and verify the resource pack
         run: |
@@ -46,7 +51,8 @@ jobs:
 
           run_godot "$RUNNER_TEMP/web-import.log" --path . --editor --import --quit
           run_godot "$RUNNER_TEMP/web-export.log" --path . --export-release Web "$site/index.html"
-          for file in index.html index.js index.wasm index.pck; do
+          install -m 0644 web/loading-hotel.jpg web/loading-icon.png "$site/"
+          for file in index.html index.js index.wasm index.pck loading-hotel.jpg loading-icon.png; do
             test -s "$site/$file"
           done
           run_godot "$RUNNER_TEMP/web-pack-check.log" --path "$verifier" \
