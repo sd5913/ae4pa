@@ -1,43 +1,52 @@
 # 怪物员工通道 · Monster Staff Access
 
-四人协作开发的单人 2D 潜行解谜游戏。Carol 潜入五层怪物旅馆，利用员工身份完成住客委托，到 309 救出 Terese，再从五楼逃离。
+**单人 2D 潜行解谜游戏｜四人课程项目**
 
-**[打开浏览器试玩](https://sd5913.github.io/ae4pa/)** · 请使用带键盘的电脑，首次加载需要下载游戏资源。
+深夜，Terese 从怪物旅馆的 309 号房发来求救消息。你将扮演 Carol，借员工身份在五层旅馆里周旋，一边替怪物住客办事，一边寻找带她离开的办法。
 
-**[下载《游戏测试.xlsx》](https://github.com/sd5913/ae4pa/raw/refs/heads/main/outputs/game-test-20261121/%E6%B8%B8%E6%88%8F%E6%B5%8B%E8%AF%95.xlsx)** · [在 GitHub 查看文件](outputs/game-test-20261121/游戏测试.xlsx) · [文档目录](docs/README.md)
+**[在浏览器里试玩](https://sd5913.github.io/ae4pa/)** · [中文玩家指南](docs/player-guide.md) · [English quick start](docs/quick_start_en.md)
 
-工作簿收录 23 条试玩反馈和验收事项，可筛选问题分类、BUG 状态、人工验收、负责人及后续动作。填写测试结果时请一并注明本次试玩的提交和平台。见[测试记录说明](docs/qa.md)。
+请使用带键盘的电脑。首次启动需要下载游戏资源。
 
-## 开始试玩
+![Carol 站在怪物旅馆二楼的 201 号房门前，门灯亮起红色警报](https://raw.githubusercontent.com/sd5913/ae4pa/eb95e983d323c291c869d5e10d8f7301ad43e442/docs/qa_evidence/stray_hint_cleanup_20261203/screenshots/201_warning.png)
 
-1. 克隆仓库或把本地副本同步到 `main`。
-2. 用 **Godot 4.7.2 标准版**导入根目录的 `project.godot`，首次打开等待资源导入完成。项目使用 Compatibility 渲染器。
-3. 按 **F5** 启动 `scenes/main.tscn`，点击「开始游戏」。macOS 也可双击根目录的 `play.command` 启动，需先安装 Godot。
+## 玩法
 
-用 **A／D** 或方向键移动，**E** 交互，**Q** 切换当前身份，**I** 打开背包，**H** 查看笔记，**Esc** 暂停。查看[中文玩家指南](docs/player-guide.md)或 [English quick start](docs/quick_start_en.md)。
+- **借用员工身份。** 观察员工的朝向，从背后取得保洁、保安或经理工作证。两个装备槽可以同时装两张证件，当前只有一张生效。
+- **摸清怪物的规矩。** 五种住客各有自己的检查方式。留意房门的变化，判断什么时候该停步、等候或提前换证。
+- **在规定时间内办完委托。** 清理走廊、领取包裹、办理审批，一步步打开上楼的通路。任务超时或被员工发现后，可从接取任务前的检查点重试。
 
-### 网页版发布
+## 操作
 
-[Godot Web playtest](https://github.com/sd5913/ae4pa/actions/workflows/godot-web.yml) 从 `main` 手动发布到上面的试玩链接。工作流会压缩网页专用的大图、导出 Web 资源包并加入雨夜旅馆加载页。发布版本见 [commit.txt](https://sd5913.github.io/ae4pa/commit.txt)。
-
-使用 Godot 编辑器本地导出 Web 时，把 `web/loading-hotel.jpg` 和 `web/loading-icon.png` 复制到 `index.html` 同级，并用本地 HTTP 服务打开。
-
-### Windows VM download
-
-1. Sign in to GitHub and open the [Godot Windows build workflow](https://github.com/sd5913/ae4pa/actions/workflows/godot-build.yml). Choose the run for the branch or pull request you want to test.
-2. Download the `monster-hotel-windows-x64-<commit>` artifact from the run summary. Artifacts are retained for 14 days.
-3. In an x64 Windows VM, extract the entire ZIP to one folder. Keep `MonsterHotel.exe` and `MonsterHotel.pck` together, then double-click `MonsterHotel.exe` and choose Start Game. Godot does not need to be installed. Record the SHA in `commit.txt` with your test results.
-
-The workflow checks the package and starts the downloaded executable headlessly on a hosted Windows runner. Test graphics, input, and the full route in the VM. The full-playthrough automation runs as a separate, non-blocking check and reports its own result in the run summary. The [recorded gameplay failure](docs/qa_evidence/d_delivery_closeout_20261122/README.md) is tracked separately.
-
-## 当前项目状态
-
-从[当前项目状态](docs/CURRENT_STATUS.md)查看已接通的主线、自动验证结果、真人待验项和下一项负责人。
-
-## 组员入口
-
-| 要做什么 | 从这里开始 |
+| 按键 | 操作 |
 | --- | --- |
-| 开发或提交改动 | [组员接入](docs/onboarding.md) · [GitHub 协作](docs/github-collaboration-guide.md) · [A/B/C/D 分工](docs/team-plan.md) |
-| 查实际机制或接口 | [游戏机制](docs/current_game_mechanics_for_gpt_20261121.md) · [公共接口](docs/interfaces.md) |
-| 查里程碑、交接和历史 | [执行清单](PLANS.md) · [进度记录](docs/progress.md) · [文档目录](docs/README.md) |
+| `A` / `D` 或 `←` / `→` | 左右移动 |
+| 左 `Shift` | 切换跑步 |
+| `E` / 长按 `E` | 交谈、上下楼或交付；按提示长按可取证或完成持续工作 |
+| `I` / `Q` | 打开背包装备工作证 / 切换当前生效的身份 |
+| `H` / `Esc` | 查看调查笔记 / 暂停 |
+
+## 从源码运行
+
+1. 克隆仓库并使用 `main` 分支。
+2. 用 **Godot 4.7.2 标准版**导入根目录的 `project.godot`，等待首次资源导入完成。项目使用 GDScript 和 Compatibility 渲染器。
+3. 按 **F5** 运行主场景 `scenes/main.tscn`，点击「开始游戏」。macOS 已安装 Godot 时，也可双击根目录的 `play.command`。
+
+<details>
+<summary>Windows 测试包与网页版发布</summary>
+
+**Windows x64** 登录 GitHub，在 [Windows 构建工作流](https://github.com/sd5913/ae4pa/actions/workflows/godot-build.yml) 中选择要测试的分支或 PR，下载 `monster-hotel-windows-x64-<commit>` 构建包。产物保留 14 天。完整解压后，将 `MonsterHotel.exe` 和 `MonsterHotel.pck` 留在同一目录，双击 EXE 即可，无需安装 Godot。提交试玩结果时请记录包内 `commit.txt` 的提交 SHA。
+
+**网页版** 由 [Godot Web playtest 工作流](https://github.com/sd5913/ae4pa/actions/workflows/godot-web.yml) 从 `main` 手动发布。线上构建的提交 SHA 见 [commit.txt](https://sd5913.github.io/ae4pa/commit.txt)。在 Godot 编辑器本地导出 Web 时，将 `web/loading-hotel.jpg` 和 `web/loading-icon.png` 放在 `index.html` 同级，再通过本地 HTTP 服务打开。
+
+</details>
+
+## 测试与开发
+
+已接通从新局、309 救援到五楼出口的主线。各版本的自动化结果、真人试玩记录和跨平台验收进度见 [当前项目状态](https://github.com/sd5913/ae4pa/blob/main/docs/CURRENT_STATUS.md)。
+
+| 要做什么 | 入口 |
+| --- | --- |
+| 记录试玩反馈 | [下载《游戏测试.xlsx》](https://github.com/sd5913/ae4pa/raw/refs/heads/main/outputs/game-test-20261121/%E6%B8%B8%E6%88%8F%E6%B5%8B%E8%AF%95.xlsx) · [在线查看工作簿](outputs/game-test-20261121/游戏测试.xlsx) · [测试与 BUG 记录](docs/qa.md) |
+| 加入开发 | [组员接入](docs/onboarding.md) · [A/B/C/D 分工](docs/team-plan.md) · [GitHub 协作](docs/github-collaboration-guide.md) |
+| 查设计和接线 | [游戏策划](docs/game-design.md) · [公共接口](docs/interfaces.md) · [文档目录](docs/README.md) |
