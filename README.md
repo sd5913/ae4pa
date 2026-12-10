@@ -1,3 +1,58 @@
+# Monster Staff Access
+
+**A four-person course project · 2D stealth puzzle**
+
+Carol enters a five-floor monster hotel after her friend Terese sends a plea for help from Room 309. Borrow staff identities, take on the guests’ timed requests, and find a way to get them both out.
+
+**[Play in your browser](https://sd5913.github.io/ae4pa/)** · [English quick start](docs/quick_start_en.md) · [中文玩家指南](docs/player-guide.md)
+
+Use a computer with a keyboard. The first launch downloads the game files.
+
+![Carol faces the alarm-lit door of Room 201 in the monster hotel](https://raw.githubusercontent.com/sd5913/ae4pa/eb95e983d323c291c869d5e10d8f7301ad43e442/docs/qa_evidence/stray_hint_cleanup_20261203/screenshots/201_warning.png)
+
+## The game
+
+- **Borrow staff identities.** Watch staff members and take a Housekeeping, Security, or Manager ID from behind. Equip two IDs and switch which one is active.
+- **Learn each guest’s rules.** Five kinds of monsters inspect visitors in different ways. Watch the doors and choose when to stop, wait, or change your ID.
+- **Finish timed requests.** Clean the corridor, collect parcels, and approve paperwork to unlock the route upstairs. If time runs out or staff catch you, retry from the checkpoint before accepting the task.
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| `A` / `D` or `←` / `→` | Move left / right |
+| Left `Shift` | Toggle running |
+| `E` / Hold `E` | Talk, use stairs, turn in a task, or complete a prompted action |
+| `I` / `Q` | Open the bag and equip an ID / switch active ID |
+| `H` / `Esc` | Open investigation notes / pause |
+
+## Run from source
+
+1. Clone the repository and check out the `main` branch.
+2. Import the root `project.godot` in **Godot 4.7.2 Standard** and wait for the initial import. The project uses GDScript and the Compatibility renderer.
+3. Press **F5** to run `scenes/main.tscn`, then choose **Start Game**. On macOS, you can also open the root `play.command` after installing Godot.
+
+<details>
+<summary>Windows test build and web release</summary>
+
+**Windows x64.** Sign in to GitHub and select a branch or pull request in the [Windows build workflow](https://github.com/sd5913/ae4pa/actions/workflows/godot-build.yml). Download the `monster-hotel-windows-x64-<commit>` artifact. Artifacts are kept for 14 days. Extract the full archive, keep `MonsterHotel.exe` and `MonsterHotel.pck` together, then launch the EXE. Godot is not required. Include the SHA from `commit.txt` in test results.
+
+**Web.** The [Godot Web playtest workflow](https://github.com/sd5913/ae4pa/actions/workflows/godot-web.yml) publishes builds from `main` when run manually. The published build’s SHA is in [commit.txt](https://sd5913.github.io/ae4pa/commit.txt). For a local Web export, put `web/loading-hotel.jpg` and `web/loading-icon.png` beside `index.html`, then serve the page over local HTTP.
+
+</details>
+
+## Testing and development
+
+The main route runs from a new game through the rescue at Room 309 to the fifth-floor exit. See [current project status](docs/CURRENT_STATUS.md) for automated checks, playtest records, and platform acceptance.
+
+| For | Start here |
+| --- | --- |
+| Share playtest feedback | [Game test workbook](outputs/game-test-20261121/游戏测试.xlsx) · [QA and bug records](docs/qa.md) |
+| Join development | [Contributor onboarding](docs/onboarding.md) · [A/B/C/D responsibilities](docs/team-plan.md) · [GitHub collaboration](docs/github-collaboration-guide.md) |
+| Read design and interfaces | [Game design](docs/game-design.md) · [Shared interfaces](docs/interfaces.md) · [All project docs](docs/README.md) |
+
+---
+
 # 怪物员工通道 · Monster Staff Access
 
 **单人 2D 潜行解谜游戏｜四人课程项目**
